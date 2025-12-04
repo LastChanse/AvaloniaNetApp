@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaNetApp.App"
+             xmlns:views="clr-namespace:AvaloniaNetApp.Views"
+             xmlns:viewModels="using:AvaloniaNetApp.ViewModels"
+             xmlns:local="clr-namespace:AvaloniaNetApp"
+             RequestedThemeVariant="Light">
+    <Application.DataTemplates>
+        <local:ViewLocator></local:ViewLocator>
+        
+        <!--
+        <DataTemplate DataType="{x:Type viewModels:MainViewModel}">
+            <views:MainView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:GenerateGraphViewModel}">
+            <views:GenerateGraphView />
+        </DataTemplate>-->
+    </Application.DataTemplates>
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

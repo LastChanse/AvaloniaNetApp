@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp.Views
+  commentId: N:AvaloniaNetApp.Views
+  id: AvaloniaNetApp.Views
+  children:
+  - AvaloniaNetApp.Views.MainView
+  - AvaloniaNetApp.Views.MainWindow
+  langs:
+  - csharp
+  - vb
+  name: AvaloniaNetApp.Views
+  nameWithType: AvaloniaNetApp.Views
+  fullName: AvaloniaNetApp.Views
+  type: Namespace
+  assemblies:
+  - AvaloniaNetApp
+references:
+- uid: AvaloniaNetApp.Views.MainView
+  commentId: T:AvaloniaNetApp.Views.MainView
+  href: AvaloniaNetApp.Views.MainView.html
+  name: MainView
+  nameWithType: MainView
+  fullName: AvaloniaNetApp.Views.MainView
+- uid: AvaloniaNetApp.Views.MainWindow
+  commentId: T:AvaloniaNetApp.Views.MainWindow
+  href: AvaloniaNetApp.Views.MainWindow.html
+  name: MainWindow
+  nameWithType: MainWindow
+  fullName: AvaloniaNetApp.Views.MainWindow

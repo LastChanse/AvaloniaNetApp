@@ -1,0 +1,818 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp.Models.GraphModel
+  commentId: T:AvaloniaNetApp.Models.GraphModel
+  id: GraphModel
+  parent: AvaloniaNetApp.Models
+  children:
+  - AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  - AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node})
+  - AvaloniaNetApp.Models.GraphModel.EdgeFlows
+  - AvaloniaNetApp.Models.GraphModel.Edges
+  - AvaloniaNetApp.Models.GraphModel.Nodes
+  langs:
+  - csharp
+  - vb
+  name: GraphModel
+  nameWithType: GraphModel
+  fullName: AvaloniaNetApp.Models.GraphModel
+  type: Class
+  source:
+    id: GraphModel
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 106
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Модель графа, содержащая узлы, рёбра и потоки.
+  example: []
+  syntax:
+    content: public class GraphModel
+    content.vb: Public Class GraphModel
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: AvaloniaNetApp.Models.GraphModel.Nodes
+  commentId: P:AvaloniaNetApp.Models.GraphModel.Nodes
+  id: Nodes
+  parent: AvaloniaNetApp.Models.GraphModel
+  langs:
+  - csharp
+  - vb
+  name: Nodes
+  nameWithType: GraphModel.Nodes
+  fullName: AvaloniaNetApp.Models.GraphModel.Nodes
+  type: Property
+  source:
+    id: Nodes
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 111
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Коллекция узлов графа.
+  example: []
+  syntax:
+    content: public ObservableCollection<Node> Nodes { get; }
+    parameters: []
+    return:
+      type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+    content.vb: Public ReadOnly Property Nodes As ObservableCollection(Of Node)
+  overload: AvaloniaNetApp.Models.GraphModel.Nodes*
+- uid: AvaloniaNetApp.Models.GraphModel.Edges
+  commentId: P:AvaloniaNetApp.Models.GraphModel.Edges
+  id: Edges
+  parent: AvaloniaNetApp.Models.GraphModel
+  langs:
+  - csharp
+  - vb
+  name: Edges
+  nameWithType: GraphModel.Edges
+  fullName: AvaloniaNetApp.Models.GraphModel.Edges
+  type: Property
+  source:
+    id: Edges
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 116
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Коллекция рёбер графа.
+  example: []
+  syntax:
+    content: public ObservableCollection<Edge> Edges { get; }
+    parameters: []
+    return:
+      type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Edge}
+    content.vb: Public ReadOnly Property Edges As ObservableCollection(Of Edge)
+  overload: AvaloniaNetApp.Models.GraphModel.Edges*
+- uid: AvaloniaNetApp.Models.GraphModel.EdgeFlows
+  commentId: P:AvaloniaNetApp.Models.GraphModel.EdgeFlows
+  id: EdgeFlows
+  parent: AvaloniaNetApp.Models.GraphModel
+  langs:
+  - csharp
+  - vb
+  name: EdgeFlows
+  nameWithType: GraphModel.EdgeFlows
+  fullName: AvaloniaNetApp.Models.GraphModel.EdgeFlows
+  type: Property
+  source:
+    id: EdgeFlows
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 122
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: >-
+    Словарь потоков на рёбрах.
+
+    Ключ: ребро, значение: величина потока.
+  example: []
+  syntax:
+    content: public Dictionary<Edge, double> EdgeFlows { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{AvaloniaNetApp.Models.Edge,System.Double}
+    content.vb: Public Property EdgeFlows As Dictionary(Of Edge, Double)
+  overload: AvaloniaNetApp.Models.GraphModel.EdgeFlows*
+- uid: AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node})
+  commentId: M:AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node})
+  id: AddNodes(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node})
+  parent: AvaloniaNetApp.Models.GraphModel
+  langs:
+  - csharp
+  - vb
+  name: AddNodes(IEnumerable<Node>)
+  nameWithType: GraphModel.AddNodes(IEnumerable<Node>)
+  fullName: AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>)
+  type: Method
+  source:
+    id: AddNodes
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 128
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Добавляет узлы в граф.
+  example: []
+  syntax:
+    content: public void AddNodes(IEnumerable<Node> nodes)
+    parameters:
+    - id: nodes
+      type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+      description: Список узлов для добавления.
+    content.vb: Public Sub AddNodes(nodes As IEnumerable(Of Node))
+  overload: AvaloniaNetApp.Models.GraphModel.AddNodes*
+  nameWithType.vb: GraphModel.AddNodes(IEnumerable(Of Node))
+  fullName.vb: AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Node))
+  name.vb: AddNodes(IEnumerable(Of Node))
+- uid: AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  commentId: M:AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  id: AddEdges(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  parent: AvaloniaNetApp.Models.GraphModel
+  langs:
+  - csharp
+  - vb
+  name: AddEdges(IEnumerable<Edge>)
+  nameWithType: GraphModel.AddEdges(IEnumerable<Edge>)
+  fullName: AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>)
+  type: Method
+  source:
+    id: AddEdges
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
+    startLine: 138
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Добавляет рёбра в граф.
+  example: []
+  syntax:
+    content: public void AddEdges(IEnumerable<Edge> edges)
+    parameters:
+    - id: edges
+      type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+      description: Список рёбер для добавления.
+    content.vb: Public Sub AddEdges(edges As IEnumerable(Of Edge))
+  overload: AvaloniaNetApp.Models.GraphModel.AddEdges*
+  nameWithType.vb: GraphModel.AddEdges(IEnumerable(Of Edge))
+  fullName.vb: AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge))
+  name.vb: AddEdges(IEnumerable(Of Edge))
+references:
+- uid: AvaloniaNetApp.Models
+  commentId: N:AvaloniaNetApp.Models
+  href: AvaloniaNetApp.html
+  name: AvaloniaNetApp.Models
+  nameWithType: AvaloniaNetApp.Models
+  fullName: AvaloniaNetApp.Models
+  spec.csharp:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html
+  spec.vb:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: AvaloniaNetApp.Models.GraphModel.Nodes*
+  commentId: Overload:AvaloniaNetApp.Models.GraphModel.Nodes
+  href: AvaloniaNetApp.Models.GraphModel.html#AvaloniaNetApp_Models_GraphModel_Nodes
+  name: Nodes
+  nameWithType: GraphModel.Nodes
+  fullName: AvaloniaNetApp.Models.GraphModel.Nodes
+- uid: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+  parent: System.Collections.ObjectModel
+  definition: System.Collections.ObjectModel.ObservableCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<Node>
+  nameWithType: ObservableCollection<Node>
+  fullName: System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.Node>
+  nameWithType.vb: ObservableCollection(Of Node)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.Node)
+  name.vb: ObservableCollection(Of Node)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: )
+- uid: System.Collections.ObjectModel.ObservableCollection`1
+  commentId: T:System.Collections.ObjectModel.ObservableCollection`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<T>
+  nameWithType: ObservableCollection<T>
+  fullName: System.Collections.ObjectModel.ObservableCollection<T>
+  nameWithType.vb: ObservableCollection(Of T)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of T)
+  name.vb: ObservableCollection(Of T)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.ObjectModel
+  commentId: N:System.Collections.ObjectModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.ObjectModel
+  nameWithType: System.Collections.ObjectModel
+  fullName: System.Collections.ObjectModel
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.ObjectModel
+    name: ObjectModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.ObjectModel
+    name: ObjectModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel
+- uid: AvaloniaNetApp.Models.GraphModel.Edges*
+  commentId: Overload:AvaloniaNetApp.Models.GraphModel.Edges
+  href: AvaloniaNetApp.Models.GraphModel.html#AvaloniaNetApp_Models_GraphModel_Edges
+  name: Edges
+  nameWithType: GraphModel.Edges
+  fullName: AvaloniaNetApp.Models.GraphModel.Edges
+- uid: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Edge}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Edge}
+  parent: System.Collections.ObjectModel
+  definition: System.Collections.ObjectModel.ObservableCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<Edge>
+  nameWithType: ObservableCollection<Edge>
+  fullName: System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.Edge>
+  nameWithType.vb: ObservableCollection(Of Edge)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.Edge)
+  name.vb: ObservableCollection(Of Edge)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: )
+- uid: AvaloniaNetApp.Models.GraphModel.EdgeFlows*
+  commentId: Overload:AvaloniaNetApp.Models.GraphModel.EdgeFlows
+  href: AvaloniaNetApp.Models.GraphModel.html#AvaloniaNetApp_Models_GraphModel_EdgeFlows
+  name: EdgeFlows
+  nameWithType: GraphModel.EdgeFlows
+  fullName: AvaloniaNetApp.Models.GraphModel.EdgeFlows
+- uid: System.Collections.Generic.Dictionary{AvaloniaNetApp.Models.Edge,System.Double}
+  commentId: T:System.Collections.Generic.Dictionary{AvaloniaNetApp.Models.Edge,System.Double}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<Edge, double>
+  nameWithType: Dictionary<Edge, double>
+  fullName: System.Collections.Generic.Dictionary<AvaloniaNetApp.Models.Edge, double>
+  nameWithType.vb: Dictionary(Of Edge, Double)
+  fullName.vb: System.Collections.Generic.Dictionary(Of AvaloniaNetApp.Models.Edge, Double)
+  name.vb: Dictionary(Of Edge, Double)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: AvaloniaNetApp.Models.GraphModel.AddNodes*
+  commentId: Overload:AvaloniaNetApp.Models.GraphModel.AddNodes
+  href: AvaloniaNetApp.Models.GraphModel.html#AvaloniaNetApp_Models_GraphModel_AddNodes_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Node__
+  name: AddNodes
+  nameWithType: GraphModel.AddNodes
+  fullName: AvaloniaNetApp.Models.GraphModel.AddNodes
+- uid: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+  commentId: T:System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<Node>
+  nameWithType: IEnumerable<Node>
+  fullName: System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>
+  nameWithType.vb: IEnumerable(Of Node)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Node)
+  name.vb: IEnumerable(Of Node)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: AvaloniaNetApp.Models.GraphModel.AddEdges*
+  commentId: Overload:AvaloniaNetApp.Models.GraphModel.AddEdges
+  href: AvaloniaNetApp.Models.GraphModel.html#AvaloniaNetApp_Models_GraphModel_AddEdges_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__
+  name: AddEdges
+  nameWithType: GraphModel.AddEdges
+  fullName: AvaloniaNetApp.Models.GraphModel.AddEdges
+- uid: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+  commentId: T:System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<Edge>
+  nameWithType: IEnumerable<Edge>
+  fullName: System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>
+  nameWithType.vb: IEnumerable(Of Edge)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge)
+  name.vb: IEnumerable(Of Edge)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: )

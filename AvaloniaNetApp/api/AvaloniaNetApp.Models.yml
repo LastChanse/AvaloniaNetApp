@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp.Models
+  commentId: N:AvaloniaNetApp.Models
+  id: AvaloniaNetApp.Models
+  children:
+  - AvaloniaNetApp.Models.Edge
+  - AvaloniaNetApp.Models.GraphModel
+  - AvaloniaNetApp.Models.Node
+  langs:
+  - csharp
+  - vb
+  name: AvaloniaNetApp.Models
+  nameWithType: AvaloniaNetApp.Models
+  fullName: AvaloniaNetApp.Models
+  type: Namespace
+  assemblies:
+  - AvaloniaNetApp
+references:
+- uid: AvaloniaNetApp.Models.Node
+  commentId: T:AvaloniaNetApp.Models.Node
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.Node.html
+  name: Node
+  nameWithType: Node
+  fullName: AvaloniaNetApp.Models.Node
+- uid: AvaloniaNetApp.Models.Edge
+  commentId: T:AvaloniaNetApp.Models.Edge
+  href: AvaloniaNetApp.Models.Edge.html
+  name: Edge
+  nameWithType: Edge
+  fullName: AvaloniaNetApp.Models.Edge
+- uid: AvaloniaNetApp.Models.GraphModel
+  commentId: T:AvaloniaNetApp.Models.GraphModel
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.GraphModel.html
+  name: GraphModel
+  nameWithType: GraphModel
+  fullName: AvaloniaNetApp.Models.GraphModel
+- uid: AvaloniaNetApp.Models
+  commentId: N:AvaloniaNetApp.Models
+  href: AvaloniaNetApp.html
+  name: AvaloniaNetApp.Models
+  nameWithType: AvaloniaNetApp.Models
+  fullName: AvaloniaNetApp.Models
+  spec.csharp:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html
+  spec.vb:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html

@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp
+  commentId: N:AvaloniaNetApp
+  id: AvaloniaNetApp
+  children:
+  - AvaloniaNetApp.App
+  langs:
+  - csharp
+  - vb
+  name: AvaloniaNetApp
+  nameWithType: AvaloniaNetApp
+  fullName: AvaloniaNetApp
+  type: Namespace
+  assemblies:
+  - AvaloniaNetApp
+references:
+- uid: AvaloniaNetApp.App
+  commentId: T:AvaloniaNetApp.App
+  href: AvaloniaNetApp.App.html
+  name: App
+  nameWithType: App
+  fullName: AvaloniaNetApp.App

@@ -1,0 +1,52 @@
+### YamlMime:TableOfContent
+items:
+- uid: AvaloniaNetApp
+  name: AvaloniaNetApp
+  type: Namespace
+  items:
+  - uid: AvaloniaNetApp.App
+    name: App
+    type: Class
+- uid: AvaloniaNetApp.Models
+  name: AvaloniaNetApp.Models
+  type: Namespace
+  items:
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    type: Class
+  - uid: AvaloniaNetApp.Models.GraphModel
+    name: GraphModel
+    type: Class
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    type: Class
+- uid: AvaloniaNetApp.ViewModels
+  name: AvaloniaNetApp.ViewModels
+  type: Namespace
+  items:
+  - uid: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
+    name: EdgeToMidPointConverter
+    type: Class
+  - uid: AvaloniaNetApp.ViewModels.MainViewModel
+    name: MainViewModel
+    type: Class
+  - uid: AvaloniaNetApp.ViewModels.NodeToPointConverter
+    name: NodeToPointConverter
+    type: Class
+  - uid: AvaloniaNetApp.ViewModels.RelayCommand
+    name: RelayCommand
+    type: Class
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase
+    name: ViewModelBase
+    type: Class
+- uid: AvaloniaNetApp.Views
+  name: AvaloniaNetApp.Views
+  type: Namespace
+  items:
+  - uid: AvaloniaNetApp.Views.MainView
+    name: MainView
+    type: Class
+  - uid: AvaloniaNetApp.Views.MainWindow
+    name: MainWindow
+    type: Class
+memberLayout: SamePage

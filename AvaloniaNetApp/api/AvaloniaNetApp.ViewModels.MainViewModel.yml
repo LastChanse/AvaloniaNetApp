@@ -1,0 +1,2559 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp.ViewModels.MainViewModel
+  commentId: T:AvaloniaNetApp.ViewModels.MainViewModel
+  id: MainViewModel
+  parent: AvaloniaNetApp.ViewModels
+  children:
+  - AvaloniaNetApp.ViewModels.MainViewModel.#ctor
+  - AvaloniaNetApp.ViewModels.MainViewModel.AddNode(System.Double,System.Double)
+  - AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  - AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  - AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
+  - AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(System.String,System.Int32)
+  - AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+  - AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+  - AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+  - AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+  - AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+  - AvaloniaNetApp.ViewModels.MainViewModel.Series
+  - AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
+  - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
+  - AvaloniaNetApp.ViewModels.MainViewModel._packetSize
+  - AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  - AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
+  - AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
+  langs:
+  - csharp
+  - vb
+  name: MainViewModel
+  nameWithType: MainViewModel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel
+  type: Class
+  source:
+    id: MainViewModel
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 21
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: >-
+    Модель представления главной страницы.
+
+    Управляет узлами, рёбрами, топологиями и вычислением потоков в графе.
+  example: []
+  syntax:
+    content: 'public class MainViewModel : ViewModelBase, IReactiveNotifyPropertyChanged<IReactiveObject>, IHandleObservableErrors, IReactiveObject, INotifyPropertyChanged, INotifyPropertyChanging, IEnableLogger'
+    content.vb: Public Class MainViewModel Inherits ViewModelBase Implements IReactiveNotifyPropertyChanged(Of IReactiveObject), IHandleObservableErrors, IReactiveObject, INotifyPropertyChanged, INotifyPropertyChanging, IEnableLogger
+  inheritance:
+  - System.Object
+  - ReactiveUI.ReactiveObject
+  - AvaloniaNetApp.ViewModels.ViewModelBase
+  implements:
+  - ReactiveUI.IReactiveNotifyPropertyChanged{ReactiveUI.IReactiveObject}
+  - ReactiveUI.IHandleObservableErrors
+  - ReactiveUI.IReactiveObject
+  - System.ComponentModel.INotifyPropertyChanged
+  - System.ComponentModel.INotifyPropertyChanging
+  - Splat.IEnableLogger
+  inheritedMembers:
+  - ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
+  - ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
+  - ReactiveUI.ReactiveObject.SuppressChangeNotifications
+  - ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled
+  - ReactiveUI.ReactiveObject.DelayChangeNotifications
+  - ReactiveUI.ReactiveObject.Changing
+  - ReactiveUI.ReactiveObject.Changed
+  - ReactiveUI.ReactiveObject.ThrownExceptions
+  - ReactiveUI.ReactiveObject.PropertyChanging
+  - ReactiveUI.ReactiveObject.PropertyChanged
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.Series
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.Series
+  id: Series
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: Series
+  nameWithType: MainViewModel.Series
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.Series
+  type: Property
+  source:
+    id: Series
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 23
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public IEnumerable<ISeries> Series { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IEnumerable{LiveChartsCore.ISeries}
+    content.vb: Public Property Series As IEnumerable(Of ISeries)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.Series*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
+  id: _nodeCount
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _nodeCount
+  nameWithType: MainViewModel._nodeCount
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
+  type: Field
+  source:
+    id: _nodeCount
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 28
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Количество узлов в графе.
+  example: []
+  syntax:
+    content: private int _nodeCount
+    return:
+      type: System.Int32
+    content.vb: Private _nodeCount As Integer
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._packetSize
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._packetSize
+  id: _packetSize
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _packetSize
+  nameWithType: MainViewModel._packetSize
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._packetSize
+  type: Field
+  source:
+    id: _packetSize
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 33
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Размер пакета для передачи.
+  example: []
+  syntax:
+    content: private int _packetSize
+    return:
+      type: System.Int32
+    content.vb: Private _packetSize As Integer
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  id: _selectedChannel
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _selectedChannel
+  nameWithType: MainViewModel._selectedChannel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  type: Field
+  source:
+    id: _selectedChannel
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 38
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Выбранный канал связи.
+  example: []
+  syntax:
+    content: private int _selectedChannel
+    return:
+      type: System.Int32
+    content.vb: Private _selectedChannel As Integer
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  id: Graph
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: Graph
+  nameWithType: MainViewModel.Graph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  type: Property
+  source:
+    id: Graph
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 43
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Модель графа, содержащая узлы, рёбра и потоки.
+  example: []
+  syntax:
+    content: public GraphModel Graph { get; }
+    parameters: []
+    return:
+      type: AvaloniaNetApp.Models.GraphModel
+    content.vb: Public ReadOnly Property Graph As GraphModel
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.Graph*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+  id: EditLoadMatrixCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: EditLoadMatrixCommand
+  nameWithType: MainViewModel.EditLoadMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+  type: Property
+  source:
+    id: EditLoadMatrixCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 48
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда открытия и редактирования матрицы нагрузки (load.csv).
+  example: []
+  syntax:
+    content: public ICommand EditLoadMatrixCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property EditLoadMatrixCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+  id: EditNodesMatrixCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: EditNodesMatrixCommand
+  nameWithType: MainViewModel.EditNodesMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+  type: Property
+  source:
+    id: EditNodesMatrixCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 53
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда открытия и редактирования файла с узлами (nodes.csv).
+  example: []
+  syntax:
+    content: public ICommand EditNodesMatrixCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property EditNodesMatrixCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+  id: EditPathsMatrixCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: EditPathsMatrixCommand
+  nameWithType: MainViewModel.EditPathsMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+  type: Property
+  source:
+    id: EditPathsMatrixCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 58
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда открытия и редактирования матрицы путей (paths.csv).
+  example: []
+  syntax:
+    content: public ICommand EditPathsMatrixCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property EditPathsMatrixCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  id: AddNodeCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: AddNodeCommand
+  nameWithType: MainViewModel.AddNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  type: Property
+  source:
+    id: AddNodeCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 61
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public ICommand AddNodeCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property AddNodeCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  id: RemoveNodeCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: RemoveNodeCommand
+  nameWithType: MainViewModel.RemoveNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  type: Property
+  source:
+    id: RemoveNodeCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 62
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public ICommand RemoveNodeCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property RemoveNodeCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+  id: NodeCount
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: NodeCount
+  nameWithType: MainViewModel.NodeCount
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+  type: Property
+  source:
+    id: NodeCount
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 67
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Количество узлов указанное в графическом поле ввода.
+  example: []
+  syntax:
+    content: public int NodeCount { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property NodeCount As Integer
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+  id: PacketSize
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: PacketSize
+  nameWithType: MainViewModel.PacketSize
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+  type: Property
+  source:
+    id: PacketSize
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 76
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Размер пакета указанное в графическом поле ввода.
+  example: []
+  syntax:
+    content: public int PacketSize { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property PacketSize As Integer
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  id: ChannelOptions
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: ChannelOptions
+  nameWithType: MainViewModel.ChannelOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  type: Property
+  source:
+    id: ChannelOptions
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 85
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Доступные варианты каналов связи.
+  example: []
+  syntax:
+    content: public ObservableCollection<int> ChannelOptions { get; }
+    parameters: []
+    return:
+      type: System.Collections.ObjectModel.ObservableCollection{System.Int32}
+    content.vb: Public ReadOnly Property ChannelOptions As ObservableCollection(Of Integer)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+  id: SelectedChannel
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SelectedChannel
+  nameWithType: MainViewModel.SelectedChannel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+  type: Property
+  source:
+    id: SelectedChannel
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 91
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Выбранный канал связи.
+  example: []
+  syntax:
+    content: public int SelectedChannel { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property SelectedChannel As Integer
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
+  id: selectedTopology
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: selectedTopology
+  nameWithType: MainViewModel.selectedTopology
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
+  type: Field
+  source:
+    id: selectedTopology
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 100
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Топология графа. (по умолчанию Полносвязная)
+  example: []
+  syntax:
+    content: private string selectedTopology
+    return:
+      type: System.String
+    content.vb: Private selectedTopology As String
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+  id: SelectedTopology
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SelectedTopology
+  nameWithType: MainViewModel.SelectedTopology
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+  type: Property
+  source:
+    id: SelectedTopology
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 106
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Выбранная топология графа в графическом поле выбора.
+  example: []
+  syntax:
+    content: public string SelectedTopology { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property SelectedTopology As String
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  id: TopologyOptions
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: TopologyOptions
+  nameWithType: MainViewModel.TopologyOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  type: Property
+  source:
+    id: TopologyOptions
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 115
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Доступные топологии графа.
+  example: []
+  syntax:
+    content: public ObservableCollection<string> TopologyOptions { get; }
+    parameters: []
+    return:
+      type: System.Collections.ObjectModel.ObservableCollection{System.String}
+    content.vb: Public ReadOnly Property TopologyOptions As ObservableCollection(Of String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  id: GenerateGraphCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: GenerateGraphCommand
+  nameWithType: MainViewModel.GenerateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  type: Property
+  source:
+    id: GenerateGraphCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 125
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда генерации графа по выбранной топологии.
+  example: []
+  syntax:
+    content: public ICommand GenerateGraphCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property GenerateGraphCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  id: UpdateGraphCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: UpdateGraphCommand
+  nameWithType: MainViewModel.UpdateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  type: Property
+  source:
+    id: UpdateGraphCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 131
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда обновления графа из файлов данных.
+  example: []
+  syntax:
+    content: public ICommand UpdateGraphCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property UpdateGraphCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+  id: SelectNodeCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SelectNodeCommand
+  nameWithType: MainViewModel.SelectNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+  type: Property
+  source:
+    id: SelectNodeCommand
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 133
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public ICommand SelectNodeCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property SelectNodeCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.#ctor
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.#ctor
+  id: '#ctor'
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: MainViewModel()
+  nameWithType: MainViewModel.MainViewModel()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.MainViewModel()
+  type: Constructor
+  source:
+    id: .ctor
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 138
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Конструктор. Инициализирует команды и создаёт шаблонные файлы при необходимости.
+  example: []
+  syntax:
+    content: public MainViewModel()
+    content.vb: Public Sub New()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.#ctor*
+  nameWithType.vb: MainViewModel.New()
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.New()
+  name.vb: New()
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
+  id: UpdateGraphAction
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: UpdateGraphAction()
+  nameWithType: MainViewModel.UpdateGraphAction()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction()
+  type: Method
+  source:
+    id: UpdateGraphAction
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 190
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private void UpdateGraphAction()
+    content.vb: Private Sub UpdateGraphAction()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(System.String)
+  id: OpenExcel(System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: OpenExcel(string)
+  nameWithType: MainViewModel.OpenExcel(string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(string)
+  type: Method
+  source:
+    id: OpenExcel
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 200
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: >-
+    Открывает указанный CSV-файл в Excel (или другой ассоциированной программе).
+
+    При отсутствии файла создаётся шаблон.
+  example: []
+  syntax:
+    content: private void OpenExcel(string fileName)
+    parameters:
+    - id: fileName
+      type: System.String
+      description: Имя файла (например, load.csv).
+    content.vb: Private Sub OpenExcel(fileName As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel*
+  nameWithType.vb: MainViewModel.OpenExcel(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(String)
+  name.vb: OpenExcel(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)
+  id: CreateTemplate(System.String,System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: CreateTemplate(string, string)
+  nameWithType: MainViewModel.CreateTemplate(string, string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(string, string)
+  type: Method
+  source:
+    id: CreateTemplate
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 231
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Создаёт шаблонный CSV-файл для указанного типа матрицы\таблицы.
+  example: []
+  syntax:
+    content: private void CreateTemplate(string type, string path)
+    parameters:
+    - id: type
+      type: System.String
+      description: Тип (load/nodes/paths).
+    - id: path
+      type: System.String
+      description: Путь к создаваемому файлу.
+    content.vb: Private Sub CreateTemplate(type As String, path As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate*
+  nameWithType.vb: MainViewModel.CreateTemplate(String, String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(String, String)
+  name.vb: CreateTemplate(String, String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(System.String)
+  id: LoadNodesFromFile(System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadNodesFromFile(string)
+  nameWithType: MainViewModel.LoadNodesFromFile(string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(string)
+  type: Method
+  source:
+    id: LoadNodesFromFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 268
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает список узлов из CSV-файла.
+  example: []
+  syntax:
+    content: private List<Node> LoadNodesFromFile(string path)
+    parameters:
+    - id: path
+      type: System.String
+      description: Путь к файлу nodes.csv.
+    return:
+      type: System.Collections.Generic.List{AvaloniaNetApp.Models.Node}
+      description: Список узлов.
+    content.vb: Private Function LoadNodesFromFile(path As String) As List(Of Node)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile*
+  nameWithType.vb: MainViewModel.LoadNodesFromFile(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(String)
+  name.vb: LoadNodesFromFile(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)
+  id: LoadMatrixFromFile(System.String,System.Int32)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadMatrixFromFile(string, int)
+  nameWithType: MainViewModel.LoadMatrixFromFile(string, int)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(string, int)
+  type: Method
+  source:
+    id: LoadMatrixFromFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 308
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает матрицу нагрузки NxN из CSV.
+  example: []
+  syntax:
+    content: private double[,] LoadMatrixFromFile(string path, int nodeCount)
+    parameters:
+    - id: path
+      type: System.String
+      description: Путь к файлу load.csv.
+    - id: nodeCount
+      type: System.Int32
+      description: Количество узлов.
+    return:
+      type: System.Double[,]
+      description: Матрица нагрузок.
+    content.vb: Private Function LoadMatrixFromFile(path As String, nodeCount As Integer) As Double(,)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile*
+  nameWithType.vb: MainViewModel.LoadMatrixFromFile(String, Integer)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(String, Integer)
+  name.vb: LoadMatrixFromFile(String, Integer)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(System.String,System.Int32)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(System.String,System.Int32)
+  id: LoadPathsFromFile(System.String,System.Int32)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadPathsFromFile(string, int)
+  nameWithType: MainViewModel.LoadPathsFromFile(string, int)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(string, int)
+  type: Method
+  source:
+    id: LoadPathsFromFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 331
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает матрицу маршрутов NxN из CSV.
+  example: []
+  syntax:
+    content: private int[,] LoadPathsFromFile(string path, int nodeCount)
+    parameters:
+    - id: path
+      type: System.String
+      description: Путь к файлу paths.csv.
+    - id: nodeCount
+      type: System.Int32
+      description: Количество узлов.
+    return:
+      type: System.Int32[,]
+      description: Матрица маршрутов (int[,] с индексами следующего узла на пути).
+    content.vb: Private Function LoadPathsFromFile(path As String, nodeCount As Integer) As Integer(,)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile*
+  nameWithType.vb: MainViewModel.LoadPathsFromFile(String, Integer)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(String, Integer)
+  name.vb: LoadPathsFromFile(String, Integer)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  id: UpdateGraph
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: UpdateGraph()
+  nameWithType: MainViewModel.UpdateGraph()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph()
+  type: Method
+  source:
+    id: UpdateGraph
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 359
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: >-
+    Обновляет граф по данным из CSV-файлов (узлы, рёбра, нагрузки).
+
+    Пересчитывает потоки.
+  remarks: >-
+    - Загружает узлы из <code>nodes.csv</code>.  
+
+    - Загружает рёбра из <code>paths.csv</code>.  
+
+    - Загружает матрицу нагрузок из <code>load.csv</code>.  
+
+    - После загрузки вызывает <xref href="AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel%2cSystem.Double%5b0%3a%2c0%3a%5d%2cSystem.Int32%5b0%3a%2c0%3a%5d)" data-throw-if-not-resolved="false"></xref> для перерасчёта потоков.  
+
+    Если хотя бы один файл отсутствует — выводится сообщение в консоль, загрузка прерывается.
+  example: []
+  syntax:
+    content: private void UpdateGraph()
+    content.vb: Private Sub UpdateGraph()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  id: ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: ComputeFlows(GraphModel, double[,], int[,])
+  nameWithType: MainViewModel.ComputeFlows(GraphModel, double[,], int[,])
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel, double[,], int[,])
+  type: Method
+  source:
+    id: ComputeFlows
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 415
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Вычисляет потоки в графе на основе матрицы нагрузок и маршрутов.
+  remarks: >-
+    Алгоритм работы:  
+
+    1. Обнуляет текущие потоки на рёбрах.  
+
+    2. Для каждой пары узлов (i, j):  
+       - Использует <code>pathsMatrix</code> для пошагового перемещения от i к j.  
+       - Увеличивает поток на соответствующих рёбрах на величину <code>loadMatrix[i,j]</code>.  
+    В итоге каждое ребро содержит суммарный поток через него.
+  example: []
+  syntax:
+    content: private void ComputeFlows(GraphModel graph, double[,] loadMatrix, int[,] pathsMatrix)
+    parameters:
+    - id: graph
+      type: AvaloniaNetApp.Models.GraphModel
+      description: Модель графа.
+    - id: loadMatrix
+      type: System.Double[,]
+      description: Матрица нагрузок.
+    - id: pathsMatrix
+      type: System.Int32[,]
+      description: Матрица маршрутов.
+    content.vb: Private Sub ComputeFlows(graph As GraphModel, loadMatrix As Double(,), pathsMatrix As Integer(,))
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows*
+  nameWithType.vb: MainViewModel.ComputeFlows(GraphModel, Double(,), Integer(,))
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel, Double(,), Integer(,))
+  name.vb: ComputeFlows(GraphModel, Double(,), Integer(,))
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
+  id: GenerateGraph
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: GenerateGraph()
+  nameWithType: MainViewModel.GenerateGraph()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph()
+  type: Method
+  source:
+    id: GenerateGraph
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 462
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: >-
+    Генерирует рёбра графа по выбранной топологии (полносвязная, звезда, кольцо).
+
+    Сохраняет результат в paths.csv.
+  remarks: >-
+    - <b>Полносвязная</b>: создаются рёбра между каждой парой узлов.  
+
+    - <b>Звезда</b>: вычисляется геометрический центр всех узлов, затем выбирается ближайший к центру узел — он становится центральным. Все остальные соединяются с ним.  
+
+    - <b>Кольцо</b>: вычисляется центр всех узлов, узлы сортируются по углу относительно центра (через <code>Math.Atan2</code>), и соединяются последовательно в кольцо.  
+
+    После генерации результат сохраняется в <code>paths.csv</code>, затем вызывается <xref href="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph" data-throw-if-not-resolved="false"></xref> для обновления модели.
+  example: []
+  syntax:
+    content: private void GenerateGraph()
+    content.vb: Private Sub GenerateGraph()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
+  id: LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadEdgesFromFile(string, ObservableCollection<Node>)
+  nameWithType: MainViewModel.LoadEdgesFromFile(string, ObservableCollection<Node>)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(string, System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.Node>)
+  type: Method
+  source:
+    id: LoadEdgesFromFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 534
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает рёбра графа из CSV-файла.
+  remarks: >-
+    Формат CSV:  
+
+    - Первая строка — заголовок с номерами узлов.  
+
+    - Каждая последующая строка:  
+      - Первый элемент — ID исходного узла.  
+      - Остальные элементы — ID целевых узлов или "0", если ребра нет.
+  example: []
+  syntax:
+    content: private List<Edge> LoadEdgesFromFile(string path, ObservableCollection<Node> nodes)
+    parameters:
+    - id: path
+      type: System.String
+      description: Путь к файлу paths.csv.
+    - id: nodes
+      type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+      description: Список узлов.
+    return:
+      type: System.Collections.Generic.List{AvaloniaNetApp.Models.Edge}
+      description: Список рёбер.
+    content.vb: Private Function LoadEdgesFromFile(path As String, nodes As ObservableCollection(Of Node)) As List(Of Edge)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile*
+  nameWithType.vb: MainViewModel.LoadEdgesFromFile(String, ObservableCollection(Of Node))
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(String, System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.Node))
+  name.vb: LoadEdgesFromFile(String, ObservableCollection(Of Node))
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
+  id: SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SaveEdgesToFile(IEnumerable<Edge>, string)
+  nameWithType: MainViewModel.SaveEdgesToFile(IEnumerable<Edge>, string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>, string)
+  type: Method
+  source:
+    id: SaveEdgesToFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 571
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Сохраняет рёбра графа в CSV-файл.
+  remarks: >-
+    Формат CSV:  
+
+    - Первая строка: заголовок с номерами всех узлов.  
+
+    - Каждая последующая строка описывает исходящий узел:  
+      - Первый элемент — его ID.  
+      - Остальные элементы: номер целевого узла, если ребро существует; "0", если рёбра нет.  
+    Таким образом получается матрица смежности с номерами узлов вместо единиц.
+  example: []
+  syntax:
+    content: private void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
+    parameters:
+    - id: edges
+      type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+      description: Коллекция рёбер.
+    - id: path
+      type: System.String
+      description: Путь к файлу.
+    content.vb: Private Sub SaveEdgesToFile(edges As IEnumerable(Of Edge), path As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*
+  nameWithType.vb: MainViewModel.SaveEdgesToFile(IEnumerable(Of Edge), String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge), String)
+  name.vb: SaveEdgesToFile(IEnumerable(Of Edge), String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)
+  id: SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SaveNodesToFile(IEnumerable<Node>, string)
+  nameWithType: MainViewModel.SaveNodesToFile(IEnumerable<Node>, string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>, string)
+  type: Method
+  source:
+    id: SaveNodesToFile
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 593
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private void SaveNodesToFile(IEnumerable<Node> nodes, string path)
+    parameters:
+    - id: nodes
+      type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+    - id: path
+      type: System.String
+    content.vb: Private Sub SaveNodesToFile(nodes As IEnumerable(Of Node), path As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile*
+  nameWithType.vb: MainViewModel.SaveNodesToFile(IEnumerable(Of Node), String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Node), String)
+  name.vb: SaveNodesToFile(IEnumerable(Of Node), String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNode(System.Double,System.Double)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.AddNode(System.Double,System.Double)
+  id: AddNode(System.Double,System.Double)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: AddNode(double, double)
+  nameWithType: MainViewModel.AddNode(double, double)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNode(double, double)
+  type: Method
+  source:
+    id: AddNode
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 603
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public void AddNode(double x, double y)
+    parameters:
+    - id: x
+      type: System.Double
+    - id: y
+      type: System.Double
+    content.vb: Public Sub AddNode(x As Double, y As Double)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.AddNode*
+  nameWithType.vb: MainViewModel.AddNode(Double, Double)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.AddNode(Double, Double)
+  name.vb: AddNode(Double, Double)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
+  id: _selectedNode
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _selectedNode
+  nameWithType: MainViewModel._selectedNode
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
+  type: Field
+  source:
+    id: _selectedNode
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 609
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private Node? _selectedNode
+    return:
+      type: AvaloniaNetApp.Models.Node
+    content.vb: Private _selectedNode As Node
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+  id: SelectedNode
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SelectedNode
+  nameWithType: MainViewModel.SelectedNode
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+  type: Property
+  source:
+    id: SelectedNode
+    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
+    startLine: 610
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public Node? SelectedNode { get; set; }
+    parameters: []
+    return:
+      type: AvaloniaNetApp.Models.Node
+    content.vb: Public Property SelectedNode As Node
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode*
+references:
+- uid: AvaloniaNetApp.ViewModels
+  commentId: N:AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.html
+  name: AvaloniaNetApp.ViewModels
+  nameWithType: AvaloniaNetApp.ViewModels
+  fullName: AvaloniaNetApp.ViewModels
+  spec.csharp:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.ViewModels
+    name: ViewModels
+    href: AvaloniaNetApp.ViewModels.html
+  spec.vb:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.ViewModels
+    name: ViewModels
+    href: AvaloniaNetApp.ViewModels.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: ReactiveUI.ReactiveObject
+  commentId: T:ReactiveUI.ReactiveObject
+  parent: ReactiveUI
+  isExternal: true
+  name: ReactiveObject
+  nameWithType: ReactiveObject
+  fullName: ReactiveUI.ReactiveObject
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase
+  commentId: T:AvaloniaNetApp.ViewModels.ViewModelBase
+  parent: AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html
+  name: ViewModelBase
+  nameWithType: ViewModelBase
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase
+- uid: ReactiveUI.IReactiveNotifyPropertyChanged{ReactiveUI.IReactiveObject}
+  commentId: T:ReactiveUI.IReactiveNotifyPropertyChanged{ReactiveUI.IReactiveObject}
+  parent: ReactiveUI
+  definition: ReactiveUI.IReactiveNotifyPropertyChanged`1
+  name: IReactiveNotifyPropertyChanged<IReactiveObject>
+  nameWithType: IReactiveNotifyPropertyChanged<IReactiveObject>
+  fullName: ReactiveUI.IReactiveNotifyPropertyChanged<ReactiveUI.IReactiveObject>
+  nameWithType.vb: IReactiveNotifyPropertyChanged(Of IReactiveObject)
+  fullName.vb: ReactiveUI.IReactiveNotifyPropertyChanged(Of ReactiveUI.IReactiveObject)
+  name.vb: IReactiveNotifyPropertyChanged(Of IReactiveObject)
+  spec.csharp:
+  - uid: ReactiveUI.IReactiveNotifyPropertyChanged`1
+    name: IReactiveNotifyPropertyChanged
+    isExternal: true
+  - name: <
+  - uid: ReactiveUI.IReactiveObject
+    name: IReactiveObject
+    isExternal: true
+  - name: '>'
+  spec.vb:
+  - uid: ReactiveUI.IReactiveNotifyPropertyChanged`1
+    name: IReactiveNotifyPropertyChanged
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: ReactiveUI.IReactiveObject
+    name: IReactiveObject
+    isExternal: true
+  - name: )
+- uid: ReactiveUI.IHandleObservableErrors
+  commentId: T:ReactiveUI.IHandleObservableErrors
+  parent: ReactiveUI
+  isExternal: true
+  name: IHandleObservableErrors
+  nameWithType: IHandleObservableErrors
+  fullName: ReactiveUI.IHandleObservableErrors
+- uid: ReactiveUI.IReactiveObject
+  commentId: T:ReactiveUI.IReactiveObject
+  parent: ReactiveUI
+  isExternal: true
+  name: IReactiveObject
+  nameWithType: IReactiveObject
+  fullName: ReactiveUI.IReactiveObject
+- uid: System.ComponentModel.INotifyPropertyChanged
+  commentId: T:System.ComponentModel.INotifyPropertyChanged
+  parent: System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanged
+  name: INotifyPropertyChanged
+  nameWithType: INotifyPropertyChanged
+  fullName: System.ComponentModel.INotifyPropertyChanged
+- uid: System.ComponentModel.INotifyPropertyChanging
+  commentId: T:System.ComponentModel.INotifyPropertyChanging
+  parent: System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanging
+  name: INotifyPropertyChanging
+  nameWithType: INotifyPropertyChanging
+  fullName: System.ComponentModel.INotifyPropertyChanging
+- uid: Splat.IEnableLogger
+  commentId: T:Splat.IEnableLogger
+  parent: Splat
+  isExternal: true
+  name: IEnableLogger
+  nameWithType: IEnableLogger
+  fullName: Splat.IEnableLogger
+- uid: ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
+  commentId: M:ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangingeventargs
+  name: IReactiveObject.RaisePropertyChanging(PropertyChangingEventArgs)
+  nameWithType: ReactiveObject.IReactiveObject.RaisePropertyChanging(PropertyChangingEventArgs)
+  fullName: ReactiveUI.ReactiveObject.ReactiveUI.IReactiveObject.RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
+  spec.csharp:
+  - uid: ReactiveUI.IReactiveObject
+    name: IReactiveObject
+    isExternal: true
+  - name: .
+  - uid: ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
+    name: RaisePropertyChanging
+    isExternal: true
+  - name: (
+  - uid: System.ComponentModel.PropertyChangingEventArgs
+    name: PropertyChangingEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangingeventargs
+  - name: )
+- uid: ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
+  commentId: M:ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangedeventargs
+  name: IReactiveObject.RaisePropertyChanged(PropertyChangedEventArgs)
+  nameWithType: ReactiveObject.IReactiveObject.RaisePropertyChanged(PropertyChangedEventArgs)
+  fullName: ReactiveUI.ReactiveObject.ReactiveUI.IReactiveObject.RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
+  spec.csharp:
+  - uid: ReactiveUI.IReactiveObject
+    name: IReactiveObject
+    isExternal: true
+  - name: .
+  - uid: ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
+    name: RaisePropertyChanged
+    isExternal: true
+  - name: (
+  - uid: System.ComponentModel.PropertyChangedEventArgs
+    name: PropertyChangedEventArgs
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangedeventargs
+  - name: )
+- uid: ReactiveUI.ReactiveObject.SuppressChangeNotifications
+  commentId: M:ReactiveUI.ReactiveObject.SuppressChangeNotifications
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: SuppressChangeNotifications()
+  nameWithType: ReactiveObject.SuppressChangeNotifications()
+  fullName: ReactiveUI.ReactiveObject.SuppressChangeNotifications()
+  spec.csharp:
+  - uid: ReactiveUI.ReactiveObject.SuppressChangeNotifications
+    name: SuppressChangeNotifications
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: ReactiveUI.ReactiveObject.SuppressChangeNotifications
+    name: SuppressChangeNotifications
+    isExternal: true
+  - name: (
+  - name: )
+- uid: ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled
+  commentId: M:ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: AreChangeNotificationsEnabled()
+  nameWithType: ReactiveObject.AreChangeNotificationsEnabled()
+  fullName: ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled()
+  spec.csharp:
+  - uid: ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled
+    name: AreChangeNotificationsEnabled
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: ReactiveUI.ReactiveObject.AreChangeNotificationsEnabled
+    name: AreChangeNotificationsEnabled
+    isExternal: true
+  - name: (
+  - name: )
+- uid: ReactiveUI.ReactiveObject.DelayChangeNotifications
+  commentId: M:ReactiveUI.ReactiveObject.DelayChangeNotifications
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: DelayChangeNotifications()
+  nameWithType: ReactiveObject.DelayChangeNotifications()
+  fullName: ReactiveUI.ReactiveObject.DelayChangeNotifications()
+  spec.csharp:
+  - uid: ReactiveUI.ReactiveObject.DelayChangeNotifications
+    name: DelayChangeNotifications
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: ReactiveUI.ReactiveObject.DelayChangeNotifications
+    name: DelayChangeNotifications
+    isExternal: true
+  - name: (
+  - name: )
+- uid: ReactiveUI.ReactiveObject.Changing
+  commentId: P:ReactiveUI.ReactiveObject.Changing
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: Changing
+  nameWithType: ReactiveObject.Changing
+  fullName: ReactiveUI.ReactiveObject.Changing
+- uid: ReactiveUI.ReactiveObject.Changed
+  commentId: P:ReactiveUI.ReactiveObject.Changed
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: Changed
+  nameWithType: ReactiveObject.Changed
+  fullName: ReactiveUI.ReactiveObject.Changed
+- uid: ReactiveUI.ReactiveObject.ThrownExceptions
+  commentId: P:ReactiveUI.ReactiveObject.ThrownExceptions
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: ThrownExceptions
+  nameWithType: ReactiveObject.ThrownExceptions
+  fullName: ReactiveUI.ReactiveObject.ThrownExceptions
+- uid: ReactiveUI.ReactiveObject.PropertyChanging
+  commentId: E:ReactiveUI.ReactiveObject.PropertyChanging
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: PropertyChanging
+  nameWithType: ReactiveObject.PropertyChanging
+  fullName: ReactiveUI.ReactiveObject.PropertyChanging
+- uid: ReactiveUI.ReactiveObject.PropertyChanged
+  commentId: E:ReactiveUI.ReactiveObject.PropertyChanged
+  parent: ReactiveUI.ReactiveObject
+  isExternal: true
+  name: PropertyChanged
+  nameWithType: ReactiveObject.PropertyChanged
+  fullName: ReactiveUI.ReactiveObject.PropertyChanged
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: ReactiveUI
+  commentId: N:ReactiveUI
+  isExternal: true
+  name: ReactiveUI
+  nameWithType: ReactiveUI
+  fullName: ReactiveUI
+- uid: ReactiveUI.IReactiveNotifyPropertyChanged`1
+  commentId: T:ReactiveUI.IReactiveNotifyPropertyChanged`1
+  isExternal: true
+  name: IReactiveNotifyPropertyChanged<TSender>
+  nameWithType: IReactiveNotifyPropertyChanged<TSender>
+  fullName: ReactiveUI.IReactiveNotifyPropertyChanged<TSender>
+  nameWithType.vb: IReactiveNotifyPropertyChanged(Of TSender)
+  fullName.vb: ReactiveUI.IReactiveNotifyPropertyChanged(Of TSender)
+  name.vb: IReactiveNotifyPropertyChanged(Of TSender)
+  spec.csharp:
+  - uid: ReactiveUI.IReactiveNotifyPropertyChanged`1
+    name: IReactiveNotifyPropertyChanged
+    isExternal: true
+  - name: <
+  - name: TSender
+  - name: '>'
+  spec.vb:
+  - uid: ReactiveUI.IReactiveNotifyPropertyChanged`1
+    name: IReactiveNotifyPropertyChanged
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TSender
+  - name: )
+- uid: System.ComponentModel
+  commentId: N:System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.ComponentModel
+  nameWithType: System.ComponentModel
+  fullName: System.ComponentModel
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.ComponentModel
+    name: ComponentModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.ComponentModel
+    name: ComponentModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel
+- uid: Splat
+  commentId: N:Splat
+  isExternal: true
+  name: Splat
+  nameWithType: Splat
+  fullName: Splat
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.Series*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.Series
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_Series
+  name: Series
+  nameWithType: MainViewModel.Series
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.Series
+- uid: System.Collections.Generic.IEnumerable{LiveChartsCore.ISeries}
+  commentId: T:System.Collections.Generic.IEnumerable{LiveChartsCore.ISeries}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ISeries>
+  nameWithType: IEnumerable<ISeries>
+  fullName: System.Collections.Generic.IEnumerable<LiveChartsCore.ISeries>
+  nameWithType.vb: IEnumerable(Of ISeries)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of LiveChartsCore.ISeries)
+  name.vb: IEnumerable(Of ISeries)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: LiveChartsCore.ISeries
+    name: ISeries
+    isExternal: true
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: LiveChartsCore.ISeries
+    name: ISeries
+    isExternal: true
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.Graph*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_Graph
+  name: Graph
+  nameWithType: MainViewModel.Graph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.Graph
+- uid: AvaloniaNetApp.Models.GraphModel
+  commentId: T:AvaloniaNetApp.Models.GraphModel
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.GraphModel.html
+  name: GraphModel
+  nameWithType: GraphModel
+  fullName: AvaloniaNetApp.Models.GraphModel
+- uid: AvaloniaNetApp.Models
+  commentId: N:AvaloniaNetApp.Models
+  href: AvaloniaNetApp.html
+  name: AvaloniaNetApp.Models
+  nameWithType: AvaloniaNetApp.Models
+  fullName: AvaloniaNetApp.Models
+  spec.csharp:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html
+  spec.vb:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.Models
+    name: Models
+    href: AvaloniaNetApp.Models.html
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditLoadMatrixCommand
+  name: EditLoadMatrixCommand
+  nameWithType: MainViewModel.EditLoadMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
+- uid: System.Windows.Input.ICommand
+  commentId: T:System.Windows.Input.ICommand
+  parent: System.Windows.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand
+  name: ICommand
+  nameWithType: ICommand
+  fullName: System.Windows.Input.ICommand
+- uid: System.Windows.Input
+  commentId: N:System.Windows.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Input
+  nameWithType: System.Windows.Input
+  fullName: System.Windows.Input
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditNodesMatrixCommand
+  name: EditNodesMatrixCommand
+  nameWithType: MainViewModel.EditNodesMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditPathsMatrixCommand
+  name: EditPathsMatrixCommand
+  nameWithType: MainViewModel.EditPathsMatrixCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AddNodeCommand
+  name: AddNodeCommand
+  nameWithType: MainViewModel.AddNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_RemoveNodeCommand
+  name: RemoveNodeCommand
+  nameWithType: MainViewModel.RemoveNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_NodeCount
+  name: NodeCount
+  nameWithType: MainViewModel.NodeCount
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_PacketSize
+  name: PacketSize
+  nameWithType: MainViewModel.PacketSize
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ChannelOptions
+  name: ChannelOptions
+  nameWithType: MainViewModel.ChannelOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+- uid: System.Collections.ObjectModel.ObservableCollection{System.Int32}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{System.Int32}
+  parent: System.Collections.ObjectModel
+  definition: System.Collections.ObjectModel.ObservableCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<int>
+  nameWithType: ObservableCollection<int>
+  fullName: System.Collections.ObjectModel.ObservableCollection<int>
+  nameWithType.vb: ObservableCollection(Of Integer)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of Integer)
+  name.vb: ObservableCollection(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.ObjectModel.ObservableCollection`1
+  commentId: T:System.Collections.ObjectModel.ObservableCollection`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<T>
+  nameWithType: ObservableCollection<T>
+  fullName: System.Collections.ObjectModel.ObservableCollection<T>
+  nameWithType.vb: ObservableCollection(Of T)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of T)
+  name.vb: ObservableCollection(Of T)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.ObjectModel
+  commentId: N:System.Collections.ObjectModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.ObjectModel
+  nameWithType: System.Collections.ObjectModel
+  fullName: System.Collections.ObjectModel
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.ObjectModel
+    name: ObjectModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.ObjectModel
+    name: ObjectModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SelectedChannel
+  name: SelectedChannel
+  nameWithType: MainViewModel.SelectedChannel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SelectedTopology
+  name: SelectedTopology
+  nameWithType: MainViewModel.SelectedTopology
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_TopologyOptions
+  name: TopologyOptions
+  nameWithType: MainViewModel.TopologyOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+- uid: System.Collections.ObjectModel.ObservableCollection{System.String}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{System.String}
+  parent: System.Collections.ObjectModel
+  definition: System.Collections.ObjectModel.ObservableCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<string>
+  nameWithType: ObservableCollection<string>
+  fullName: System.Collections.ObjectModel.ObservableCollection<string>
+  nameWithType.vb: ObservableCollection(Of String)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of String)
+  name.vb: ObservableCollection(Of String)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraphCommand
+  name: GenerateGraphCommand
+  nameWithType: MainViewModel.GenerateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphCommand
+  name: UpdateGraphCommand
+  nameWithType: MainViewModel.UpdateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SelectNodeCommand
+  name: SelectNodeCommand
+  nameWithType: MainViewModel.SelectNodeCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.#ctor*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.#ctor
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel__ctor
+  name: MainViewModel
+  nameWithType: MainViewModel.MainViewModel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.MainViewModel
+  nameWithType.vb: MainViewModel.New
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.New
+  name.vb: New
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphAction
+  name: UpdateGraphAction
+  nameWithType: MainViewModel.UpdateGraphAction
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_OpenExcel_System_String_
+  name: OpenExcel
+  nameWithType: MainViewModel.OpenExcel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateTemplate_System_String_System_String_
+  name: CreateTemplate
+  nameWithType: MainViewModel.CreateTemplate
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadNodesFromFile_System_String_
+  name: LoadNodesFromFile
+  nameWithType: MainViewModel.LoadNodesFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile
+- uid: System.Collections.Generic.List{AvaloniaNetApp.Models.Node}
+  commentId: T:System.Collections.Generic.List{AvaloniaNetApp.Models.Node}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Node>
+  nameWithType: List<Node>
+  fullName: System.Collections.Generic.List<AvaloniaNetApp.Models.Node>
+  nameWithType.vb: List(Of Node)
+  fullName.vb: System.Collections.Generic.List(Of AvaloniaNetApp.Models.Node)
+  name.vb: List(Of Node)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadMatrixFromFile_System_String_System_Int32_
+  name: LoadMatrixFromFile
+  nameWithType: MainViewModel.LoadMatrixFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile
+- uid: System.Double[,]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double[,]
+  nameWithType: double[,]
+  fullName: double[,]
+  nameWithType.vb: Double(,)
+  fullName.vb: Double(,)
+  name.vb: Double(,)
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '['
+  - name: ','
+  - name: ']'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: (
+  - name: ','
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadPathsFromFile_System_String_System_Int32_
+  name: LoadPathsFromFile
+  nameWithType: MainViewModel.LoadPathsFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile
+- uid: System.Int32[,]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int[,]
+  nameWithType: int[,]
+  fullName: int[,]
+  nameWithType.vb: Integer(,)
+  fullName.vb: Integer(,)
+  name.vb: Integer(,)
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '['
+  - name: ','
+  - name: ']'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: (
+  - name: ','
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  isExternal: true
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0
+  name: ComputeFlows(GraphModel, double[,], int[,])
+  nameWithType: MainViewModel.ComputeFlows(GraphModel, double[,], int[,])
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel, double[,], int[,])
+  nameWithType.vb: MainViewModel.ComputeFlows(GraphModel, Double(,), Integer(,))
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel, Double(,), Integer(,))
+  name.vb: ComputeFlows(GraphModel, Double(,), Integer(,))
+  spec.csharp:
+  - uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+    name: ComputeFlows
+    href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0
+  - name: (
+  - uid: AvaloniaNetApp.Models.GraphModel
+    name: GraphModel
+    href: AvaloniaNetApp.Models.GraphModel.html
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '['
+  - name: ','
+  - name: ']'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '['
+  - name: ','
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+    name: ComputeFlows
+    href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0
+  - name: (
+  - uid: AvaloniaNetApp.Models.GraphModel
+    name: GraphModel
+    href: AvaloniaNetApp.Models.GraphModel.html
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: (
+  - name: ','
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: (
+  - name: ','
+  - name: )
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph
+  name: UpdateGraph
+  nameWithType: MainViewModel.UpdateGraph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0
+  name: ComputeFlows
+  nameWithType: MainViewModel.ComputeFlows
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph
+  name: UpdateGraph()
+  nameWithType: MainViewModel.UpdateGraph()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph()
+  spec.csharp:
+  - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+    name: UpdateGraph
+    href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
+    name: UpdateGraph
+    href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph
+  - name: (
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraph
+  name: GenerateGraph
+  nameWithType: MainViewModel.GenerateGraph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesFromFile_System_String_System_Collections_ObjectModel_ObservableCollection_AvaloniaNetApp_Models_Node__
+  name: LoadEdgesFromFile
+  nameWithType: MainViewModel.LoadEdgesFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile
+- uid: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
+  parent: System.Collections.ObjectModel
+  definition: System.Collections.ObjectModel.ObservableCollection`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  name: ObservableCollection<Node>
+  nameWithType: ObservableCollection<Node>
+  fullName: System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.Node>
+  nameWithType.vb: ObservableCollection(Of Node)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.Node)
+  name.vb: ObservableCollection(Of Node)
+  spec.csharp:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.ObjectModel.ObservableCollection`1
+    name: ObservableCollection
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: )
+- uid: System.Collections.Generic.List{AvaloniaNetApp.Models.Edge}
+  commentId: T:System.Collections.Generic.List{AvaloniaNetApp.Models.Edge}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Edge>
+  nameWithType: List<Edge>
+  fullName: System.Collections.Generic.List<AvaloniaNetApp.Models.Edge>
+  nameWithType.vb: List(Of Edge)
+  fullName.vb: System.Collections.Generic.List(Of AvaloniaNetApp.Models.Edge)
+  name.vb: List(Of Edge)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String_
+  name: SaveEdgesToFile
+  nameWithType: MainViewModel.SaveEdgesToFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
+- uid: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+  commentId: T:System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<Edge>
+  nameWithType: IEnumerable<Edge>
+  fullName: System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>
+  nameWithType.vb: IEnumerable(Of Edge)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge)
+  name.vb: IEnumerable(Of Edge)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Edge
+    name: Edge
+    href: AvaloniaNetApp.Models.Edge.html
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveNodesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Node__System_String_
+  name: SaveNodesToFile
+  nameWithType: MainViewModel.SaveNodesToFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile
+- uid: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+  commentId: T:System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<Node>
+  nameWithType: IEnumerable<Node>
+  fullName: System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>
+  nameWithType.vb: IEnumerable(Of Node)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Node)
+  name.vb: IEnumerable(Of Node)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: AvaloniaNetApp.Models.Node
+    name: Node
+    href: AvaloniaNetApp.Models.Node.html
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNode*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.AddNode
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AddNode_System_Double_System_Double_
+  name: AddNode
+  nameWithType: MainViewModel.AddNode
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNode
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: AvaloniaNetApp.Models.Node
+  commentId: T:AvaloniaNetApp.Models.Node
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.Node.html
+  name: Node
+  nameWithType: Node
+  fullName: AvaloniaNetApp.Models.Node
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SelectedNode
+  name: SelectedNode
+  nameWithType: MainViewModel.SelectedNode
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode

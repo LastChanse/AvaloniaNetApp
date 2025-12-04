@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MainViewModel | avaloniaNet </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MainViewModel | avaloniaNet ">
+      
+      <meta name="description" content="Модель представления главной страницы. Управляет узлами, рёбрами, топологиями и вычислением потоков в графе.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="avaloniaNet">
+            avaloniaNet
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AvaloniaNetApp.ViewModels.MainViewModel">
+
+
+
+  <h1 id="AvaloniaNetApp_ViewModels_MainViewModel" data-uid="AvaloniaNetApp.ViewModels.MainViewModel" class="text-break">
+Class MainViewModel  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AvaloniaNetApp.html">AvaloniaNetApp</a>.<a class="xref" href="AvaloniaNetApp.ViewModels.html">ViewModels</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AvaloniaNetApp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Модель представления главной страницы.
+Управляет узлами, рёбрами, топологиями и вычислением потоков в графе.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class MainViewModel : ViewModelBase, IReactiveNotifyPropertyChanged&lt;IReactiveObject&gt;, IHandleObservableErrors, IReactiveObject, INotifyPropertyChanged, INotifyPropertyChanging, IEnableLogger</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ReactiveObject</span></div>
+      <div><a class="xref" href="AvaloniaNetApp.ViewModels.ViewModelBase.html">ViewModelBase</a></div>
+      <div><span class="xref">MainViewModel</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><span class="xref">IReactiveNotifyPropertyChanged</span>&lt;<span class="xref">IReactiveObject</span>&gt;</div>
+      <div><span class="xref">IHandleObservableErrors</span></div>
+      <div><span class="xref">IReactiveObject</span></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanged">INotifyPropertyChanged</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanging">INotifyPropertyChanging</a></div>
+      <div><span class="xref">IEnableLogger</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangingeventargs">ReactiveObject.IReactiveObject.RaisePropertyChanging(PropertyChangingEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangedeventargs">ReactiveObject.IReactiveObject.RaisePropertyChanged(PropertyChangedEventArgs)</a>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.SuppressChangeNotifications()</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.AreChangeNotificationsEnabled()</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.DelayChangeNotifications()</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.Changing</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.Changed</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.ThrownExceptions</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.PropertyChanging</span>
+    </div>
+    <div>
+      <span class="xref">ReactiveObject.PropertyChanged</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel__ctor_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.#ctor*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel__ctor" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.#ctor">
+  MainViewModel()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Конструктор. Инициализирует команды и создаёт шаблонные файлы при необходимости.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MainViewModel()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel__nodeCount" data-uid="AvaloniaNetApp.ViewModels.MainViewModel._nodeCount">
+  _nodeCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Количество узлов в графе.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private int _nodeCount</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel__packetSize" data-uid="AvaloniaNetApp.ViewModels.MainViewModel._packetSize">
+  _packetSize
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Размер пакета для передачи.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private int _packetSize</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel__selectedChannel" data-uid="AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel">
+  _selectedChannel
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Выбранный канал связи.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private int _selectedChannel</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel__selectedNode" data-uid="AvaloniaNetApp.ViewModels.MainViewModel._selectedNode">
+  _selectedNode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private Node? _selectedNode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AvaloniaNetApp.Models.Node.html">Node</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_selectedTopology" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology">
+  selectedTopology
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Топология графа. (по умолчанию Полносвязная)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private string selectedTopology</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_AddNodeCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_AddNodeCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand">
+  AddNodeCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand AddNodeCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_ChannelOptions_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_ChannelOptions" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions">
+  ChannelOptions
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Доступные варианты каналов связи.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObservableCollection&lt;int&gt; ChannelOptions { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1">ObservableCollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_EditLoadMatrixCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_EditLoadMatrixCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand">
+  EditLoadMatrixCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Команда открытия и редактирования матрицы нагрузки (load.csv).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand EditLoadMatrixCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_EditNodesMatrixCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_EditNodesMatrixCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand">
+  EditNodesMatrixCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Команда открытия и редактирования файла с узлами (nodes.csv).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand EditNodesMatrixCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_EditPathsMatrixCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_EditPathsMatrixCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand">
+  EditPathsMatrixCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Команда открытия и редактирования матрицы путей (paths.csv).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand EditPathsMatrixCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraphCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraphCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand">
+  GenerateGraphCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Команда генерации графа по выбранной топологии.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand GenerateGraphCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_Graph_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.Graph*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_Graph" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.Graph">
+  Graph
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Модель графа, содержащая узлы, рёбра и потоки.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GraphModel Graph { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AvaloniaNetApp.Models.GraphModel.html">GraphModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_NodeCount_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.NodeCount*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_NodeCount" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.NodeCount">
+  NodeCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Количество узлов указанное в графическом поле ввода.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int NodeCount { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_PacketSize_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.PacketSize*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_PacketSize" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.PacketSize">
+  PacketSize
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Размер пакета указанное в графическом поле ввода.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PacketSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_RemoveNodeCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_RemoveNodeCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand">
+  RemoveNodeCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand RemoveNodeCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SelectNodeCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SelectNodeCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand">
+  SelectNodeCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand SelectNodeCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedChannel_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedChannel" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel">
+  SelectedChannel
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Выбранный канал связи.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SelectedChannel { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedNode_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedNode" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode">
+  SelectedNode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Node? SelectedNode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AvaloniaNetApp.Models.Node.html">Node</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedTopology_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SelectedTopology" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology">
+  SelectedTopology
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Выбранная топология графа в графическом поле выбора.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SelectedTopology { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_Series_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.Series*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_Series" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.Series">
+  Series
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;ISeries&gt; Series { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">ISeries</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_TopologyOptions_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_TopologyOptions" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions">
+  TopologyOptions
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Доступные топологии графа.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObservableCollection&lt;string&gt; TopologyOptions { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1">ObservableCollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphCommand_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphCommand" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand">
+  UpdateGraphCommand
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Команда обновления графа из файлов данных.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICommand UpdateGraphCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand">ICommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_AddNode_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.AddNode*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_AddNode_System_Double_System_Double_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.AddNode(System.Double,System.Double)">
+  AddNode(double, double)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddNode(double x, double y)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+    <dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0__0___System_Int32_0__0___" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])">
+  ComputeFlows(GraphModel, double[,], int[,])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Вычисляет потоки в графе на основе матрицы нагрузок и маршрутов.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void ComputeFlows(GraphModel graph, double[,] loadMatrix, int[,] pathsMatrix)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>graph</code> <a class="xref" href="AvaloniaNetApp.Models.GraphModel.html">GraphModel</a></dt>
+    <dd><p>Модель графа.</p>
+</dd>
+    <dt><code>loadMatrix</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[,]</dt>
+    <dd><p>Матрица нагрузок.</p>
+</dd>
+    <dt><code>pathsMatrix</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[,]</dt>
+    <dd><p>Матрица маршрутов.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0__0___System_Int32_0__0____remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Алгоритм работы:</p>
+<ol>
+<li>Обнуляет текущие потоки на рёбрах.</li>
+<li>Для каждой пары узлов (i, j):
+<ul>
+<li>Использует <code>pathsMatrix</code> для пошагового перемещения от i к j.</li>
+<li>Увеличивает поток на соответствующих рёбрах на величину <code>loadMatrix[i,j]</code>.<br>
+В итоге каждое ребро содержит суммарный поток через него.</li>
+</ul>
+</li>
+</ol>
+</div>
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_CreateTemplate_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_CreateTemplate_System_String_System_String_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)">
+  CreateTemplate(string, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Создаёт шаблонный CSV-файл для указанного типа матрицы\таблицы.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void CreateTemplate(string type, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Тип (load/nodes/paths).</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к создаваемому файлу.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraph_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraph" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph">
+  GenerateGraph()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Генерирует рёбра графа по выбранной топологии (полносвязная, звезда, кольцо).
+Сохраняет результат в paths.csv.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void GenerateGraph()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraph_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><ul>
+<li><b>Полносвязная</b>: создаются рёбра между каждой парой узлов.</li>
+<li><b>Звезда</b>: вычисляется геометрический центр всех узлов, затем выбирается ближайший к центру узел — он становится центральным. Все остальные соединяются с ним.</li>
+<li><b>Кольцо</b>: вычисляется центр всех узлов, узлы сортируются по углу относительно центра (через <code>Math.Atan2</code>), и соединяются последовательно в кольцо.<br>
+После генерации результат сохраняется в <code>paths.csv</code>, затем вызывается <a class="xref" href="AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph">UpdateGraph()</a> для обновления модели.</li>
+</ul>
+</div>
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesFromFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesFromFile_System_String_System_Collections_ObjectModel_ObservableCollection_AvaloniaNetApp_Models_Node__" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})">
+  LoadEdgesFromFile(string, ObservableCollection&lt;Node&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Загружает рёбра графа из CSV-файла.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private List&lt;Edge&gt; LoadEdgesFromFile(string path, ObservableCollection&lt;Node&gt; nodes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к файлу paths.csv.</p>
+</dd>
+    <dt><code>nodes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1">ObservableCollection</a>&lt;<a class="xref" href="AvaloniaNetApp.Models.Node.html">Node</a>&gt;</dt>
+    <dd><p>Список узлов.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="AvaloniaNetApp.Models.Edge.html">Edge</a>&gt;</dt>
+    <dd><p>Список рёбер.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesFromFile_System_String_System_Collections_ObjectModel_ObservableCollection_AvaloniaNetApp_Models_Node___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Формат CSV:</p>
+<ul>
+<li>Первая строка — заголовок с номерами узлов.</li>
+<li>Каждая последующая строка:
+<ul>
+<li>Первый элемент — ID исходного узла.</li>
+<li>Остальные элементы — ID целевых узлов или &quot;0&quot;, если ребра нет.</li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_LoadMatrixFromFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_LoadMatrixFromFile_System_String_System_Int32_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)">
+  LoadMatrixFromFile(string, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Загружает матрицу нагрузки NxN из CSV.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private double[,] LoadMatrixFromFile(string path, int nodeCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к файлу load.csv.</p>
+</dd>
+    <dt><code>nodeCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Количество узлов.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[,]</dt>
+    <dd><p>Матрица нагрузок.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_LoadNodesFromFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_LoadNodesFromFile_System_String_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(System.String)">
+  LoadNodesFromFile(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Загружает список узлов из CSV-файла.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private List&lt;Node&gt; LoadNodesFromFile(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к файлу nodes.csv.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="AvaloniaNetApp.Models.Node.html">Node</a>&gt;</dt>
+    <dd><p>Список узлов.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_LoadPathsFromFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_LoadPathsFromFile_System_String_System_Int32_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(System.String,System.Int32)">
+  LoadPathsFromFile(string, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Загружает матрицу маршрутов NxN из CSV.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private int[,] LoadPathsFromFile(string path, int nodeCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к файлу paths.csv.</p>
+</dd>
+    <dt><code>nodeCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Количество узлов.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[,]</dt>
+    <dd><p>Матрица маршрутов (int[,] с индексами следующего узла на пути).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_OpenExcel_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_OpenExcel_System_String_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(System.String)">
+  OpenExcel(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Открывает указанный CSV-файл в Excel (или другой ассоциированной программе).
+При отсутствии файла создаётся шаблон.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void OpenExcel(string fileName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fileName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Имя файла (например, load.csv).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)">
+  SaveEdgesToFile(IEnumerable&lt;Edge&gt;, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Сохраняет рёбра графа в CSV-файл.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void SaveEdgesToFile(IEnumerable&lt;Edge&gt; edges, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>edges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AvaloniaNetApp.Models.Edge.html">Edge</a>&gt;</dt>
+    <dd><p>Коллекция рёбер.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Путь к файлу.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Формат CSV:</p>
+<ul>
+<li>Первая строка: заголовок с номерами всех узлов.</li>
+<li>Каждая последующая строка описывает исходящий узел:
+<ul>
+<li>Первый элемент — его ID.</li>
+<li>Остальные элементы: номер целевого узла, если ребро существует; &quot;0&quot;, если рёбра нет.<br>
+Таким образом получается матрица смежности с номерами узлов вместо единиц.</li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_SaveNodesToFile_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_SaveNodesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Node__System_String_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)">
+  SaveNodesToFile(IEnumerable&lt;Node&gt;, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void SaveNodesToFile(IEnumerable&lt;Node&gt; nodes, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nodes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AvaloniaNetApp.Models.Node.html">Node</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph">
+  UpdateGraph()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Обновляет граф по данным из CSV-файлов (узлы, рёбра, нагрузки).
+Пересчитывает потоки.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void UpdateGraph()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><ul>
+<li>Загружает узлы из <code>nodes.csv</code>.</li>
+<li>Загружает рёбра из <code>paths.csv</code>.</li>
+<li>Загружает матрицу нагрузок из <code>load.csv</code>.</li>
+<li>После загрузки вызывает <a class="xref" href="AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0__0___System_Int32_0__0___">ComputeFlows(GraphModel, double[,], int[,])</a> для перерасчёта потоков.<br>
+Если хотя бы один файл отсутствует — выводится сообщение в консоль, загрузка прерывается.</li>
+</ul>
+</div>
+
+
+
+
+  <a id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphAction_" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction*"></a>
+
+  <h3 id="AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphAction" data-uid="AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction">
+  UpdateGraphAction()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">private void UpdateGraphAction()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

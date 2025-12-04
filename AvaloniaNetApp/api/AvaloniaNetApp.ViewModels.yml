@@ -1,0 +1,77 @@
+### YamlMime:ManagedReference
+items:
+- uid: AvaloniaNetApp.ViewModels
+  commentId: N:AvaloniaNetApp.ViewModels
+  id: AvaloniaNetApp.ViewModels
+  children:
+  - AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
+  - AvaloniaNetApp.ViewModels.MainViewModel
+  - AvaloniaNetApp.ViewModels.NodeToPointConverter
+  - AvaloniaNetApp.ViewModels.RelayCommand
+  - AvaloniaNetApp.ViewModels.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: AvaloniaNetApp.ViewModels
+  nameWithType: AvaloniaNetApp.ViewModels
+  fullName: AvaloniaNetApp.ViewModels
+  type: Namespace
+  assemblies:
+  - AvaloniaNetApp
+references:
+- uid: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
+  commentId: T:AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
+  parent: AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.html
+  name: EdgeToMidPointConverter
+  nameWithType: EdgeToMidPointConverter
+  fullName: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
+- uid: AvaloniaNetApp.ViewModels.MainViewModel
+  commentId: T:AvaloniaNetApp.ViewModels.MainViewModel
+  parent: AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html
+  name: MainViewModel
+  nameWithType: MainViewModel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel
+- uid: AvaloniaNetApp.ViewModels.NodeToPointConverter
+  commentId: T:AvaloniaNetApp.ViewModels.NodeToPointConverter
+  parent: AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.ViewModels.NodeToPointConverter.html
+  name: NodeToPointConverter
+  nameWithType: NodeToPointConverter
+  fullName: AvaloniaNetApp.ViewModels.NodeToPointConverter
+- uid: AvaloniaNetApp.ViewModels.RelayCommand
+  commentId: T:AvaloniaNetApp.ViewModels.RelayCommand
+  href: AvaloniaNetApp.ViewModels.RelayCommand.html
+  name: RelayCommand
+  nameWithType: RelayCommand
+  fullName: AvaloniaNetApp.ViewModels.RelayCommand
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase
+  commentId: T:AvaloniaNetApp.ViewModels.ViewModelBase
+  parent: AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html
+  name: ViewModelBase
+  nameWithType: ViewModelBase
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase
+- uid: AvaloniaNetApp.ViewModels
+  commentId: N:AvaloniaNetApp.ViewModels
+  href: AvaloniaNetApp.html
+  name: AvaloniaNetApp.ViewModels
+  nameWithType: AvaloniaNetApp.ViewModels
+  fullName: AvaloniaNetApp.ViewModels
+  spec.csharp:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.ViewModels
+    name: ViewModels
+    href: AvaloniaNetApp.ViewModels.html
+  spec.vb:
+  - uid: AvaloniaNetApp
+    name: AvaloniaNetApp
+    href: AvaloniaNetApp.html
+  - name: .
+  - uid: AvaloniaNetApp.ViewModels
+    name: ViewModels
+    href: AvaloniaNetApp.ViewModels.html

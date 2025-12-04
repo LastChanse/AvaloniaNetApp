@@ -1,0 +1,298 @@
+{
+  "source_base_path": "D:/Рабочий стол/Документы/КФУ/ИВМИиТ ФИИТ/5-6 Семестр 2024-2025/Компьютерные сети/AvaloniaNetAppProj/AvaloniaNetApp",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.App.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.App.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.App",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Models.Edge.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Models.Edge.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Models.Edge",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Models.Edge.yml\" sourcestartlinenumber=\"1\">Модель ребра графа (связь между двумя узлами)</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Models.GraphModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Models.GraphModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Models.GraphModel",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Models.GraphModel.yml\" sourcestartlinenumber=\"1\">Модель графа, содержащая узлы, рёбра и потоки.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Models.Node.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Models.Node.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Models.Node",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Models.Node.yml\" sourcestartlinenumber=\"1\">Модель узла графа.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Models.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Models.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Models",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels.EdgeToMidPointConverter",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.yml\" sourcestartlinenumber=\"1\">Конвертер для преобразования узлов (<xref href=\"AvaloniaNetApp.Models.Node\" data-throw-if-not-resolved=\"false\"></xref>) ребра (<xref href=\"AvaloniaNetApp.Models.Edge\" data-throw-if-not-resolved=\"false\"></xref>) в координаты середины ребра (<xref href=\"Avalonia.Point\" data-throw-if-not-resolved=\"false\"></xref>).\nИспользуется при визуализации рёбер графа в Avalonia.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.MainViewModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.MainViewModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels.MainViewModel",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.ViewModels.MainViewModel.yml\" sourcestartlinenumber=\"1\">Модель представления главной страницы.\nУправляет узлами, рёбрами, топологиями и вычислением потоков в графе.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.NodeToPointConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.NodeToPointConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels.NodeToPointConverter",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.ViewModels.NodeToPointConverter.yml\" sourcestartlinenumber=\"1\">Конвертер для преобразования узла (<xref href=\"AvaloniaNetApp.Models.Node\" data-throw-if-not-resolved=\"false\"></xref>) в координату (<xref href=\"Avalonia.Point\" data-throw-if-not-resolved=\"false\"></xref>).\nИспользуется при визуализации рёбер графа в Avalonia.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.RelayCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.RelayCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels.RelayCommand",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.ViewModelBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.ViewModelBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels.ViewModelBase",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewModels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewModels.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewModels",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Views.MainView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Views.MainView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Views.MainView",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Views.MainView.yml\" sourcestartlinenumber=\"1\">Основное представление для визуализации и редактирования сети.\nПоддерживает создание, удаление, перемещение узлов, связывание рёбер,\nпанорамирование и масштабирование.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Views.MainWindow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Views.MainWindow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Views.MainWindow",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Views.MainWindow.yml\" sourcestartlinenumber=\"1\">Главное окно приложения.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Views.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Views.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Views",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/introduction.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
