@@ -117,8 +117,33 @@ public partial class MainView : UserControl
                 StrokeThickness = 2
             };
             GraphCanvas.Children.Add(line);
+            
+            // --- ДОБАВЛЯЕМ ПОКАЗАТЕЛЬ ПОТОКА ---
+            // середина линии
+            double midX = (edge.From.X + edge.To.X) / 2;
+            double midY = (edge.From.Y + edge.To.Y) / 2;
+
+            var flowText = new TextBlock
+            {
+                Text = edge.Flow.ToString("0.##"),
+                Foreground = Brushes.DarkRed,
+                Background = Brushes.White,
+                FontSize = 14,
+                Padding = new Thickness(2)
+            };
+            
+            ToolTip.SetTip(line, $"Поток = {edge.Flow:0.##}");
+            Console.WriteLine(edge.From.Id);
+            Console.WriteLine(edge.Flow);
+            Console.WriteLine("---");
+            ToolTip.SetPlacement(line, PlacementMode.Pointer);
+            ToolTip.SetVerticalOffset(line, -30);
+
+            GraphCanvas.Children.Add(flowText);
         }
 
+        
+        
         // Узлы
         foreach (var node in ViewModel.Graph.Nodes)
         {
@@ -155,8 +180,22 @@ public partial class MainView : UserControl
                 _draggedNode = null;
                 e.Pointer.Capture(null);
             };
-
             GraphCanvas.Children.Add(ellipse);
+            
+            // --- Добавляем номер узла ---
+            var nodeText = new TextBlock
+            {
+                Text = node.Id.ToString(),
+                FontSize = 12,
+                Foreground = Brushes.Black,
+                FontWeight = Avalonia.Media.FontWeight.Bold,
+                Background = Brushes.Transparent
+            };
+
+            // Центрируем текст относительно узла
+            Canvas.SetLeft(nodeText, node.X - 6); // немного смещаем, чтобы центр был в узле
+            Canvas.SetTop(nodeText, node.Y - 8);
+            GraphCanvas.Children.Add(nodeText);
         }
     }
 

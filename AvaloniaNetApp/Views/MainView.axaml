@@ -50,7 +50,7 @@
 		<Button Content="Перестроить сеть"
 				Command="{Binding GenerateGraphCommand}" />
 		<Button Content="Создать сеть"
-				Command="{Binding OpenWindowGenerateGraphCommand}"
+				Command="{Binding CreateGraphCommand}"
 				 />
 		<Button Content="Обновить сеть"
 				Command="{Binding UpdateGraphCommand}" />

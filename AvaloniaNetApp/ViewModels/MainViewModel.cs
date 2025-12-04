@@ -66,20 +66,49 @@ public class MainViewModel : ViewModelBase
 
     public ICommand AddNodeCommand { get; }
     public ICommand RemoveNodeCommand { get; }
-    public ICommand OpenWindowGenerateGraphCommand { get; }
+    public ICommand GenerateGraphCommand { get; }
 
-
-    private async void OpenWindowGenerateGraph()
+    
+    private async void CreateGraph()
     {
-        var window = new GenerateGraphWindow();
-        await window.ShowDialog(GetMainWindow());
+        Graph.Nodes.Clear();
+        Graph.Edges.Clear();
+
+        // Создаем нужное число узлов
+        for (int i = 0; i < NodeCount; i++)
+        {
+            Node node = new Node
+            {
+                Id = i,
+                // Можно автогенерировать координаты
+                X = 100 * Math.Cos(2 * Math.PI * i / NodeCount) +200,
+                Y = 100 * Math.Sin(2 * Math.PI * i / NodeCount) +200
+            };
+
+            Graph.Nodes.Add(node);
+        }
+        
+        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        Directory.CreateDirectory(dataDir);
+        string pathEdges = Path.Combine(dataDir, "paths.csv");
+
+        SaveEdgesToFile(Graph.Edges, pathEdges);
+        string pathNodes = Path.Combine(dataDir, "nodes.csv");
+        SaveNodesToFile(Graph.Nodes, pathNodes);
+        GenerateGraph();
     }
+    
+    // private async void OpenWindowGenerateGraph()
+    // {
+    //     // var window = new GenerateGraphWindow();
+    //     // await window.ShowDialog(GetMainWindow());
+    // }
 
     // вспомогательный метод, чтобы найти главное окно
-    private static Window? GetMainWindow()
-    {
-        return (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
-    }
+    // private static Window? GetMainWindow()
+    // {
+    //     return (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+    // }
 
 
     /// <summary>
@@ -143,7 +172,7 @@ public class MainViewModel : ViewModelBase
     /// <summary>
     /// Команда генерации графа по выбранной топологии.
     /// </summary>
-    public ICommand GenerateGraphCommand { get; }
+    public ICommand CreateGraphCommand { get; }
 
 
     /// <summary>
@@ -171,7 +200,7 @@ public class MainViewModel : ViewModelBase
         //ShowMainViewCommand.Subscribe(vm => CurrentView = vm);
         //ShowGenerateGraphViewCommand.Subscribe(vm => CurrentView = vm);
         GenerateGraphCommand = ReactiveCommand.Create(GenerateGraph);
-        OpenWindowGenerateGraphCommand = ReactiveCommand.Create(OpenWindowGenerateGraph);
+        CreateGraphCommand = ReactiveCommand.Create(CreateGraph);
         UpdateGraphCommand = new GalaSoft.MvvmLight.Command.RelayCommand(UpdateGraphAction);
         EditLoadMatrixCommand = ReactiveCommand.Create(() => OpenExcel("load.csv"));
         EditNodesMatrixCommand = ReactiveCommand.Create(() => OpenExcel("nodes.csv"));
@@ -267,32 +296,45 @@ public class MainViewModel : ViewModelBase
     {
         var lines = new List<string>();
 
-        if (type.Contains("load"))
+        if (Graph.Nodes.Count == 0)
         {
-            lines.Add(" ;1;2;3;4");
-            lines.Add("1;0;1;2;3");
-            lines.Add("2;1;0;4;5");
-            lines.Add("3;2;4;0;6");
-            lines.Add("4;3;5;6;0");
+            if (type.Contains("load"))
+            {
+                lines.Add(" ;1;2;3;4");
+                lines.Add("1;0;1;2;3");
+                lines.Add("2;1;0;4;5");
+                lines.Add("3;2;4;0;6");
+                lines.Add("4;3;5;6;0");
+            }
+            else if (type.Contains("nodes"))
+            {
+                lines.Add("Номер;X;Y;Вес");
+                lines.Add("1;100;100;1");
+                lines.Add("2;200;200;1");
+                lines.Add("3;100;200;1");
+                lines.Add("4;400;100;1");
+            }
+            else if (type.Contains("paths"))
+            {
+                lines.Add(" ;1;2;3;4");
+                lines.Add("1;0;2;2;2");
+                lines.Add("2;1;0;0;0");
+                lines.Add("3;1;0;0;0");
+                lines.Add("4;1;0;0;0");
+            }
+            File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
         }
-        else if (type.Contains("nodes"))
-        {
-            lines.Add("Номер;X;Y;Вес");
-            lines.Add("1;100;100;1");
-            lines.Add("2;200;200;1");
-            lines.Add("3;100;200;1");
-            lines.Add("4;400;100;1");
-        }
-        else if (type.Contains("paths"))
-        {
-            lines.Add(" ;1;2;3;4");
-            lines.Add("1;0;2;2;2");
-            lines.Add("2;1;0;0;0");
-            lines.Add("3;1;0;0;0");
-            lines.Add("4;1;0;0;0");
-        }
-
-        File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
+        else
+            {
+                if (type.Contains("nodes"))
+                {
+                    SaveNodesToFile(Graph.Nodes, path);
+                }
+                else if (type.Contains("paths"))
+                {
+                    SaveEdgesToFile(Graph.Edges, path);
+                }
+            }
     }
 
     /// <summary>
@@ -343,17 +385,30 @@ public class MainViewModel : ViewModelBase
     private double[,] LoadMatrixFromFile(string path, int nodeCount)
     {
         var lines = File.ReadAllLines(path);
-        var matrix = new double[nodeCount, nodeCount];
+        var matrix = new double[nodeCount, nodeCount]; // уже заполнено 0
 
-        for (int i = 1; i <= nodeCount; i++) // пропускаем заголовок
+        if (lines.Length <= 1)
+            return matrix; // пустой файл → нулевая матрица
+
+        int rowCount = Math.Min(nodeCount, lines.Length - 1); // строки в файле или NodeCount
+
+        for (int i = 0; i < rowCount; i++)
         {
-            var parts = lines[i].Split(';', StringSplitOptions.RemoveEmptyEntries);
-            for (int j = 1; j <= nodeCount; j++)
+            var parts = lines[i + 1].Split(';', StringSplitOptions.RemoveEmptyEntries);
+
+            // Первый столбец = ID, пропускаем его
+            int colCount = Math.Min(nodeCount, parts.Length - 1);
+
+            for (int j = 0; j < colCount; j++)
             {
-                matrix[i - 1, j - 1] = double.TryParse(parts[j], out var val) ? val : 0;
+                if (double.TryParse(parts[j + 1], out double val))
+                    matrix[i, j] = val;
+                // иначе оставляем 0
             }
+            // если колонок меньше nodeCount → оставшиеся уже 0
         }
 
+        // если строк меньше NodeCount → оставшиеся строки уже 0
         return matrix;
     }
 
@@ -428,6 +483,7 @@ public class MainViewModel : ViewModelBase
         // Загружаем матрицу нагрузки
         var loadMatrix = LoadMatrixFromFile(loadFilePath, Graph.Nodes.Count);
 
+        NodeCount = Graph.Nodes.Count;
         // Вычисляем потоки
         ComputeFlows(Graph, loadMatrix, LoadPathsFromFile(pathsFilePath, Graph.Nodes.Count));
 
@@ -454,33 +510,35 @@ public class MainViewModel : ViewModelBase
         // Обнуляем потоки рёбер
         foreach (var edge in graph.Edges)
             edge.Flow = 0;
-
         // Проходим по всем парам узлов
-        //for (int i = 0; i < N; i++)
-        //{
-        //    for (int j = 0; j < N; j++)
-        //    {
-        //        if (i == j) continue;
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                if (i == j) continue;
 
-        //        int current = i;
-        //        while (current != j)
-        //        {
-        //            int next = pathsMatrix[current, j] - 1; // если матрица маршрутов 1-индексная
-        //            var edge = graph.Edges.FirstOrDefault(e =>
-        //                (e.From.Id == graph.Nodes[current].Id && e.To.Id == graph.Nodes[next].Id) ||
-        //                (e.From.Id == graph.Nodes[next].Id && e.To.Id == graph.Nodes[current].Id)
-        //            );
+                int current = i;
+                while (current > j)
+                {
+                    int next = pathsMatrix[current, j] - 1; // если 1-индексная матрица
 
-        //            if (edge != null)
-        //            {
-        //                // Прибавляем нагрузку на это ребро
-        //                edge.Flow += loadMatrix[i, j];
-        //            }
+                    // проверка корректности индекса
+                    if (next < 0 || next >= N)
+                        break; // некорректный путь
 
-        //            current = next;
-        //        }
-        //    }
-        //}
+                    var edge = graph.Edges.FirstOrDefault(e =>
+                        (e.From.Id == graph.Nodes[current].Id && e.To.Id == graph.Nodes[next].Id) ||
+                        (e.From.Id == graph.Nodes[next].Id && e.To.Id == graph.Nodes[current].Id)
+                    );
+
+                    if (edge != null)
+                    {
+                        edge.Flow += loadMatrix[i, j];
+                    }
+                    current = next;
+                }
+            }
+        }
     }
 
 
@@ -571,20 +629,44 @@ public class MainViewModel : ViewModelBase
     {
         var edges = new List<Edge>();
         var lines = File.ReadAllLines(path);
+        
+        if (lines.Length <= 1)
+            return edges;
+
+        // Заголовок; читается, но не используется
+        // partsHeader = lines[0].Split(';')
 
         for (int i = 1; i < lines.Length; i++)
         {
-            var parts = lines[i].Split(';');
-            int fromId = int.Parse(parts[0]);
+            var parts = lines[i].Split(';', StringSplitOptions.RemoveEmptyEntries);
+
+            // parts[0] = fromId
+            if (!int.TryParse(parts[0], out int fromId))
+                continue;
+
+            var fromNode = nodes.FirstOrDefault(n => n.Id == fromId);
+            if (fromNode == null)
+                continue;
+
+            // Перебираем все столбцы, начиная со второго
             for (int j = 1; j < parts.Length; j++)
             {
-                int toId = int.Parse(parts[j]);
-                if (toId != 0)
+                if (!int.TryParse(parts[j], out int toId))
+                    continue;
+
+                // 0 = нет ребра
+                if (toId == 0)
+                    continue;
+
+                var toNode = nodes.FirstOrDefault(n => n.Id == toId);
+                if (toNode == null)
+                    continue;
+
+                edges.Add(new Edge
                 {
-                    var fromNode = nodes.First(n => n.Id == fromId);
-                    var toNode = nodes.First(n => n.Id == j);
-                    edges.Add(new Edge { From = fromNode, To = toNode });
-                }
+                    From = fromNode,
+                    To = toNode
+                });
             }
         }
 
@@ -606,8 +688,9 @@ public class MainViewModel : ViewModelBase
     /// </remarks>
     private void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
     {
-        var nodes = edges.SelectMany(e => new[] { e.From, e.To }).Distinct().OrderBy(n => n.Id).ToList();
+        var nodes = Graph.Nodes.Select(n => n).Distinct().OrderBy(n => n.Id).ToList();
         var lines = new List<string>();
+        File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
 
         // Заголовок
         lines.Add(";" + string.Join(";", nodes.Select(n => n.Id)));
