@@ -93,6 +93,7 @@ public partial class MainView : UserControl
         // Подписка на изменения коллекции рёбер
         ViewModel.Graph.Edges.CollectionChanged += (_, __) =>
         {
+            
             DrawGraph();
             //DataContext.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
         };
@@ -141,8 +142,6 @@ public partial class MainView : UserControl
 
             GraphCanvas.Children.Add(flowText);
         }
-
-        
         
         // Узлы
         foreach (var node in ViewModel.Graph.Nodes)
