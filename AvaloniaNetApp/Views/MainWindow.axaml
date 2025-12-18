@@ -15,7 +15,7 @@
         MaxHeight="500"
         Title="Проектировщик сетей">
     <Window.DataContext>
-        <views:MainWindowView />
+        <views:MainView />
     </Window.DataContext>
-    <views:MainWindowView />
+    <views:MainView />
 </Window>

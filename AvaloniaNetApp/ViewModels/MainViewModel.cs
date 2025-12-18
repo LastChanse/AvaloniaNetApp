@@ -187,18 +187,7 @@ public class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        // команды возвращают ViewModel
-        //ShowMainViewCommand = ReactiveCommand.Create(() => new MainViewModel());
-        //ShowGenerateGraphViewCommand = ReactiveCommand.Create(() => new GenerateGraphViewModel());
-
-        // подписка на результат — чтобы обновлять CurrentView
-        //ShowMainViewCommand.Subscribe(vm => CurrentView = vm);
-        //ShowGenerateGraphViewCommand.Subscribe(vm => CurrentView = vm);
-
-        // стартовое окно
-        //CurrentView = new MainViewModel();
-        //ShowMainViewCommand.Subscribe(vm => CurrentView = vm);
-        //ShowGenerateGraphViewCommand.Subscribe(vm => CurrentView = vm);
+        SelectedChannel = ChannelOptions[0];
         GenerateGraphCommand = ReactiveCommand.Create(GenerateGraph);
         CreateGraphCommand = ReactiveCommand.Create(CreateGraph);
         UpdateGraphCommand = new GalaSoft.MvvmLight.Command.RelayCommand(UpdateGraphAction);
@@ -224,7 +213,6 @@ public class MainViewModel : ViewModelBase
         RemoveNodeCommand = ReactiveCommand.Create<Node>(node =>
         {
             Graph.Nodes.Remove(node);
-            // Можно удалить все рёбра с этим узлом
             var edgesToRemove = Graph.Edges.Where(e => e.From == node || e.To == node).ToList();
             foreach (var e in edgesToRemove)
                 Graph.Edges.Remove(e);
@@ -554,7 +542,7 @@ public class MainViewModel : ViewModelBase
     /// </remarks>
     private void GenerateGraph()
     {
-        Console.WriteLine(">>> Команда GenerateGraphCommand вызвана");
+        //Console.WriteLine(">>> Команда GenerateGraphCommand вызвана");
         Graph.Edges.Clear();
 
         //if (Graph.Nodes.Count == 0) return;

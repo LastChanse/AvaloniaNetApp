@@ -119,28 +119,12 @@ public partial class MainView : UserControl
             };
             GraphCanvas.Children.Add(line);
             
-            // --- ДОБАВЛЯЕМ ПОКАЗАТЕЛЬ ПОТОКА ---
-            // середина линии
-            double midX = (edge.From.X + edge.To.X) / 2;
-            double midY = (edge.From.Y + edge.To.Y) / 2;
-
-            var flowText = new TextBlock
-            {
-                Text = edge.Flow.ToString("0.##"),
-                Foreground = Brushes.DarkRed,
-                Background = Brushes.White,
-                FontSize = 14,
-                Padding = new Thickness(2)
-            };
+            // --- ПОКАЗАТЕЛЬ ПОТОКА ---
             
             ToolTip.SetTip(line, $"Поток = {edge.Flow:0.##}");
-            Console.WriteLine(edge.From.Id);
-            Console.WriteLine(edge.Flow);
             Console.WriteLine("---");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
             ToolTip.SetVerticalOffset(line, -30);
-
-            GraphCanvas.Children.Add(flowText);
         }
         
         // Узлы

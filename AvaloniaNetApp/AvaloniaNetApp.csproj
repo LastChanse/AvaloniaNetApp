@@ -22,19 +22,9 @@
     <PackageReference Include="LiveChartsCore" Version="2.0.0-rc6.1" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView" Version="2.0.0-rc6.1" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.0.0-rc6.1" />
+    <PackageReference Include="Material.Avalonia" Version="3.13.4" />
     <PackageReference Include="MvvmLightLibs" Version="5.4.1.1" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
     <PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Views\GenerateGraphView.axaml.cs">
-      <DependentUpon>GenerateGraphView.axaml</DependentUpon>
-    </Compile>
-    <Compile Update="Views\GenerateGraphWindow.axaml.cs">
-      <DependentUpon>GenerateGraphWindow.axaml</DependentUpon>
-    </Compile>
-    <Compile Update="Views\MainWindowView.axaml.cs">
-      <DependentUpon>MainWindowView.axaml</DependentUpon>
-    </Compile>
   </ItemGroup>
 </Project>
