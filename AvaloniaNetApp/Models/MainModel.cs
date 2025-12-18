@@ -43,12 +43,22 @@ namespace AvaloniaNetApp.Models
         /// <summary>
         /// Координата X для визуализации.
         /// </summary>
-        public double X { get; set; } = 0;
+        private double _x;
+        public double X
+        {
+            get => _x;
+            set => this.RaiseAndSetIfChanged(ref _x, value);
+        }
 
         /// <summary>
         /// Координата Y для визуализации.
         /// </summary>
-        public double Y { get; set; } = 0;
+        private double _y;
+        public double Y
+        {
+            get => _y;
+            set => this.RaiseAndSetIfChanged(ref _y, value);
+        }
 
         /// <summary>
         /// Вес узла (например, поток или задержка).

@@ -120,9 +120,7 @@ public partial class MainView : UserControl
             GraphCanvas.Children.Add(line);
             
             // --- ПОКАЗАТЕЛЬ ПОТОКА ---
-            
             ToolTip.SetTip(line, $"Поток = {edge.Flow:0.##}");
-            Console.WriteLine("---");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
             ToolTip.SetVerticalOffset(line, -30);
         }

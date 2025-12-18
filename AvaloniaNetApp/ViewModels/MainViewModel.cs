@@ -97,19 +97,6 @@ public class MainViewModel : ViewModelBase
         SaveNodesToFile(Graph.Nodes, pathNodes);
         GenerateGraph();
     }
-    
-    // private async void OpenWindowGenerateGraph()
-    // {
-    //     // var window = new GenerateGraphWindow();
-    //     // await window.ShowDialog(GetMainWindow());
-    // }
-
-    // вспомогательный метод, чтобы найти главное окно
-    // private static Window? GetMainWindow()
-    // {
-    //     return (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
-    // }
-
 
     /// <summary>
     /// Количество узлов указанное в графическом поле ввода.
@@ -182,9 +169,6 @@ public class MainViewModel : ViewModelBase
 
     public ICommand SelectNodeCommand { get; }
 
-    public ReactiveCommand<Unit, ViewModelBase> ShowMainViewCommand { get; }
-    public ReactiveCommand<Unit, ViewModelBase> ShowGenerateGraphViewCommand { get; }
-
     public MainViewModel()
     {
         SelectedChannel = ChannelOptions[0];
@@ -236,6 +220,38 @@ public class MainViewModel : ViewModelBase
             new LineSeries<double> { Values = new double[] { 1, 3, 2, 5, 4 } },
             new LineSeries<double> { Values = new double[] { 2, 4, 1, 3, 5 } }
         };
+        
+        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        Directory.CreateDirectory(dataDir);
+        string pathEdges = Path.Combine(dataDir, "paths.csv");
+        string pathNodes = Path.Combine(dataDir, "nodes.csv");
+        
+        // Подписка на изменения координат уже существующих узлов
+        foreach (var node in Graph.Nodes)
+        {
+            node.WhenAnyValue(n => n.X, n => n.Y)
+                .Subscribe(_ =>
+                {
+                    SaveNodesToFile(Graph.Nodes, pathNodes);
+                    SaveEdgesToFile(Graph.Edges, pathEdges);
+                });
+        }
+
+        // Подписка на новые узлы (чтобы отслеживать их перемещение)
+        Graph.Nodes.CollectionChanged += (s, e) =>
+        {
+            if (e.NewItems != null)
+            {
+                foreach (Node node in e.NewItems)
+                {
+                    node.WhenAnyValue(n => n.X, n => n.Y)
+                        .Subscribe(_ => {
+                            SaveNodesToFile(Graph.Nodes, pathNodes);
+                        });
+                }
+            }
+        };
+        
         UpdateGraph();
     }
 
