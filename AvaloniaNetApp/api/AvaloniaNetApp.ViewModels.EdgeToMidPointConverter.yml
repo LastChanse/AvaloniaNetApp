@@ -16,8 +16,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/EdgeToMidPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: EdgeToMidPointConverter
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\EdgeToMidPointConverter.cs
+    path: ViewModels/EdgeToMidPointConverter.cs
     startLine: 12
   assemblies:
   - AvaloniaNetApp
@@ -54,8 +58,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.Instance
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/EdgeToMidPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Instance
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\EdgeToMidPointConverter.cs
+    path: ViewModels/EdgeToMidPointConverter.cs
     startLine: 17
   assemblies:
   - AvaloniaNetApp
@@ -79,8 +87,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.Convert(object, System.Type, object, System.Globalization.CultureInfo)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/EdgeToMidPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Convert
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\EdgeToMidPointConverter.cs
+    path: ViewModels/EdgeToMidPointConverter.cs
     startLine: 31
   assemblies:
   - AvaloniaNetApp
@@ -129,8 +141,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.EdgeToMidPointConverter.ConvertBack(object, System.Type, object, System.Globalization.CultureInfo)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/EdgeToMidPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ConvertBack
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\EdgeToMidPointConverter.cs
+    path: ViewModels/EdgeToMidPointConverter.cs
     startLine: 59
   assemblies:
   - AvaloniaNetApp

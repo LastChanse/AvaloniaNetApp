@@ -26,19 +26,40 @@ namespace AvaloniaNetApp.ViewModels;
 /// </summary>
 public class MainViewModel : ViewModelBase
 {
+    
+    /// <summary>
+    /// Средняя задержка передачи по сети (в секундах). Вычисляется как среднее значение задержек по всем рёбрам с конечной задержкой.
+    /// </summary>
     private double _averageDelay;
+    
+    /// <summary>
+    /// Средняя задержка передачи по сети (в секундах). Вычисляется как среднее значение задержек по всем рёбрам с конечной задержкой.
+    /// </summary>
     public double AverageDelay
     {
         get => _averageDelay;
         private set => this.RaiseAndSetIfChanged(ref _averageDelay, value);
     }
 
+    /// <summary>
+    /// Общая стоимость прокладки всех каналов сети (сумма CapacityCost по всем рёбрам).
+    /// </summary>
     private double _totalCost;
+    /// <summary>
+    /// Общая стоимость прокладки всех каналов сети (сумма CapacityCost по всем рёбрам).
+    /// </summary>
     public double TotalCost
     {
         get => _totalCost;
         private set => this.RaiseAndSetIfChanged(ref _totalCost, value);
     }
+    /// <summary>
+        /// Коллекция серий данных для отображения графиков (например, в LiveCharts).
+        /// В текущей реализации содержит тестовые данные.
+        /// </summary>
+        /// <remarks>
+        /// В будущем может использоваться для визуализации потоков, задержек или стоимости по узлам/времени.
+        /// </remarks>
     public IEnumerable<ISeries> Series { get; set; }
 
     /// <summary>
@@ -82,11 +103,28 @@ public class MainViewModel : ViewModelBase
     /// </summary>
     public ICommand EditEdgesCommand { get; }
 
+    /// <summary>
+    /// Команда добавления нового узла по координатам (вызывается из представления).
+    /// </summary>
     public ICommand AddNodeCommand { get; }
+
+    /// <summary>
+    /// Команда удаления выбранного узла вместе со всеми связанными рёбрами.
+    /// </summary>
     public ICommand RemoveNodeCommand { get; }
+
+    /// <summary>
+    /// Команда генерации графа по выбранной топологии (устаревшая, используется GenerateGraphCommand).
+    /// </summary>
     public ICommand GenerateGraphCommand { get; }
 
-    
+    /// <summary>
+    /// Создаёт новый граф с узлами, расположенными по окружности.
+    /// Используется при нажатии кнопки "Создать граф" с указанным количеством узлов.
+    /// </summary>
+    /// <remarks>
+    /// После создания узлов сохраняет их в nodes.csv и вызывает генерацию рёбер по текущей топологии.
+    /// </remarks>
     private async void CreateGraph()
     {
         Graph.Nodes.Clear();
@@ -187,7 +225,9 @@ public class MainViewModel : ViewModelBase
     /// Команда обновления графа из файлов данных.
     /// </summary>
     public ICommand UpdateGraphCommand { get; }
-
+    /// <summary>
+    /// Команда выбора узла (для выделения и отображения свойств).
+    /// </summary>
     public ICommand SelectNodeCommand { get; }
 
     public MainViewModel()
@@ -863,7 +903,13 @@ public class MainViewModel : ViewModelBase
 
         return edges;
     }
-
+    /// <summary>
+    /// Вычисляет матрицу следующего узла (next-hop) для всех пар источника и приёмника с использованием BFS.
+    /// Используется для корректного заполнения paths.csv.
+    /// </summary>
+    /// <param name="nodes">Упорядоченный список узлов.</param>
+    /// <param name="edges">Список рёбер графа.</param>
+    /// <returns>Матрица next-hop, где элемент [i,j] — ID следующего узла от i к j (или 0, если пути нет).</returns>
     private int[,] ComputeNextHopMatrix(List<Node> nodes, IEnumerable<Edge> edges)
 {
     int N = nodes.Count;
@@ -1020,7 +1066,18 @@ public class MainViewModel : ViewModelBase
 
         File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
     }
-
+    /// <summary>
+    /// Сохраняет список узлов в CSV-файл (nodes.csv).
+    /// Узлы сортируются по Id, координаты записываются с двумя знаками после запятой.
+    /// </summary>
+    /// <param name="nodesList">Коллекция узлов для сохранения.</param>
+    /// <param name="path">Полный путь к файлу (обычно .../Data/nodes.csv).</param>
+    /// <remarks>
+    /// Формат файла:
+    /// Первая строка — заголовок: "Номер;X;Y;Вес"
+    /// Последующие строки: Id;X(xx.xx);Y(xx.xx);Weight
+    /// Кодировка — UTF-8.
+    /// </remarks>
     public void SaveNodesToFile(IEnumerable<Node> nodesList, string path)
     {
         var nodes = nodesList.OrderBy(n => n.Id).ToList();
@@ -1030,7 +1087,19 @@ public class MainViewModel : ViewModelBase
 
         File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
     }
-
+    /// <summary>
+    /// Добавляет новый узел на холст по указанным координатам.
+    /// Автоматически присваивает следующий уникальный Id и сохраняет изменения во все связанные файлы.
+    /// </summary>
+    /// <param name="x">Координата X нового узла (в пикселях/условных единицах холста).</param>
+    /// <param name="y">Координата Y нового узла.</param>
+    /// <remarks>
+    /// Вызывается из представления (например, при двойном клике по холсту).
+    /// После добавления узла обновляются:
+    /// - nodes.csv (список узлов)
+    /// - paths.csv (матрица маршрутов — через SaveEdgesToFile)
+    /// - edges.csv (параметры рёбер — через SaveEdgesParametersToFile)
+    /// </remarks>
     public void AddNode(double x, double y)
     {
         int newId = Graph.Nodes.Any() ? Graph.Nodes.Max(n => n.Id) + 1 : 1;
@@ -1055,8 +1124,18 @@ public class MainViewModel : ViewModelBase
         SaveEdgesToFile(Graph.Edges, pathEdges);
         SaveEdgesParametersToFile();
     }
-
+    /// <summary>
+    /// Текущий выбранный узел в интерфейсе (например, при клике на узел).
+    /// Используется для выделения, отображения свойств и операций удаления/редактирования.
+    /// </summary>
     private Node? _selectedNode;
+    /// <summary>
+    /// Текущий выбранный узел в интерфейсе (например, при клике на узел).
+    /// Используется для выделения, отображения свойств и операций удаления/редактирования.
+    /// </summary>
+    /// <remarks>
+    /// При изменении свойства вызывается RaisePropertyChanged, что обновляет UI (цвет узла, панель свойств и т.д.).
+    /// </remarks>
     public Node? SelectedNode
     {
         get => _selectedNode;
@@ -1262,6 +1341,11 @@ private void ComputeDelays(GraphModel graph)
         }
     }
 }
+/// <summary>
+/// Обновляет метрики сети: общую стоимость и среднюю задержку.
+/// Вызывается после изменения потоков или параметров рёбер.
+/// </summary>
+/// <param name="graph">Модель графа.</param>
 private void UpdateNetworkMetrics(GraphModel graph)
 {
     // Суммарная стоимость сети

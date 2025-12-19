@@ -4,7 +4,10 @@ items:
   commentId: T:AvaloniaNetApp.ViewModels.ViewModelBase
   id: ViewModelBase
   parent: AvaloniaNetApp.ViewModels
-  children: []
+  children:
+  - AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  - AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  - AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
   langs:
   - csharp
   - vb
@@ -13,9 +16,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.ViewModelBase
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/ViewModelBase.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ViewModelBase
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\ViewModelBase.cs
-    startLine: 4
+    path: ViewModels/ViewModelBase.cs
+    startLine: 6
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -44,7 +51,6 @@ items:
   - ReactiveUI.ReactiveObject.Changed
   - ReactiveUI.ReactiveObject.ThrownExceptions
   - ReactiveUI.ReactiveObject.PropertyChanging
-  - ReactiveUI.ReactiveObject.PropertyChanged
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -52,6 +58,105 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  commentId: E:AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  id: PropertyChanged
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: PropertyChanged
+  nameWithType: ViewModelBase.PropertyChanged
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  type: Event
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/ViewModelBase.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: PropertyChanged
+    path: ViewModels/ViewModelBase.cs
+    startLine: 8
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public event PropertyChangedEventHandler? PropertyChanged
+    return:
+      type: System.ComponentModel.PropertyChangedEventHandler
+    content.vb: Public Event PropertyChanged As PropertyChangedEventHandler
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  id: OnPropertyChanged(System.String)
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: OnPropertyChanged(string?)
+  nameWithType: ViewModelBase.OnPropertyChanged(string?)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(string?)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/ViewModelBase.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: OnPropertyChanged
+    path: ViewModels/ViewModelBase.cs
+    startLine: 10
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: protected void OnPropertyChanged(string? propertyName = null)
+    parameters:
+    - id: propertyName
+      type: System.String
+    content.vb: Protected Sub OnPropertyChanged(propertyName As String = Nothing)
+  overload: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged*
+  nameWithType.vb: ViewModelBase.OnPropertyChanged(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(String)
+  name.vb: OnPropertyChanged(String)
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  id: SetProperty``1(``0@,``0,System.String)
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: SetProperty<T>(ref T, T, string?)
+  nameWithType: ViewModelBase.SetProperty<T>(ref T, T, string?)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty<T>(ref T, T, string?)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/ViewModelBase.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: SetProperty
+    path: ViewModels/ViewModelBase.cs
+    startLine: 15
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: protected bool SetProperty<T>(ref T field, T value, string? propertyName = null)
+    parameters:
+    - id: field
+      type: '{T}'
+    - id: value
+      type: '{T}'
+    - id: propertyName
+      type: System.String
+    typeParameters:
+    - id: T
+    return:
+      type: System.Boolean
+    content.vb: Protected Function SetProperty(Of T)(field As T, value As T, propertyName As String = Nothing) As Boolean
+  overload: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty*
+  nameWithType.vb: ViewModelBase.SetProperty(Of T)(T, T, String)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty(Of T)(T, T, String)
+  name.vb: SetProperty(Of T)(T, T, String)
 references:
 - uid: AvaloniaNetApp.ViewModels
   commentId: N:AvaloniaNetApp.ViewModels
@@ -289,13 +394,6 @@ references:
   name: PropertyChanging
   nameWithType: ReactiveObject.PropertyChanging
   fullName: ReactiveUI.ReactiveObject.PropertyChanging
-- uid: ReactiveUI.ReactiveObject.PropertyChanged
-  commentId: E:ReactiveUI.ReactiveObject.PropertyChanged
-  parent: ReactiveUI.ReactiveObject
-  isExternal: true
-  name: PropertyChanged
-  nameWithType: ReactiveObject.PropertyChanged
-  fullName: ReactiveUI.ReactiveObject.PropertyChanged
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -586,3 +684,55 @@ references:
   name: Splat
   nameWithType: Splat
   fullName: Splat
+- uid: System.ComponentModel.PropertyChangedEventHandler
+  commentId: T:System.ComponentModel.PropertyChangedEventHandler
+  parent: System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangedeventhandler
+  name: PropertyChangedEventHandler
+  nameWithType: PropertyChangedEventHandler
+  fullName: System.ComponentModel.PropertyChangedEventHandler
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged*
+  commentId: Overload:AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_System_String_
+  name: OnPropertyChanged
+  nameWithType: ViewModelBase.OnPropertyChanged
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty*
+  commentId: Overload:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  name: SetProperty
+  nameWithType: ViewModelBase.SetProperty
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T

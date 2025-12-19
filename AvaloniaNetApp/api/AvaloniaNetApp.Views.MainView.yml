@@ -434,9 +434,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._draggedNode
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _draggedNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 25
+    path: Views/MainView.axaml.cs
+    startLine: 31
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -459,9 +463,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._dragOffset
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _dragOffset
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 30
+    path: Views/MainView.axaml.cs
+    startLine: 36
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -484,9 +492,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._linkingNode
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _linkingNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 35
+    path: Views/MainView.axaml.cs
+    startLine: 41
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -509,9 +521,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._scale
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _scale
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 41
+    path: Views/MainView.axaml.cs
+    startLine: 47
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -534,9 +550,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._scaleTransform
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _scaleTransform
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 46
+    path: Views/MainView.axaml.cs
+    startLine: 52
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -559,9 +579,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._translateTransform
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _translateTransform
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 51
+    path: Views/MainView.axaml.cs
+    startLine: 57
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -584,9 +608,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._transformGroup
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _transformGroup
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 56
+    path: Views/MainView.axaml.cs
+    startLine: 62
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -609,9 +637,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView._lastPanPoint
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _lastPanPoint
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 61
+    path: Views/MainView.axaml.cs
+    startLine: 67
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -634,9 +666,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.ViewModel
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ViewModel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 66
+    path: Views/MainView.axaml.cs
+    startLine: 72
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -661,9 +697,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.MainView()
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 71
+    path: Views/MainView.axaml.cs
+    startLine: 77
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -688,9 +728,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.DrawGraph()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: DrawGraph
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 85
+    path: Views/MainView.axaml.cs
+    startLine: 109
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -712,9 +756,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.GraphCanvas_PointerPressed(object?, Avalonia.Input.PointerPressedEventArgs)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GraphCanvas_PointerPressed
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 147
+    path: Views/MainView.axaml.cs
+    startLine: 230
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -747,9 +795,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.GraphCanvas_PointerMoved(object?, Avalonia.Input.PointerEventArgs)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GraphCanvas_PointerMoved
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 238
+    path: Views/MainView.axaml.cs
+    startLine: 372
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -782,9 +834,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.GraphCanvas_PointerReleased(object?, Avalonia.Input.PointerReleasedEventArgs)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GraphCanvas_PointerReleased
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 265
+    path: Views/MainView.axaml.cs
+    startLine: 399
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views
@@ -817,9 +873,13 @@ items:
   fullName: AvaloniaNetApp.Views.MainView.GraphCanvas_PointerWheelChanged(object?, Avalonia.Input.PointerWheelEventArgs)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainView.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GraphCanvas_PointerWheelChanged
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainView.axaml.cs
-    startLine: 276
+    path: Views/MainView.axaml.cs
+    startLine: 410
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Views

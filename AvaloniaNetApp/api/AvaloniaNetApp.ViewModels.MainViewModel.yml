@@ -8,16 +8,28 @@ items:
   - AvaloniaNetApp.ViewModels.MainViewModel.#ctor
   - AvaloniaNetApp.ViewModels.MainViewModel.AddNode(System.Double,System.Double)
   - AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
   - AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
+  - AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
   - AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
+  - AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  - AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  - AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)
+  - AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph
   - AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
   - AvaloniaNetApp.ViewModels.MainViewModel.Graph
+  - AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
   - AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
+  - AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
   - AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)
   - AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(System.String)
   - AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(System.String,System.Int32)
@@ -25,6 +37,7 @@ items:
   - AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(System.String)
   - AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
   - AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
   - AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
   - AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node},System.String)
   - AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
@@ -33,13 +46,17 @@ items:
   - AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
   - AvaloniaNetApp.ViewModels.MainViewModel.Series
   - AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
+  - AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
   - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
   - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction
   - AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
+  - AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  - AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
   - AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
   - AvaloniaNetApp.ViewModels.MainViewModel._packetSize
   - AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
   - AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
+  - AvaloniaNetApp.ViewModels.MainViewModel._totalCost
   - AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
   langs:
   - csharp
@@ -49,9 +66,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: MainViewModel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 21
+    path: ViewModels/MainViewModel.cs
+    startLine: 26
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -75,6 +96,9 @@ items:
   - System.ComponentModel.INotifyPropertyChanging
   - Splat.IEnableLogger
   inheritedMembers:
+  - AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  - AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  - AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1({T}@,{T},System.String)
   - ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
   - ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)
   - ReactiveUI.ReactiveObject.SuppressChangeNotifications
@@ -84,7 +108,6 @@ items:
   - ReactiveUI.ReactiveObject.Changed
   - ReactiveUI.ReactiveObject.ThrownExceptions
   - ReactiveUI.ReactiveObject.PropertyChanging
-  - ReactiveUI.ReactiveObject.PropertyChanged
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -92,6 +115,118 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  id: _averageDelay
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _averageDelay
+  nameWithType: MainViewModel._averageDelay
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _averageDelay
+    path: ViewModels/MainViewModel.cs
+    startLine: 28
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private double _averageDelay
+    return:
+      type: System.Double
+    content.vb: Private _averageDelay As Double
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  id: AverageDelay
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: AverageDelay
+  nameWithType: MainViewModel.AverageDelay
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: AverageDelay
+    path: ViewModels/MainViewModel.cs
+    startLine: 29
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public double AverageDelay { get; private set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property AverageDelay As Double
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  id: _totalCost
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _totalCost
+  nameWithType: MainViewModel._totalCost
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _totalCost
+    path: ViewModels/MainViewModel.cs
+    startLine: 35
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private double _totalCost
+    return:
+      type: System.Double
+    content.vb: Private _totalCost As Double
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  id: TotalCost
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: TotalCost
+  nameWithType: MainViewModel.TotalCost
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: TotalCost
+    path: ViewModels/MainViewModel.cs
+    startLine: 36
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public double TotalCost { get; private set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property TotalCost As Double
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.Series
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.Series
   id: Series
@@ -104,9 +239,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.Series
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Series
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 23
+    path: ViewModels/MainViewModel.cs
+    startLine: 41
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -129,9 +268,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _nodeCount
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 28
+    path: ViewModels/MainViewModel.cs
+    startLine: 46
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -154,9 +297,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel._packetSize
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _packetSize
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 33
+    path: ViewModels/MainViewModel.cs
+    startLine: 51
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -167,31 +314,6 @@ items:
     return:
       type: System.Int32
     content.vb: Private _packetSize As Integer
-- uid: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
-  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
-  id: _selectedChannel
-  parent: AvaloniaNetApp.ViewModels.MainViewModel
-  langs:
-  - csharp
-  - vb
-  name: _selectedChannel
-  nameWithType: MainViewModel._selectedChannel
-  fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
-  type: Field
-  source:
-    id: _selectedChannel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 38
-  assemblies:
-  - AvaloniaNetApp
-  namespace: AvaloniaNetApp.ViewModels
-  summary: Выбранный канал связи.
-  example: []
-  syntax:
-    content: private int _selectedChannel
-    return:
-      type: System.Int32
-    content.vb: Private _selectedChannel As Integer
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.Graph
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.Graph
   id: Graph
@@ -204,9 +326,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.Graph
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Graph
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 43
+    path: ViewModels/MainViewModel.cs
+    startLine: 56
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -231,9 +357,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: EditLoadMatrixCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 48
+    path: ViewModels/MainViewModel.cs
+    startLine: 61
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -258,9 +388,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditNodesMatrixCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: EditNodesMatrixCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 53
+    path: ViewModels/MainViewModel.cs
+    startLine: 66
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -285,9 +419,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: EditPathsMatrixCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 58
+    path: ViewModels/MainViewModel.cs
+    startLine: 71
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -300,6 +438,68 @@ items:
       type: System.Windows.Input.ICommand
     content.vb: Public ReadOnly Property EditPathsMatrixCommand As ICommand
   overload: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  id: EditChannelsCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: EditChannelsCommand
+  nameWithType: MainViewModel.EditChannelsCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: EditChannelsCommand
+    path: ViewModels/MainViewModel.cs
+    startLine: 76
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда открытия и редактирования таблицы каналов (channels.csv).
+  example: []
+  syntax:
+    content: public ICommand EditChannelsCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property EditChannelsCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  id: EditEdgesCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: EditEdgesCommand
+  nameWithType: MainViewModel.EditEdgesCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: EditEdgesCommand
+    path: ViewModels/MainViewModel.cs
+    startLine: 82
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Команда открытия и редактирования таблицы рёбер (edges.csv).
+  example: []
+  syntax:
+    content: public ICommand EditEdgesCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property EditEdgesCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
   id: AddNodeCommand
@@ -312,9 +512,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: AddNodeCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 61
+    path: ViewModels/MainViewModel.cs
+    startLine: 84
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -337,9 +541,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: RemoveNodeCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 62
+    path: ViewModels/MainViewModel.cs
+    startLine: 85
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -350,6 +558,61 @@ items:
       type: System.Windows.Input.ICommand
     content.vb: Public ReadOnly Property RemoveNodeCommand As ICommand
   overload: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  id: GenerateGraphCommand
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: GenerateGraphCommand
+  nameWithType: MainViewModel.GenerateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: GenerateGraphCommand
+    path: ViewModels/MainViewModel.cs
+    startLine: 86
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public ICommand GenerateGraphCommand { get; }
+    parameters: []
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public ReadOnly Property GenerateGraphCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  id: CreateGraph
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: CreateGraph()
+  nameWithType: MainViewModel.CreateGraph()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph()
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: CreateGraph
+    path: ViewModels/MainViewModel.cs
+    startLine: 89
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private void CreateGraph()
+    content.vb: Private Sub CreateGraph()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
   id: NodeCount
@@ -362,9 +625,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: NodeCount
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 67
+    path: ViewModels/MainViewModel.cs
+    startLine: 121
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -389,9 +656,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.PacketSize
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: PacketSize
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 76
+    path: ViewModels/MainViewModel.cs
+    startLine: 130
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -416,21 +687,54 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ChannelOptions
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 85
+    path: ViewModels/MainViewModel.cs
+    startLine: 139
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
-  summary: Доступные варианты каналов связи.
+  summary: Доступные варианты каналов связи (загружаются из channels.csv)
   example: []
   syntax:
-    content: public ObservableCollection<int> ChannelOptions { get; }
+    content: public ObservableCollection<ChannelOption> ChannelOptions { get; }
     parameters: []
     return:
-      type: System.Collections.ObjectModel.ObservableCollection{System.Int32}
-    content.vb: Public ReadOnly Property ChannelOptions As ObservableCollection(Of Integer)
+      type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.ChannelOption}
+    content.vb: Public ReadOnly Property ChannelOptions As ObservableCollection(Of ChannelOption)
   overload: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  id: _selectedChannel
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: _selectedChannel
+  nameWithType: MainViewModel._selectedChannel
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedChannel
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _selectedChannel
+    path: ViewModels/MainViewModel.cs
+    startLine: 144
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Выбранный канал связи.
+  example: []
+  syntax:
+    content: private ChannelOption? _selectedChannel
+    return:
+      type: AvaloniaNetApp.Models.ChannelOption
+    content.vb: Private _selectedChannel As ChannelOption
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
   id: SelectedChannel
@@ -443,20 +747,24 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SelectedChannel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 91
+    path: ViewModels/MainViewModel.cs
+    startLine: 148
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
-  summary: Выбранный канал связи.
+  summary: Выбранный канал связи (объект, а не просто число)
   example: []
   syntax:
-    content: public int SelectedChannel { get; set; }
+    content: public ChannelOption? SelectedChannel { get; set; }
     parameters: []
     return:
-      type: System.Int32
-    content.vb: Public Property SelectedChannel As Integer
+      type: AvaloniaNetApp.Models.ChannelOption
+    content.vb: Public Property SelectedChannel As ChannelOption
   overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
   commentId: F:AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
@@ -470,13 +778,17 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: selectedTopology
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 100
+    path: ViewModels/MainViewModel.cs
+    startLine: 157
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
-  summary: Топология графа. (по умолчанию Полносвязная)
+  summary: Топология графа. (по _selectedChannelумолчанию Полносвязная)
   example: []
   syntax:
     content: private string selectedTopology
@@ -495,9 +807,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedTopology
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SelectedTopology
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 106
+    path: ViewModels/MainViewModel.cs
+    startLine: 163
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -522,9 +838,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: TopologyOptions
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 115
+    path: ViewModels/MainViewModel.cs
+    startLine: 172
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -537,33 +857,37 @@ items:
       type: System.Collections.ObjectModel.ObservableCollection{System.String}
     content.vb: Public ReadOnly Property TopologyOptions As ObservableCollection(Of String)
   overload: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions*
-- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
-  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
-  id: GenerateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  id: CreateGraphCommand
   parent: AvaloniaNetApp.ViewModels.MainViewModel
   langs:
   - csharp
   - vb
-  name: GenerateGraphCommand
-  nameWithType: MainViewModel.GenerateGraphCommand
-  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  name: CreateGraphCommand
+  nameWithType: MainViewModel.CreateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
   type: Property
   source:
-    id: GenerateGraphCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 125
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: CreateGraphCommand
+    path: ViewModels/MainViewModel.cs
+    startLine: 182
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
   summary: Команда генерации графа по выбранной топологии.
   example: []
   syntax:
-    content: public ICommand GenerateGraphCommand { get; }
+    content: public ICommand CreateGraphCommand { get; }
     parameters: []
     return:
       type: System.Windows.Input.ICommand
-    content.vb: Public ReadOnly Property GenerateGraphCommand As ICommand
-  overload: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
+    content.vb: Public ReadOnly Property CreateGraphCommand As ICommand
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
   commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
   id: UpdateGraphCommand
@@ -576,9 +900,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: UpdateGraphCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 131
+    path: ViewModels/MainViewModel.cs
+    startLine: 188
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -603,9 +931,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectNodeCommand
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SelectNodeCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 133
+    path: ViewModels/MainViewModel.cs
+    startLine: 190
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -628,14 +960,16 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.MainViewModel()
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 138
+    path: ViewModels/MainViewModel.cs
+    startLine: 192
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
-  summary: Конструктор. Инициализирует команды и создаёт шаблонные файлы при необходимости.
-  example: []
   syntax:
     content: public MainViewModel()
     content.vb: Public Sub New()
@@ -655,9 +989,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphAction()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: UpdateGraphAction
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 190
+    path: ViewModels/MainViewModel.cs
+    startLine: 285
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -677,9 +1015,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.OpenExcel(string)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: OpenExcel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 200
+    path: ViewModels/MainViewModel.cs
+    startLine: 295
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -711,9 +1053,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(string, string)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: CreateTemplate
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 231
+    path: ViewModels/MainViewModel.cs
+    startLine: 326
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -745,9 +1091,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadNodesFromFile(string)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: LoadNodesFromFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 268
+    path: ViewModels/MainViewModel.cs
+    startLine: 405
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -779,9 +1129,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(string, int)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: LoadMatrixFromFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 308
+    path: ViewModels/MainViewModel.cs
+    startLine: 445
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -816,9 +1170,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(string, int)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: LoadPathsFromFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 331
+    path: ViewModels/MainViewModel.cs
+    startLine: 495
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -841,6 +1199,33 @@ items:
   nameWithType.vb: MainViewModel.LoadPathsFromFile(String, Integer)
   fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadPathsFromFile(String, Integer)
   name.vb: LoadPathsFromFile(String, Integer)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  commentId: E:AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  id: GraphUpdated
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: GraphUpdated
+  nameWithType: MainViewModel.GraphUpdated
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  type: Event
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: GraphUpdated
+    path: ViewModels/MainViewModel.cs
+    startLine: 536
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: public event Action? GraphUpdated
+    return:
+      type: System.Action
+    content.vb: Public Event GraphUpdated As Action
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
   commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
   id: UpdateGraph
@@ -853,9 +1238,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: UpdateGraph
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 359
+    path: ViewModels/MainViewModel.cs
+    startLine: 548
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -875,8 +1264,8 @@ items:
     Если хотя бы один файл отсутствует — выводится сообщение в консоль, загрузка прерывается.
   example: []
   syntax:
-    content: private void UpdateGraph()
-    content.vb: Private Sub UpdateGraph()
+    content: public void UpdateGraph()
+    content.vb: Public Sub UpdateGraph()
   overload: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph*
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
   commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
@@ -890,9 +1279,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel, double[,], int[,])
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ComputeFlows
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 415
+    path: ViewModels/MainViewModel.cs
+    startLine: 607
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -936,9 +1329,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraph()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GenerateGraph
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 462
+    path: ViewModels/MainViewModel.cs
+    startLine: 733
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -971,13 +1368,17 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(string, System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.Node>)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: LoadEdgesFromFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 534
+    path: ViewModels/MainViewModel.cs
+    startLine: 807
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
-  summary: Загружает рёбра графа из CSV-файла.
+  summary: 'Загружает рёбра графа из CSV-файла. Из матрицы next-hop (где прямое ребро: nextHop[i,j] == Id_j и i != j)'
   remarks: >-
     Формат CSV:  
 
@@ -985,25 +1386,60 @@ items:
 
     - Каждая последующая строка:  
       - Первый элемент — ID исходного узла.  
-      - Остальные элементы — ID целевых узлов или "0", если ребра нет.
+      - Остальные элементы — ID целевых узлов или "-", если ребра нет.
   example: []
   syntax:
-    content: private List<Edge> LoadEdgesFromFile(string path, ObservableCollection<Node> nodes)
+    content: private List<Edge> LoadEdgesFromFile(string path, ObservableCollection<Node> inputNodes)
     parameters:
     - id: path
       type: System.String
       description: Путь к файлу paths.csv.
-    - id: nodes
+    - id: inputNodes
       type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
-      description: Список узлов.
     return:
       type: System.Collections.Generic.List{AvaloniaNetApp.Models.Edge}
       description: Список рёбер.
-    content.vb: Private Function LoadEdgesFromFile(path As String, nodes As ObservableCollection(Of Node)) As List(Of Edge)
+    content.vb: Private Function LoadEdgesFromFile(path As String, inputNodes As ObservableCollection(Of Node)) As List(Of Edge)
   overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile*
   nameWithType.vb: MainViewModel.LoadEdgesFromFile(String, ObservableCollection(Of Node))
   fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(String, System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.Node))
   name.vb: LoadEdgesFromFile(String, ObservableCollection(Of Node))
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  id: ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: ComputeNextHopMatrix(List<Node>, IEnumerable<Edge>)
+  nameWithType: MainViewModel.ComputeNextHopMatrix(List<Node>, IEnumerable<Edge>)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List<AvaloniaNetApp.Models.Node>, System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: ComputeNextHopMatrix
+    path: ViewModels/MainViewModel.cs
+    startLine: 866
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private int[,] ComputeNextHopMatrix(List<Node> nodes, IEnumerable<Edge> edges)
+    parameters:
+    - id: nodes
+      type: System.Collections.Generic.List{AvaloniaNetApp.Models.Node}
+    - id: edges
+      type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
+    return:
+      type: System.Int32[,]
+    content.vb: Private Function ComputeNextHopMatrix(nodes As List(Of Node), edges As IEnumerable(Of Edge)) As Integer(,)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix*
+  nameWithType.vb: MainViewModel.ComputeNextHopMatrix(List(Of Node), IEnumerable(Of Edge))
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List(Of AvaloniaNetApp.Models.Node), System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge))
+  name.vb: ComputeNextHopMatrix(List(Of Node), IEnumerable(Of Edge))
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
   commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
   id: SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
@@ -1016,9 +1452,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>, string)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SaveEdgesToFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 571
+    path: ViewModels/MainViewModel.cs
+    startLine: 976
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -1034,7 +1474,7 @@ items:
     Таким образом получается матрица смежности с номерами узлов вместо единиц.
   example: []
   syntax:
-    content: private void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
+    content: public void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
     parameters:
     - id: edges
       type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
@@ -1042,7 +1482,7 @@ items:
     - id: path
       type: System.String
       description: Путь к файлу.
-    content.vb: Private Sub SaveEdgesToFile(edges As IEnumerable(Of Edge), path As String)
+    content.vb: Public Sub SaveEdgesToFile(edges As IEnumerable(Of Edge), path As String)
   overload: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*
   nameWithType.vb: MainViewModel.SaveEdgesToFile(IEnumerable(Of Edge), String)
   fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge), String)
@@ -1059,20 +1499,24 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>, string)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SaveNodesToFile
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 593
+    path: ViewModels/MainViewModel.cs
+    startLine: 1023
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
   syntax:
-    content: private void SaveNodesToFile(IEnumerable<Node> nodes, string path)
+    content: public void SaveNodesToFile(IEnumerable<Node> nodesList, string path)
     parameters:
-    - id: nodes
+    - id: nodesList
       type: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Node}
     - id: path
       type: System.String
-    content.vb: Private Sub SaveNodesToFile(nodes As IEnumerable(Of Node), path As String)
+    content.vb: Public Sub SaveNodesToFile(nodesList As IEnumerable(Of Node), path As String)
   overload: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile*
   nameWithType.vb: MainViewModel.SaveNodesToFile(IEnumerable(Of Node), String)
   fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile(System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Node), String)
@@ -1089,9 +1533,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNode(double, double)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: AddNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 603
+    path: ViewModels/MainViewModel.cs
+    startLine: 1033
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -1119,9 +1567,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _selectedNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 609
+    path: ViewModels/MainViewModel.cs
+    startLine: 1058
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -1142,9 +1594,13 @@ items:
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: SelectedNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\MainViewModel.cs
-    startLine: 610
+    path: ViewModels/MainViewModel.cs
+    startLine: 1059
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.ViewModels
@@ -1155,6 +1611,223 @@ items:
       type: AvaloniaNetApp.Models.Node
     content.vb: Public Property SelectedNode As Node
   overload: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  id: LoadChannelOptions
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadChannelOptions()
+  nameWithType: MainViewModel.LoadChannelOptions()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions()
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: LoadChannelOptions
+    path: ViewModels/MainViewModel.cs
+    startLine: 1068
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает варианты каналов из channels.csv, при отсутствии — создаёт шаблон
+  example: []
+  syntax:
+    content: private void LoadChannelOptions()
+    content.vb: Private Sub LoadChannelOptions()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(System.String)
+  id: CreateChannelTemplate(System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: CreateChannelTemplate(string)
+  nameWithType: MainViewModel.CreateChannelTemplate(string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(string)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: CreateChannelTemplate
+    path: ViewModels/MainViewModel.cs
+    startLine: 1122
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Создаёт шаблонный файл channels.csv
+  example: []
+  syntax:
+    content: private void CreateChannelTemplate(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+    content.vb: Private Sub CreateChannelTemplate(filePath As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate*
+  nameWithType.vb: MainViewModel.CreateChannelTemplate(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(String)
+  name.vb: CreateChannelTemplate(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  id: SaveEdgesParametersToFile
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: SaveEdgesParametersToFile()
+  nameWithType: MainViewModel.SaveEdgesParametersToFile()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile()
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: SaveEdgesParametersToFile
+    path: ViewModels/MainViewModel.cs
+    startLine: 1140
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Сохраняет параметры рёбер (тип канала) в edges.csv
+  example: []
+  syntax:
+    content: public void SaveEdgesParametersToFile()
+    content.vb: Public Sub SaveEdgesParametersToFile()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  id: LoadEdgesParametersFromFile
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: LoadEdgesParametersFromFile()
+  nameWithType: MainViewModel.LoadEdgesParametersFromFile()
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile()
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: LoadEdgesParametersFromFile
+    path: ViewModels/MainViewModel.cs
+    startLine: 1164
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Загружает параметры рёбер из edges.csv и применяет их
+  example: []
+  syntax:
+    content: private void LoadEdgesParametersFromFile()
+    content.vb: Private Sub LoadEdgesParametersFromFile()
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(System.String)
+  id: CreateEdgesTemplate(System.String)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: CreateEdgesTemplate(string)
+  nameWithType: MainViewModel.CreateEdgesTemplate(string)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(string)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: CreateEdgesTemplate
+    path: ViewModels/MainViewModel.cs
+    startLine: 1214
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: Создаёт шаблонный файл edges.csv с твоими значениями
+  example: []
+  syntax:
+    content: private void CreateEdgesTemplate(string filePath)
+    parameters:
+    - id: filePath
+      type: System.String
+    content.vb: Private Sub CreateEdgesTemplate(filePath As String)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate*
+  nameWithType.vb: MainViewModel.CreateEdgesTemplate(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(String)
+  name.vb: CreateEdgesTemplate(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  id: ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: ComputeDelays(GraphModel)
+  nameWithType: MainViewModel.ComputeDelays(GraphModel)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: ComputeDelays
+    path: ViewModels/MainViewModel.cs
+    startLine: 1235
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  summary: >-
+    Вычисляет задержку передачи (T) на каждом ребре по формуле M/M/1
+
+    T = PacketSize / (Capacity - Flow)   (в секундах)
+
+    Если Flow &gt;= Capacity — задержка считается бесконечной (или очень большой)
+  example: []
+  syntax:
+    content: private void ComputeDelays(GraphModel graph)
+    parameters:
+    - id: graph
+      type: AvaloniaNetApp.Models.GraphModel
+    content.vb: Private Sub ComputeDelays(graph As GraphModel)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays*
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  id: UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  parent: AvaloniaNetApp.ViewModels.MainViewModel
+  langs:
+  - csharp
+  - vb
+  name: UpdateNetworkMetrics(GraphModel)
+  nameWithType: MainViewModel.UpdateNetworkMetrics(GraphModel)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  type: Method
+  source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/MainViewModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: UpdateNetworkMetrics
+    path: ViewModels/MainViewModel.cs
+    startLine: 1264
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.ViewModels
+  syntax:
+    content: private void UpdateNetworkMetrics(GraphModel graph)
+    parameters:
+    - id: graph
+      type: AvaloniaNetApp.Models.GraphModel
+    content.vb: Private Sub UpdateNetworkMetrics(graph As GraphModel)
+  overload: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics*
 references:
 - uid: AvaloniaNetApp.ViewModels
   commentId: N:AvaloniaNetApp.ViewModels
@@ -1270,6 +1943,97 @@ references:
   name: IEnableLogger
   nameWithType: IEnableLogger
   fullName: Splat.IEnableLogger
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  commentId: E:AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_PropertyChanged
+  name: PropertyChanged
+  nameWithType: ViewModelBase.PropertyChanged
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  isExternal: true
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_System_String_
+  name: OnPropertyChanged(string)
+  nameWithType: ViewModelBase.OnPropertyChanged(string)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(string)
+  nameWithType.vb: ViewModelBase.OnPropertyChanged(String)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(String)
+  name.vb: OnPropertyChanged(String)
+  spec.csharp:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+    name: OnPropertyChanged
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+    name: OnPropertyChanged
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1({T}@,{T},System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  parent: AvaloniaNetApp.ViewModels.ViewModelBase
+  definition: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  name: SetProperty<T>(ref T, T, string)
+  nameWithType: ViewModelBase.SetProperty<T>(ref T, T, string)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty<T>(ref T, T, string)
+  nameWithType.vb: ViewModelBase.SetProperty(Of T)(T, T, String)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty(Of T)(T, T, String)
+  name.vb: SetProperty(Of T)(T, T, String)
+  spec.csharp:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+    name: SetProperty
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: ref
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+    name: SetProperty
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
 - uid: ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
   commentId: M:ReactiveUI.ReactiveObject.ReactiveUI#IReactiveObject#RaisePropertyChanging(System.ComponentModel.PropertyChangingEventArgs)
   parent: ReactiveUI.ReactiveObject
@@ -1399,13 +2163,6 @@ references:
   name: PropertyChanging
   nameWithType: ReactiveObject.PropertyChanging
   fullName: ReactiveUI.ReactiveObject.PropertyChanging
-- uid: ReactiveUI.ReactiveObject.PropertyChanged
-  commentId: E:ReactiveUI.ReactiveObject.PropertyChanged
-  parent: ReactiveUI.ReactiveObject
-  isExternal: true
-  name: PropertyChanged
-  nameWithType: ReactiveObject.PropertyChanged
-  fullName: ReactiveUI.ReactiveObject.PropertyChanged
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -1696,6 +2453,81 @@ references:
   name: Splat
   nameWithType: Splat
   fullName: Splat
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  isExternal: true
+  href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  name: SetProperty<T>(ref T, T, string)
+  nameWithType: ViewModelBase.SetProperty<T>(ref T, T, string)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty<T>(ref T, T, string)
+  nameWithType.vb: ViewModelBase.SetProperty(Of T)(T, T, String)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty(Of T)(T, T, String)
+  name.vb: SetProperty(Of T)(T, T, String)
+  spec.csharp:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+    name: SetProperty
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: ref
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+    name: SetProperty
+    href: AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AverageDelay
+  name: AverageDelay
+  nameWithType: MainViewModel.AverageDelay
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_TotalCost
+  name: TotalCost
+  nameWithType: MainViewModel.TotalCost
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.Series*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.Series
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_Series
@@ -1909,6 +2741,18 @@ references:
   name: EditPathsMatrixCommand
   nameWithType: MainViewModel.EditPathsMatrixCommand
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditPathsMatrixCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditChannelsCommand
+  name: EditChannelsCommand
+  nameWithType: MainViewModel.EditChannelsCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditEdgesCommand
+  name: EditEdgesCommand
+  nameWithType: MainViewModel.EditEdgesCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AddNodeCommand
@@ -1921,6 +2765,18 @@ references:
   name: RemoveNodeCommand
   nameWithType: MainViewModel.RemoveNodeCommand
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraphCommand
+  name: GenerateGraphCommand
+  nameWithType: MainViewModel.GenerateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraph
+  name: CreateGraph
+  nameWithType: MainViewModel.CreateGraph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.NodeCount*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.NodeCount
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_NodeCount
@@ -1939,27 +2795,26 @@ references:
   name: ChannelOptions
   nameWithType: MainViewModel.ChannelOptions
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
-- uid: System.Collections.ObjectModel.ObservableCollection{System.Int32}
-  commentId: T:System.Collections.ObjectModel.ObservableCollection{System.Int32}
+- uid: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.ChannelOption}
+  commentId: T:System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.ChannelOption}
   parent: System.Collections.ObjectModel
   definition: System.Collections.ObjectModel.ObservableCollection`1
   href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
-  name: ObservableCollection<int>
-  nameWithType: ObservableCollection<int>
-  fullName: System.Collections.ObjectModel.ObservableCollection<int>
-  nameWithType.vb: ObservableCollection(Of Integer)
-  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of Integer)
-  name.vb: ObservableCollection(Of Integer)
+  name: ObservableCollection<ChannelOption>
+  nameWithType: ObservableCollection<ChannelOption>
+  fullName: System.Collections.ObjectModel.ObservableCollection<AvaloniaNetApp.Models.ChannelOption>
+  nameWithType.vb: ObservableCollection(Of ChannelOption)
+  fullName.vb: System.Collections.ObjectModel.ObservableCollection(Of AvaloniaNetApp.Models.ChannelOption)
+  name.vb: ObservableCollection(Of ChannelOption)
   spec.csharp:
   - uid: System.Collections.ObjectModel.ObservableCollection`1
     name: ObservableCollection
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.observablecollection-1
   - name: <
-  - uid: System.Int32
-    name: int
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - uid: AvaloniaNetApp.Models.ChannelOption
+    name: ChannelOption
+    href: AvaloniaNetApp.Models.ChannelOption.html
   - name: '>'
   spec.vb:
   - uid: System.Collections.ObjectModel.ObservableCollection`1
@@ -1969,10 +2824,9 @@ references:
   - name: (
   - name: Of
   - name: " "
-  - uid: System.Int32
-    name: Integer
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - uid: AvaloniaNetApp.Models.ChannelOption
+    name: ChannelOption
+    href: AvaloniaNetApp.Models.ChannelOption.html
   - name: )
 - uid: System.Collections.ObjectModel.ObservableCollection`1
   commentId: T:System.Collections.ObjectModel.ObservableCollection`1
@@ -2039,6 +2893,13 @@ references:
     name: ObjectModel
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.objectmodel
+- uid: AvaloniaNetApp.Models.ChannelOption
+  commentId: T:AvaloniaNetApp.Models.ChannelOption
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.ChannelOption.html
+  name: ChannelOption
+  nameWithType: ChannelOption
+  fullName: AvaloniaNetApp.Models.ChannelOption
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SelectedChannel
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SelectedChannel
@@ -2103,12 +2964,12 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
-- uid: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand*
-  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
-  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_GenerateGraphCommand
-  name: GenerateGraphCommand
-  nameWithType: MainViewModel.GenerateGraphCommand
-  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GenerateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraphCommand
+  name: CreateGraphCommand
+  nameWithType: MainViewModel.CreateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraphCommand
@@ -2277,6 +3138,14 @@ references:
   - name: (
   - name: ','
   - name: )
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
   commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
   isExternal: true
@@ -2449,12 +3318,12 @@ references:
     name: Edge
     href: AvaloniaNetApp.Models.Edge.html
   - name: )
-- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*
-  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
-  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String_
-  name: SaveEdgesToFile
-  nameWithType: MainViewModel.SaveEdgesToFile
-  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeNextHopMatrix_System_Collections_Generic_List_AvaloniaNetApp_Models_Node__System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__
+  name: ComputeNextHopMatrix
+  nameWithType: MainViewModel.ComputeNextHopMatrix
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix
 - uid: System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
   commentId: T:System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge}
   parent: System.Collections.Generic
@@ -2488,6 +3357,12 @@ references:
     name: Edge
     href: AvaloniaNetApp.Models.Edge.html
   - name: )
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String_
+  name: SaveEdgesToFile
+  nameWithType: MainViewModel.SaveEdgesToFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile*
   commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveNodesToFile
   href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveNodesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Node__System_String_
@@ -2533,17 +3408,6 @@ references:
   name: AddNode
   nameWithType: MainViewModel.AddNode
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNode
-- uid: System.Double
-  commentId: T:System.Double
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.double
-  name: double
-  nameWithType: double
-  fullName: double
-  nameWithType.vb: Double
-  fullName.vb: Double
-  name.vb: Double
 - uid: AvaloniaNetApp.Models.Node
   commentId: T:AvaloniaNetApp.Models.Node
   parent: AvaloniaNetApp.Models
@@ -2557,3 +3421,45 @@ references:
   name: SelectedNode
   nameWithType: MainViewModel.SelectedNode
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.SelectedNode
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadChannelOptions
+  name: LoadChannelOptions
+  nameWithType: MainViewModel.LoadChannelOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateChannelTemplate_System_String_
+  name: CreateChannelTemplate
+  nameWithType: MainViewModel.CreateChannelTemplate
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesParametersToFile
+  name: SaveEdgesParametersToFile
+  nameWithType: MainViewModel.SaveEdgesParametersToFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesParametersFromFile
+  name: LoadEdgesParametersFromFile
+  nameWithType: MainViewModel.LoadEdgesParametersFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateEdgesTemplate_System_String_
+  name: CreateEdgesTemplate
+  nameWithType: MainViewModel.CreateEdgesTemplate
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeDelays_AvaloniaNetApp_Models_GraphModel_
+  name: ComputeDelays
+  nameWithType: MainViewModel.ComputeDelays
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics*
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics
+  href: AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateNetworkMetrics_AvaloniaNetApp_Models_GraphModel_
+  name: UpdateNetworkMetrics
+  nameWithType: MainViewModel.UpdateNetworkMetrics
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics

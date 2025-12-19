@@ -45,6 +45,51 @@ references:
   commentId: N:AvaloniaNetApp.Models
   fullName: AvaloniaNetApp.Models
   nameWithType: AvaloniaNetApp.Models
+- uid: AvaloniaNetApp.Models.ChannelOption
+  name: ChannelOption
+  href: api/AvaloniaNetApp.Models.ChannelOption.html
+  commentId: T:AvaloniaNetApp.Models.ChannelOption
+  fullName: AvaloniaNetApp.Models.ChannelOption
+  nameWithType: ChannelOption
+- uid: AvaloniaNetApp.Models.ChannelOption.CapacityBps
+  name: CapacityBps
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_CapacityBps
+  commentId: P:AvaloniaNetApp.Models.ChannelOption.CapacityBps
+  fullName: AvaloniaNetApp.Models.ChannelOption.CapacityBps
+  nameWithType: ChannelOption.CapacityBps
+- uid: AvaloniaNetApp.Models.ChannelOption.CapacityBps*
+  name: CapacityBps
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_CapacityBps_
+  commentId: Overload:AvaloniaNetApp.Models.ChannelOption.CapacityBps
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.ChannelOption.CapacityBps
+  nameWithType: ChannelOption.CapacityBps
+- uid: AvaloniaNetApp.Models.ChannelOption.Cost
+  name: Cost
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_Cost
+  commentId: P:AvaloniaNetApp.Models.ChannelOption.Cost
+  fullName: AvaloniaNetApp.Models.ChannelOption.Cost
+  nameWithType: ChannelOption.Cost
+- uid: AvaloniaNetApp.Models.ChannelOption.Cost*
+  name: Cost
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_Cost_
+  commentId: Overload:AvaloniaNetApp.Models.ChannelOption.Cost
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.ChannelOption.Cost
+  nameWithType: ChannelOption.Cost
+- uid: AvaloniaNetApp.Models.ChannelOption.ToString
+  name: ToString()
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_ToString
+  commentId: M:AvaloniaNetApp.Models.ChannelOption.ToString
+  fullName: AvaloniaNetApp.Models.ChannelOption.ToString()
+  nameWithType: ChannelOption.ToString()
+- uid: AvaloniaNetApp.Models.ChannelOption.ToString*
+  name: ToString
+  href: api/AvaloniaNetApp.Models.ChannelOption.html#AvaloniaNetApp_Models_ChannelOption_ToString_
+  commentId: Overload:AvaloniaNetApp.Models.ChannelOption.ToString
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.ChannelOption.ToString
+  nameWithType: ChannelOption.ToString
 - uid: AvaloniaNetApp.Models.Edge
   name: Edge
   href: api/AvaloniaNetApp.Models.Edge.html
@@ -79,6 +124,45 @@ references:
   fullName.vb: AvaloniaNetApp.Models.Edge.New
   nameWithType: Edge.Edge
   nameWithType.vb: Edge.New
+- uid: AvaloniaNetApp.Models.Edge.Capacity
+  name: Capacity
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Capacity
+  commentId: P:AvaloniaNetApp.Models.Edge.Capacity
+  fullName: AvaloniaNetApp.Models.Edge.Capacity
+  nameWithType: Edge.Capacity
+- uid: AvaloniaNetApp.Models.Edge.Capacity*
+  name: Capacity
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Capacity_
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Capacity
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.Edge.Capacity
+  nameWithType: Edge.Capacity
+- uid: AvaloniaNetApp.Models.Edge.CapacityCost
+  name: CapacityCost
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_CapacityCost
+  commentId: P:AvaloniaNetApp.Models.Edge.CapacityCost
+  fullName: AvaloniaNetApp.Models.Edge.CapacityCost
+  nameWithType: Edge.CapacityCost
+- uid: AvaloniaNetApp.Models.Edge.CapacityCost*
+  name: CapacityCost
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_CapacityCost_
+  commentId: Overload:AvaloniaNetApp.Models.Edge.CapacityCost
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.Edge.CapacityCost
+  nameWithType: Edge.CapacityCost
+- uid: AvaloniaNetApp.Models.Edge.Cost
+  name: Cost
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Cost
+  commentId: P:AvaloniaNetApp.Models.Edge.Cost
+  fullName: AvaloniaNetApp.Models.Edge.Cost
+  nameWithType: Edge.Cost
+- uid: AvaloniaNetApp.Models.Edge.Cost*
+  name: Cost
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Cost_
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Cost
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.Edge.Cost
+  nameWithType: Edge.Cost
 - uid: AvaloniaNetApp.Models.Edge.Flow
   name: Flow
   href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Flow
@@ -118,6 +202,32 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.Models.Edge.Label
   nameWithType: Edge.Label
+- uid: AvaloniaNetApp.Models.Edge.Length
+  name: Length
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Length
+  commentId: P:AvaloniaNetApp.Models.Edge.Length
+  fullName: AvaloniaNetApp.Models.Edge.Length
+  nameWithType: Edge.Length
+- uid: AvaloniaNetApp.Models.Edge.Length*
+  name: Length
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Length_
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Length
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.Edge.Length
+  nameWithType: Edge.Length
+- uid: AvaloniaNetApp.Models.Edge.T
+  name: T
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_T
+  commentId: P:AvaloniaNetApp.Models.Edge.T
+  fullName: AvaloniaNetApp.Models.Edge.T
+  nameWithType: Edge.T
+- uid: AvaloniaNetApp.Models.Edge.T*
+  name: T
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_T_
+  commentId: Overload:AvaloniaNetApp.Models.Edge.T
+  isSpec: "True"
+  fullName: AvaloniaNetApp.Models.Edge.T
+  nameWithType: Edge.T
 - uid: AvaloniaNetApp.Models.Edge.To
   name: To
   href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_To
@@ -131,6 +241,24 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.Models.Edge.To
   nameWithType: Edge.To
+- uid: AvaloniaNetApp.Models.Edge._T
+  name: _T
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__T
+  commentId: F:AvaloniaNetApp.Models.Edge._T
+  fullName: AvaloniaNetApp.Models.Edge._T
+  nameWithType: Edge._T
+- uid: AvaloniaNetApp.Models.Edge._capacity
+  name: _capacity
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__capacity
+  commentId: F:AvaloniaNetApp.Models.Edge._capacity
+  fullName: AvaloniaNetApp.Models.Edge._capacity
+  nameWithType: Edge._capacity
+- uid: AvaloniaNetApp.Models.Edge._capacity_cost
+  name: _capacity_cost
+  href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__capacity_cost
+  commentId: F:AvaloniaNetApp.Models.Edge._capacity_cost
+  fullName: AvaloniaNetApp.Models.Edge._capacity_cost
+  nameWithType: Edge._capacity_cost
 - uid: AvaloniaNetApp.Models.Edge._flow
   name: _flow
   href: api/AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__flow
@@ -316,6 +444,56 @@ references:
   commentId: F:AvaloniaNetApp.Models.Node._isSelected
   fullName: AvaloniaNetApp.Models.Node._isSelected
   nameWithType: Node._isSelected
+- uid: AvaloniaNetApp.Models.Node._x
+  name: _x
+  href: api/AvaloniaNetApp.Models.Node.html#AvaloniaNetApp_Models_Node__x
+  commentId: F:AvaloniaNetApp.Models.Node._x
+  fullName: AvaloniaNetApp.Models.Node._x
+  nameWithType: Node._x
+- uid: AvaloniaNetApp.Models.Node._y
+  name: _y
+  href: api/AvaloniaNetApp.Models.Node.html#AvaloniaNetApp_Models_Node__y
+  commentId: F:AvaloniaNetApp.Models.Node._y
+  fullName: AvaloniaNetApp.Models.Node._y
+  nameWithType: Node._y
+- uid: AvaloniaNetApp.ViewLocator
+  name: ViewLocator
+  href: api/AvaloniaNetApp.ViewLocator.html
+  commentId: T:AvaloniaNetApp.ViewLocator
+  fullName: AvaloniaNetApp.ViewLocator
+  nameWithType: ViewLocator
+- uid: AvaloniaNetApp.ViewLocator.Build(System.Object)
+  name: Build(object?)
+  href: api/AvaloniaNetApp.ViewLocator.html#AvaloniaNetApp_ViewLocator_Build_System_Object_
+  commentId: M:AvaloniaNetApp.ViewLocator.Build(System.Object)
+  name.vb: Build(Object)
+  fullName: AvaloniaNetApp.ViewLocator.Build(object?)
+  fullName.vb: AvaloniaNetApp.ViewLocator.Build(Object)
+  nameWithType: ViewLocator.Build(object?)
+  nameWithType.vb: ViewLocator.Build(Object)
+- uid: AvaloniaNetApp.ViewLocator.Build*
+  name: Build
+  href: api/AvaloniaNetApp.ViewLocator.html#AvaloniaNetApp_ViewLocator_Build_
+  commentId: Overload:AvaloniaNetApp.ViewLocator.Build
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewLocator.Build
+  nameWithType: ViewLocator.Build
+- uid: AvaloniaNetApp.ViewLocator.Match(System.Object)
+  name: Match(object?)
+  href: api/AvaloniaNetApp.ViewLocator.html#AvaloniaNetApp_ViewLocator_Match_System_Object_
+  commentId: M:AvaloniaNetApp.ViewLocator.Match(System.Object)
+  name.vb: Match(Object)
+  fullName: AvaloniaNetApp.ViewLocator.Match(object?)
+  fullName.vb: AvaloniaNetApp.ViewLocator.Match(Object)
+  nameWithType: ViewLocator.Match(object?)
+  nameWithType.vb: ViewLocator.Match(Object)
+- uid: AvaloniaNetApp.ViewLocator.Match*
+  name: Match
+  href: api/AvaloniaNetApp.ViewLocator.html#AvaloniaNetApp_ViewLocator_Match_
+  commentId: Overload:AvaloniaNetApp.ViewLocator.Match
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewLocator.Match
+  nameWithType: ViewLocator.Match
 - uid: AvaloniaNetApp.ViewModels
   name: AvaloniaNetApp.ViewModels
   href: api/AvaloniaNetApp.ViewModels.html
@@ -420,6 +598,19 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.AddNodeCommand
   nameWithType: MainViewModel.AddNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  name: AverageDelay
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AverageDelay
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  nameWithType: MainViewModel.AverageDelay
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay*
+  name: AverageDelay
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_AverageDelay_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.AverageDelay
+  nameWithType: MainViewModel.AverageDelay
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
   name: ChannelOptions
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ChannelOptions
@@ -433,6 +624,19 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.ChannelOptions
   nameWithType: MainViewModel.ChannelOptions
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  name: ComputeDelays(GraphModel)
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeDelays_AvaloniaNetApp_Models_GraphModel_
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays(AvaloniaNetApp.Models.GraphModel)
+  nameWithType: MainViewModel.ComputeDelays(GraphModel)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays*
+  name: ComputeDelays
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeDelays_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeDelays
+  nameWithType: MainViewModel.ComputeDelays
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows(AvaloniaNetApp.Models.GraphModel,System.Double[0:,0:],System.Int32[0:,0:])
   name: ComputeFlows(GraphModel, double[,], int[,])
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeFlows_AvaloniaNetApp_Models_GraphModel_System_Double_0__0___System_Int32_0__0___
@@ -449,6 +653,80 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeFlows
   nameWithType: MainViewModel.ComputeFlows
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  name: ComputeNextHopMatrix(List<Node>, IEnumerable<Edge>)
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeNextHopMatrix_System_Collections_Generic_List_AvaloniaNetApp_Models_Node__System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List{AvaloniaNetApp.Models.Node},System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge})
+  name.vb: ComputeNextHopMatrix(List(Of Node), IEnumerable(Of Edge))
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List<AvaloniaNetApp.Models.Node>, System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix(System.Collections.Generic.List(Of AvaloniaNetApp.Models.Node), System.Collections.Generic.IEnumerable(Of AvaloniaNetApp.Models.Edge))
+  nameWithType: MainViewModel.ComputeNextHopMatrix(List<Node>, IEnumerable<Edge>)
+  nameWithType.vb: MainViewModel.ComputeNextHopMatrix(List(Of Node), IEnumerable(Of Edge))
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix*
+  name: ComputeNextHopMatrix
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_ComputeNextHopMatrix_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.ComputeNextHopMatrix
+  nameWithType: MainViewModel.ComputeNextHopMatrix
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(System.String)
+  name: CreateChannelTemplate(string)
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateChannelTemplate_System_String_
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(System.String)
+  name.vb: CreateChannelTemplate(String)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(string)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate(String)
+  nameWithType: MainViewModel.CreateChannelTemplate(string)
+  nameWithType.vb: MainViewModel.CreateChannelTemplate(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate*
+  name: CreateChannelTemplate
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateChannelTemplate_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateChannelTemplate
+  nameWithType: MainViewModel.CreateChannelTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(System.String)
+  name: CreateEdgesTemplate(string)
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateEdgesTemplate_System_String_
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(System.String)
+  name.vb: CreateEdgesTemplate(String)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(string)
+  fullName.vb: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate(String)
+  nameWithType: MainViewModel.CreateEdgesTemplate(string)
+  nameWithType.vb: MainViewModel.CreateEdgesTemplate(String)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate*
+  name: CreateEdgesTemplate
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateEdgesTemplate_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateEdgesTemplate
+  nameWithType: MainViewModel.CreateEdgesTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  name: CreateGraph()
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraph
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph()
+  nameWithType: MainViewModel.CreateGraph()
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph*
+  name: CreateGraph
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraph_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraph
+  nameWithType: MainViewModel.CreateGraph
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  name: CreateGraphCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraphCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  nameWithType: MainViewModel.CreateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand*
+  name: CreateGraphCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateGraphCommand_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateGraphCommand
+  nameWithType: MainViewModel.CreateGraphCommand
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate(System.String,System.String)
   name: CreateTemplate(string, string)
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_CreateTemplate_System_String_System_String_
@@ -465,6 +743,32 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.CreateTemplate
   nameWithType: MainViewModel.CreateTemplate
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  name: EditChannelsCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditChannelsCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  nameWithType: MainViewModel.EditChannelsCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand*
+  name: EditChannelsCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditChannelsCommand_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditChannelsCommand
+  nameWithType: MainViewModel.EditChannelsCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  name: EditEdgesCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditEdgesCommand
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  nameWithType: MainViewModel.EditEdgesCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand*
+  name: EditEdgesCommand
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditEdgesCommand_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.EditEdgesCommand
+  nameWithType: MainViewModel.EditEdgesCommand
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.EditLoadMatrixCommand
   name: EditLoadMatrixCommand
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_EditLoadMatrixCommand
@@ -543,6 +847,25 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.Graph
   nameWithType: MainViewModel.Graph
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  name: GraphUpdated
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_GraphUpdated
+  commentId: E:AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.GraphUpdated
+  nameWithType: MainViewModel.GraphUpdated
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  name: LoadChannelOptions()
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadChannelOptions
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions()
+  nameWithType: MainViewModel.LoadChannelOptions()
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions*
+  name: LoadChannelOptions
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadChannelOptions_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadChannelOptions
+  nameWithType: MainViewModel.LoadChannelOptions
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile(System.String,System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node})
   name: LoadEdgesFromFile(string, ObservableCollection<Node>)
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesFromFile_System_String_System_Collections_ObjectModel_ObservableCollection_AvaloniaNetApp_Models_Node__
@@ -559,6 +882,19 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesFromFile
   nameWithType: MainViewModel.LoadEdgesFromFile
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  name: LoadEdgesParametersFromFile()
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesParametersFromFile
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile()
+  nameWithType: MainViewModel.LoadEdgesParametersFromFile()
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile*
+  name: LoadEdgesParametersFromFile
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadEdgesParametersFromFile_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.LoadEdgesParametersFromFile
+  nameWithType: MainViewModel.LoadEdgesParametersFromFile
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.LoadMatrixFromFile(System.String,System.Int32)
   name: LoadMatrixFromFile(string, int)
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_LoadMatrixFromFile_System_String_System_Int32_
@@ -662,6 +998,19 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.RemoveNodeCommand
   nameWithType: MainViewModel.RemoveNodeCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  name: SaveEdgesParametersToFile()
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesParametersToFile
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile()
+  nameWithType: MainViewModel.SaveEdgesParametersToFile()
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile*
+  name: SaveEdgesParametersToFile
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesParametersToFile_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesParametersToFile
+  nameWithType: MainViewModel.SaveEdgesParametersToFile
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.SaveEdgesToFile(System.Collections.Generic.IEnumerable{AvaloniaNetApp.Models.Edge},System.String)
   name: SaveEdgesToFile(IEnumerable<Edge>, string)
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_SaveEdgesToFile_System_Collections_Generic_IEnumerable_AvaloniaNetApp_Models_Edge__System_String_
@@ -772,6 +1121,19 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.TopologyOptions
   nameWithType: MainViewModel.TopologyOptions
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  name: TotalCost
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_TotalCost
+  commentId: P:AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  nameWithType: MainViewModel.TotalCost
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost*
+  name: TotalCost
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_TotalCost_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.TotalCost
+  nameWithType: MainViewModel.TotalCost
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraph
   name: UpdateGraph()
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateGraph
@@ -811,6 +1173,25 @@ references:
   isSpec: "True"
   fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateGraphCommand
   nameWithType: MainViewModel.UpdateGraphCommand
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  name: UpdateNetworkMetrics(GraphModel)
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateNetworkMetrics_AvaloniaNetApp_Models_GraphModel_
+  commentId: M:AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics(AvaloniaNetApp.Models.GraphModel)
+  nameWithType: MainViewModel.UpdateNetworkMetrics(GraphModel)
+- uid: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics*
+  name: UpdateNetworkMetrics
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_UpdateNetworkMetrics_
+  commentId: Overload:AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel.UpdateNetworkMetrics
+  nameWithType: MainViewModel.UpdateNetworkMetrics
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  name: _averageDelay
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel__averageDelay
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._averageDelay
+  nameWithType: MainViewModel._averageDelay
 - uid: AvaloniaNetApp.ViewModels.MainViewModel._nodeCount
   name: _nodeCount
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel__nodeCount
@@ -835,6 +1216,12 @@ references:
   commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
   fullName: AvaloniaNetApp.ViewModels.MainViewModel._selectedNode
   nameWithType: MainViewModel._selectedNode
+- uid: AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  name: _totalCost
+  href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel__totalCost
+  commentId: F:AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  fullName: AvaloniaNetApp.ViewModels.MainViewModel._totalCost
+  nameWithType: MainViewModel._totalCost
 - uid: AvaloniaNetApp.ViewModels.MainViewModel.selectedTopology
   name: selectedTopology
   href: api/AvaloniaNetApp.ViewModels.MainViewModel.html#AvaloniaNetApp_ViewModels_MainViewModel_selectedTopology
@@ -979,6 +1366,44 @@ references:
   commentId: T:AvaloniaNetApp.ViewModels.ViewModelBase
   fullName: AvaloniaNetApp.ViewModels.ViewModelBase
   nameWithType: ViewModelBase
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  name: OnPropertyChanged(string?)
+  href: api/AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_System_String_
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(System.String)
+  name.vb: OnPropertyChanged(String)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(string?)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged(String)
+  nameWithType: ViewModelBase.OnPropertyChanged(string?)
+  nameWithType.vb: ViewModelBase.OnPropertyChanged(String)
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged*
+  name: OnPropertyChanged
+  href: api/AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_OnPropertyChanged_
+  commentId: Overload:AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.OnPropertyChanged
+  nameWithType: ViewModelBase.OnPropertyChanged
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  name: PropertyChanged
+  href: api/AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_PropertyChanged
+  commentId: E:AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.PropertyChanged
+  nameWithType: ViewModelBase.PropertyChanged
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty*
+  name: SetProperty
+  href: api/AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty_
+  commentId: Overload:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty
+  isSpec: "True"
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty
+  nameWithType: ViewModelBase.SetProperty
+- uid: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  name: SetProperty<T>(ref T, T, string?)
+  href: api/AvaloniaNetApp.ViewModels.ViewModelBase.html#AvaloniaNetApp_ViewModels_ViewModelBase_SetProperty__1___0____0_System_String_
+  commentId: M:AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  name.vb: SetProperty(Of T)(T, T, String)
+  fullName: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty<T>(ref T, T, string?)
+  fullName.vb: AvaloniaNetApp.ViewModels.ViewModelBase.SetProperty(Of T)(T, T, String)
+  nameWithType: ViewModelBase.SetProperty<T>(ref T, T, string?)
+  nameWithType.vb: ViewModelBase.SetProperty(Of T)(T, T, String)
 - uid: AvaloniaNetApp.Views
   name: AvaloniaNetApp.Views
   href: api/AvaloniaNetApp.Views.html

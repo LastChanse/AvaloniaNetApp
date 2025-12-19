@@ -4,6 +4,7 @@ items:
   commentId: N:AvaloniaNetApp.Models
   id: AvaloniaNetApp.Models
   children:
+  - AvaloniaNetApp.Models.ChannelOption
   - AvaloniaNetApp.Models.Edge
   - AvaloniaNetApp.Models.GraphModel
   - AvaloniaNetApp.Models.Node
@@ -17,6 +18,13 @@ items:
   assemblies:
   - AvaloniaNetApp
 references:
+- uid: AvaloniaNetApp.Models.ChannelOption
+  commentId: T:AvaloniaNetApp.Models.ChannelOption
+  parent: AvaloniaNetApp.Models
+  href: AvaloniaNetApp.Models.ChannelOption.html
+  name: ChannelOption
+  nameWithType: ChannelOption
+  fullName: AvaloniaNetApp.Models.ChannelOption
 - uid: AvaloniaNetApp.Models.Node
   commentId: T:AvaloniaNetApp.Models.Node
   parent: AvaloniaNetApp.Models

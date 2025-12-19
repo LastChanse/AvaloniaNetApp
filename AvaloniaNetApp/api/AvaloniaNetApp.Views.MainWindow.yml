@@ -549,8 +549,12 @@ items:
   fullName: AvaloniaNetApp.Views.MainWindow.MainWindow()
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/Views/MainWindow.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Views\MainWindow.axaml.cs
+    path: Views/MainWindow.axaml.cs
     startLine: 9
   assemblies:
   - AvaloniaNetApp

@@ -5,6 +5,7 @@ items:
   id: AvaloniaNetApp
   children:
   - AvaloniaNetApp.App
+  - AvaloniaNetApp.ViewLocator
   langs:
   - csharp
   - vb
@@ -21,3 +22,9 @@ references:
   name: App
   nameWithType: App
   fullName: AvaloniaNetApp.App
+- uid: AvaloniaNetApp.ViewLocator
+  commentId: T:AvaloniaNetApp.ViewLocator
+  href: AvaloniaNetApp.ViewLocator.html
+  name: ViewLocator
+  nameWithType: ViewLocator
+  fullName: AvaloniaNetApp.ViewLocator

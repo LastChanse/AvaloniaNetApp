@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Проектировщик сети | avaloniaNet </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Проектировщик сети | avaloniaNet ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="avaloniaNet">
+            avaloniaNet
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="проектировщик-сети">Проектировщик сети</h1>
+
+<p><strong>Проектировщик сети</strong> — это приложение на базе <strong>Avalonia UI</strong> для визуального проектирования и редактирования сетей (графов). Приложение позволяет создавать узлы и рёбра, задавать параметры (координаты, веса, потоки), а также работать с алгоритмами на графах.</p>
+<p>Проект реализует базовую функциональность редактора графа с использованием MVVM-архитектуры.</p>
+<h2 id="как-запустить-проект">Как запустить проект</h2>
+<p>Проект построен на <strong>Avalonia UI</strong> (.NET).</p>
+<h3 id="запуск-desktop">Запуск Desktop</h3>
+<ol>
+<li>Убедитесь, что установлен <strong>.NET SDK</strong> (рекомендуется версия 8.0 или выше).</li>
+<li>Склонируйте репозиторий.</li>
+<li>Откройте решение в <strong>Visual Studio</strong>, <strong>Rider</strong> или <strong>VS Code</strong>.</li>
+<li>Выберите проект <code>AvaloniaNetApp.Desktop</code> и запустите через</li>
+</ol>
+<pre><code class="lang-bash">dotnet run --project AvaloniaNetApp.Desktop
+</code></pre>
+<h2 id="как-обновить-документацию">Как обновить документацию</h2>
+<p>Документация генерируется с помощью <strong>DocFX</strong>.</p>
+<ol>
+<li>Установите DocFX (если не установлен): <code>choco install docfx</code> или через dotnet tool.</li>
+<li>Запустите сборку документации: <code>docfx build</code>.</li>
+<li>Сгенерированные файлы появятся в папке <code>_site</code>.</li>
+</ol>
+<ul>
+<li>Основная документация проекта доступна в <code>_site/api/index.html</code>.</li>
+<li>PDF с оглавлением API: <code>_site/api/toc.pdf</code> (скачать файл <a href="_site/api/toc.pdf">_site/api/toc.pdf</a>).</li>
+</ul>
+<h2 id="структура-проекта">Структура проекта</h2>
+<pre><code class="lang-angular2html">AvaloniaNetApp/
+├── AvaloniaNetApp.Core/                   # Общий код (модели, VM, логика)
+│   ├── AvaloniaNetApp.Core.csproj
+│   ├── App.axaml
+│   ├── Program.cs
+│   ├── Models
+│   ├── ViewModels
+│   └── Views
+├── AvaloniaNetApp.Desktop/                # Desktop-платформа
+│   └── AvaloniaNetApp.Desktop.csproj
+</code></pre>
+<h2 id="цель-развития">Цель развития</h2>
+<p>При развитии проекта стоит ориентироваться на более продвинутый редактор графов:<br>
+<a href="https://github.com/jyswjjgdwtdtj/CsGrafeq/tree/main/CsGrafeq/CsGrafeqApplication/CsGrafeqApplication">https://github.com/jyswjjgdwtdtj/CsGrafeq/tree/main/CsGrafeq/CsGrafeqApplication/CsGrafeqApplication</a></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

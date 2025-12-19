@@ -12,6 +12,8 @@ items:
   - AvaloniaNetApp.Models.Node.X
   - AvaloniaNetApp.Models.Node.Y
   - AvaloniaNetApp.Models.Node._isSelected
+  - AvaloniaNetApp.Models.Node._x
+  - AvaloniaNetApp.Models.Node._y
   langs:
   - csharp
   - vb
@@ -20,9 +22,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Node
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 16
+    path: Models/MainModel.cs
+    startLine: 26
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -71,9 +77,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node._isSelected
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _isSelected
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 19
+    path: Models/MainModel.cs
+    startLine: 29
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -94,9 +104,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node.IsSelected
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: IsSelected
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 20
+    path: Models/MainModel.cs
+    startLine: 30
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -119,9 +133,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node.NameFlow
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: NameFlow
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 35
+    path: Models/MainModel.cs
+    startLine: 45
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -149,9 +167,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node.Id
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Id
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 40
+    path: Models/MainModel.cs
+    startLine: 50
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -164,6 +186,35 @@ items:
       type: System.Int32
     content.vb: Public Property Id As Integer
   overload: AvaloniaNetApp.Models.Node.Id*
+- uid: AvaloniaNetApp.Models.Node._x
+  commentId: F:AvaloniaNetApp.Models.Node._x
+  id: _x
+  parent: AvaloniaNetApp.Models.Node
+  langs:
+  - csharp
+  - vb
+  name: _x
+  nameWithType: Node._x
+  fullName: AvaloniaNetApp.Models.Node._x
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _x
+    path: Models/MainModel.cs
+    startLine: 55
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Координата X для визуализации.
+  example: []
+  syntax:
+    content: private double _x
+    return:
+      type: System.Double
+    content.vb: Private _x As Double
 - uid: AvaloniaNetApp.Models.Node.X
   commentId: P:AvaloniaNetApp.Models.Node.X
   id: X
@@ -176,14 +227,16 @@ items:
   fullName: AvaloniaNetApp.Models.Node.X
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: X
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 45
+    path: Models/MainModel.cs
+    startLine: 56
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
-  summary: Координата X для визуализации.
-  example: []
   syntax:
     content: public double X { get; set; }
     parameters: []
@@ -191,6 +244,35 @@ items:
       type: System.Double
     content.vb: Public Property X As Double
   overload: AvaloniaNetApp.Models.Node.X*
+- uid: AvaloniaNetApp.Models.Node._y
+  commentId: F:AvaloniaNetApp.Models.Node._y
+  id: _y
+  parent: AvaloniaNetApp.Models.Node
+  langs:
+  - csharp
+  - vb
+  name: _y
+  nameWithType: Node._y
+  fullName: AvaloniaNetApp.Models.Node._y
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _y
+    path: Models/MainModel.cs
+    startLine: 65
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Координата Y для визуализации.
+  example: []
+  syntax:
+    content: private double _y
+    return:
+      type: System.Double
+    content.vb: Private _y As Double
 - uid: AvaloniaNetApp.Models.Node.Y
   commentId: P:AvaloniaNetApp.Models.Node.Y
   id: Y
@@ -203,14 +285,16 @@ items:
   fullName: AvaloniaNetApp.Models.Node.Y
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Y
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 50
+    path: Models/MainModel.cs
+    startLine: 66
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
-  summary: Координата Y для визуализации.
-  example: []
   syntax:
     content: public double Y { get; set; }
     parameters: []
@@ -230,9 +314,13 @@ items:
   fullName: AvaloniaNetApp.Models.Node.Weight
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Weight
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 55
+    path: Models/MainModel.cs
+    startLine: 75
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -830,12 +918,6 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
-- uid: AvaloniaNetApp.Models.Node.X*
-  commentId: Overload:AvaloniaNetApp.Models.Node.X
-  href: AvaloniaNetApp.Models.Node.html#AvaloniaNetApp_Models_Node_X
-  name: X
-  nameWithType: Node.X
-  fullName: AvaloniaNetApp.Models.Node.X
 - uid: System.Double
   commentId: T:System.Double
   parent: System
@@ -847,6 +929,12 @@ references:
   nameWithType.vb: Double
   fullName.vb: Double
   name.vb: Double
+- uid: AvaloniaNetApp.Models.Node.X*
+  commentId: Overload:AvaloniaNetApp.Models.Node.X
+  href: AvaloniaNetApp.Models.Node.html#AvaloniaNetApp_Models_Node_X
+  name: X
+  nameWithType: Node.X
+  fullName: AvaloniaNetApp.Models.Node.X
 - uid: AvaloniaNetApp.Models.Node.Y*
   commentId: Overload:AvaloniaNetApp.Models.Node.Y
   href: AvaloniaNetApp.Models.Node.html#AvaloniaNetApp_Models_Node_Y

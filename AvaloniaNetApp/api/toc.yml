@@ -7,10 +7,16 @@ items:
   - uid: AvaloniaNetApp.App
     name: App
     type: Class
+  - uid: AvaloniaNetApp.ViewLocator
+    name: ViewLocator
+    type: Class
 - uid: AvaloniaNetApp.Models
   name: AvaloniaNetApp.Models
   type: Namespace
   items:
+  - uid: AvaloniaNetApp.Models.ChannelOption
+    name: ChannelOption
+    type: Class
   - uid: AvaloniaNetApp.Models.Edge
     name: Edge
     type: Class

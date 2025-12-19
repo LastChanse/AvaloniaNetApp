@@ -15,8 +15,12 @@ items:
   fullName: AvaloniaNetApp.App
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/App.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: App
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\App.axaml.cs
+    path: App.axaml.cs
     startLine: 9
   assemblies:
   - AvaloniaNetApp
@@ -129,8 +133,12 @@ items:
   fullName: AvaloniaNetApp.App.Initialize()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/App.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Initialize
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\App.axaml.cs
+    path: App.axaml.cs
     startLine: 11
   assemblies:
   - AvaloniaNetApp
@@ -154,8 +162,12 @@ items:
   fullName: AvaloniaNetApp.App.OnFrameworkInitializationCompleted()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/App.axaml.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: OnFrameworkInitializationCompleted
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\App.axaml.cs
+    path: App.axaml.cs
     startLine: 16
   assemblies:
   - AvaloniaNetApp

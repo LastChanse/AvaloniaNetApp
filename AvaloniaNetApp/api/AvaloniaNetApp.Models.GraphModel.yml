@@ -18,9 +18,13 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: GraphModel
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 106
+    path: Models/MainModel.cs
+    startLine: 177
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -51,20 +55,24 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel.Nodes
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Nodes
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 111
+    path: Models/MainModel.cs
+    startLine: 182
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
   summary: Коллекция узлов графа.
   example: []
   syntax:
-    content: public ObservableCollection<Node> Nodes { get; }
+    content: public ObservableCollection<Node> Nodes { get; set; }
     parameters: []
     return:
       type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Node}
-    content.vb: Public ReadOnly Property Nodes As ObservableCollection(Of Node)
+    content.vb: Public Property Nodes As ObservableCollection(Of Node)
   overload: AvaloniaNetApp.Models.GraphModel.Nodes*
 - uid: AvaloniaNetApp.Models.GraphModel.Edges
   commentId: P:AvaloniaNetApp.Models.GraphModel.Edges
@@ -78,20 +86,24 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel.Edges
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Edges
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 116
+    path: Models/MainModel.cs
+    startLine: 187
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
   summary: Коллекция рёбер графа.
   example: []
   syntax:
-    content: public ObservableCollection<Edge> Edges { get; }
+    content: public ObservableCollection<Edge> Edges { get; set; }
     parameters: []
     return:
       type: System.Collections.ObjectModel.ObservableCollection{AvaloniaNetApp.Models.Edge}
-    content.vb: Public ReadOnly Property Edges As ObservableCollection(Of Edge)
+    content.vb: Public Property Edges As ObservableCollection(Of Edge)
   overload: AvaloniaNetApp.Models.GraphModel.Edges*
 - uid: AvaloniaNetApp.Models.GraphModel.EdgeFlows
   commentId: P:AvaloniaNetApp.Models.GraphModel.EdgeFlows
@@ -105,9 +117,13 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel.EdgeFlows
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: EdgeFlows
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 122
+    path: Models/MainModel.cs
+    startLine: 193
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -135,9 +151,13 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel.AddNodes(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Node>)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: AddNodes
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 128
+    path: Models/MainModel.cs
+    startLine: 199
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -166,9 +186,13 @@ items:
   fullName: AvaloniaNetApp.Models.GraphModel.AddEdges(System.Collections.Generic.IEnumerable<AvaloniaNetApp.Models.Edge>)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: AddEdges
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 138
+    path: Models/MainModel.cs
+    startLine: 209
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models

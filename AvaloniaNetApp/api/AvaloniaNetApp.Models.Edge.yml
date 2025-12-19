@@ -7,10 +7,18 @@ items:
   children:
   - AvaloniaNetApp.Models.Edge.#ctor
   - AvaloniaNetApp.Models.Edge.#ctor(AvaloniaNetApp.Models.Node,AvaloniaNetApp.Models.Node)
+  - AvaloniaNetApp.Models.Edge.Capacity
+  - AvaloniaNetApp.Models.Edge.CapacityCost
+  - AvaloniaNetApp.Models.Edge.Cost
   - AvaloniaNetApp.Models.Edge.Flow
   - AvaloniaNetApp.Models.Edge.From
   - AvaloniaNetApp.Models.Edge.Label
+  - AvaloniaNetApp.Models.Edge.Length
+  - AvaloniaNetApp.Models.Edge.T
   - AvaloniaNetApp.Models.Edge.To
+  - AvaloniaNetApp.Models.Edge._T
+  - AvaloniaNetApp.Models.Edge._capacity
+  - AvaloniaNetApp.Models.Edge._capacity_cost
   - AvaloniaNetApp.Models.Edge._flow
   - AvaloniaNetApp.Models.Edge.linkingNode
   - AvaloniaNetApp.Models.Edge.node
@@ -22,9 +30,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Edge
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 61
+    path: Models/MainModel.cs
+    startLine: 81
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -73,9 +85,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.From
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: From
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 66
+    path: Models/MainModel.cs
+    startLine: 86
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -100,9 +116,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.To
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: To
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 71
+    path: Models/MainModel.cs
+    startLine: 91
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -115,29 +135,6 @@ items:
       type: AvaloniaNetApp.Models.Node
     content.vb: Public Property [To] As Node
   overload: AvaloniaNetApp.Models.Edge.To*
-- uid: AvaloniaNetApp.Models.Edge._flow
-  commentId: F:AvaloniaNetApp.Models.Edge._flow
-  id: _flow
-  parent: AvaloniaNetApp.Models.Edge
-  langs:
-  - csharp
-  - vb
-  name: _flow
-  nameWithType: Edge._flow
-  fullName: AvaloniaNetApp.Models.Edge._flow
-  type: Field
-  source:
-    id: _flow
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 73
-  assemblies:
-  - AvaloniaNetApp
-  namespace: AvaloniaNetApp.Models
-  syntax:
-    content: private double _flow
-    return:
-      type: System.Double
-    content.vb: Private _flow As Double
 - uid: AvaloniaNetApp.Models.Edge.linkingNode
   commentId: F:AvaloniaNetApp.Models.Edge.linkingNode
   id: linkingNode
@@ -150,9 +147,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.linkingNode
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: linkingNode
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 75
+    path: Models/MainModel.cs
+    startLine: 93
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -173,9 +174,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.node
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: node
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 76
+    path: Models/MainModel.cs
+    startLine: 94
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -196,9 +201,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.Edge()
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 77
+    path: Models/MainModel.cs
+    startLine: 95
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -221,9 +230,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.Edge(AvaloniaNetApp.Models.Node, AvaloniaNetApp.Models.Node)
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 78
+    path: Models/MainModel.cs
+    startLine: 96
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -239,6 +252,33 @@ items:
   nameWithType.vb: Edge.New(Node, Node)
   fullName.vb: AvaloniaNetApp.Models.Edge.New(AvaloniaNetApp.Models.Node, AvaloniaNetApp.Models.Node)
   name.vb: New(Node, Node)
+- uid: AvaloniaNetApp.Models.Edge._flow
+  commentId: F:AvaloniaNetApp.Models.Edge._flow
+  id: _flow
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: _flow
+  nameWithType: Edge._flow
+  fullName: AvaloniaNetApp.Models.Edge._flow
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _flow
+    path: Models/MainModel.cs
+    startLine: 102
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  syntax:
+    content: private double _flow
+    return:
+      type: System.Double
+    content.vb: Private _flow As Double
 - uid: AvaloniaNetApp.Models.Edge.Flow
   commentId: P:AvaloniaNetApp.Models.Edge.Flow
   id: Flow
@@ -251,9 +291,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.Flow
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Flow
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 87
+    path: Models/MainModel.cs
+    startLine: 106
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -266,6 +310,245 @@ items:
       type: System.Double
     content.vb: Public Property Flow As Double
   overload: AvaloniaNetApp.Models.Edge.Flow*
+- uid: AvaloniaNetApp.Models.Edge.Length
+  commentId: P:AvaloniaNetApp.Models.Edge.Length
+  id: Length
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: Length
+  nameWithType: Edge.Length
+  fullName: AvaloniaNetApp.Models.Edge.Length
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: Length
+    path: Models/MainModel.cs
+    startLine: 119
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: >-
+    Автоматически вычисляемая длина ребра на основе координат узлов.
+
+    Обновляется мгновенно при перемещении узлов.
+  example: []
+  syntax:
+    content: public double Length { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Length As Double
+  overload: AvaloniaNetApp.Models.Edge.Length*
+- uid: AvaloniaNetApp.Models.Edge._capacity
+  commentId: F:AvaloniaNetApp.Models.Edge._capacity
+  id: _capacity
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: _capacity
+  nameWithType: Edge._capacity
+  fullName: AvaloniaNetApp.Models.Edge._capacity
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _capacity
+    path: Models/MainModel.cs
+    startLine: 133
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Пропускная способность ребра.
+  example: []
+  syntax:
+    content: private double _capacity
+    return:
+      type: System.Double
+    content.vb: Private _capacity As Double
+- uid: AvaloniaNetApp.Models.Edge.Capacity
+  commentId: P:AvaloniaNetApp.Models.Edge.Capacity
+  id: Capacity
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: Capacity
+  nameWithType: Edge.Capacity
+  fullName: AvaloniaNetApp.Models.Edge.Capacity
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: Capacity
+    path: Models/MainModel.cs
+    startLine: 134
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  syntax:
+    content: public double Capacity { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Capacity As Double
+  overload: AvaloniaNetApp.Models.Edge.Capacity*
+- uid: AvaloniaNetApp.Models.Edge._capacity_cost
+  commentId: F:AvaloniaNetApp.Models.Edge._capacity_cost
+  id: _capacity_cost
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: _capacity_cost
+  nameWithType: Edge._capacity_cost
+  fullName: AvaloniaNetApp.Models.Edge._capacity_cost
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _capacity_cost
+    path: Models/MainModel.cs
+    startLine: 143
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Пропускная способность цена.
+  example: []
+  syntax:
+    content: private double _capacity_cost
+    return:
+      type: System.Double
+    content.vb: Private _capacity_cost As Double
+- uid: AvaloniaNetApp.Models.Edge.CapacityCost
+  commentId: P:AvaloniaNetApp.Models.Edge.CapacityCost
+  id: CapacityCost
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: CapacityCost
+  nameWithType: Edge.CapacityCost
+  fullName: AvaloniaNetApp.Models.Edge.CapacityCost
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: CapacityCost
+    path: Models/MainModel.cs
+    startLine: 144
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  syntax:
+    content: public double CapacityCost { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CapacityCost As Double
+  overload: AvaloniaNetApp.Models.Edge.CapacityCost*
+- uid: AvaloniaNetApp.Models.Edge.Cost
+  commentId: P:AvaloniaNetApp.Models.Edge.Cost
+  id: Cost
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: Cost
+  nameWithType: Edge.Cost
+  fullName: AvaloniaNetApp.Models.Edge.Cost
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: Cost
+    path: Models/MainModel.cs
+    startLine: 153
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Цена ребра.
+  example: []
+  syntax:
+    content: public double Cost { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Cost As Double
+  overload: AvaloniaNetApp.Models.Edge.Cost*
+- uid: AvaloniaNetApp.Models.Edge._T
+  commentId: F:AvaloniaNetApp.Models.Edge._T
+  id: _T
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: _T
+  nameWithType: Edge._T
+  fullName: AvaloniaNetApp.Models.Edge._T
+  type: Field
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: _T
+    path: Models/MainModel.cs
+    startLine: 161
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  summary: Задержка ребра.
+  example: []
+  syntax:
+    content: private double _T
+    return:
+      type: System.Double
+    content.vb: Private _T As Double
+- uid: AvaloniaNetApp.Models.Edge.T
+  commentId: P:AvaloniaNetApp.Models.Edge.T
+  id: T
+  parent: AvaloniaNetApp.Models.Edge
+  langs:
+  - csharp
+  - vb
+  name: T
+  nameWithType: Edge.T
+  fullName: AvaloniaNetApp.Models.Edge.T
+  type: Property
+  source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
+    id: T
+    path: Models/MainModel.cs
+    startLine: 162
+  assemblies:
+  - AvaloniaNetApp
+  namespace: AvaloniaNetApp.Models
+  syntax:
+    content: public double T { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property T As Double
+  overload: AvaloniaNetApp.Models.Edge.T*
 - uid: AvaloniaNetApp.Models.Edge.Label
   commentId: P:AvaloniaNetApp.Models.Edge.Label
   id: Label
@@ -278,9 +561,13 @@ items:
   fullName: AvaloniaNetApp.Models.Edge.Label
   type: Property
   source:
+    remote:
+      path: AvaloniaNetApp/Models/MainModel.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Label
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\Models\MainModel.cs
-    startLine: 100
+    path: Models/MainModel.cs
+    startLine: 171
   assemblies:
   - AvaloniaNetApp
   namespace: AvaloniaNetApp.Models
@@ -846,6 +1133,15 @@ references:
   name: To
   nameWithType: Edge.To
   fullName: AvaloniaNetApp.Models.Edge.To
+- uid: AvaloniaNetApp.Models.Edge.#ctor*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.#ctor
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__ctor
+  name: Edge
+  nameWithType: Edge.Edge
+  fullName: AvaloniaNetApp.Models.Edge.Edge
+  nameWithType.vb: Edge.New
+  fullName.vb: AvaloniaNetApp.Models.Edge.New
+  name.vb: New
 - uid: System.Double
   commentId: T:System.Double
   parent: System
@@ -857,21 +1153,42 @@ references:
   nameWithType.vb: Double
   fullName.vb: Double
   name.vb: Double
-- uid: AvaloniaNetApp.Models.Edge.#ctor*
-  commentId: Overload:AvaloniaNetApp.Models.Edge.#ctor
-  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge__ctor
-  name: Edge
-  nameWithType: Edge.Edge
-  fullName: AvaloniaNetApp.Models.Edge.Edge
-  nameWithType.vb: Edge.New
-  fullName.vb: AvaloniaNetApp.Models.Edge.New
-  name.vb: New
 - uid: AvaloniaNetApp.Models.Edge.Flow*
   commentId: Overload:AvaloniaNetApp.Models.Edge.Flow
   href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Flow
   name: Flow
   nameWithType: Edge.Flow
   fullName: AvaloniaNetApp.Models.Edge.Flow
+- uid: AvaloniaNetApp.Models.Edge.Length*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Length
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Length
+  name: Length
+  nameWithType: Edge.Length
+  fullName: AvaloniaNetApp.Models.Edge.Length
+- uid: AvaloniaNetApp.Models.Edge.Capacity*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Capacity
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Capacity
+  name: Capacity
+  nameWithType: Edge.Capacity
+  fullName: AvaloniaNetApp.Models.Edge.Capacity
+- uid: AvaloniaNetApp.Models.Edge.CapacityCost*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.CapacityCost
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_CapacityCost
+  name: CapacityCost
+  nameWithType: Edge.CapacityCost
+  fullName: AvaloniaNetApp.Models.Edge.CapacityCost
+- uid: AvaloniaNetApp.Models.Edge.Cost*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.Cost
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Cost
+  name: Cost
+  nameWithType: Edge.Cost
+  fullName: AvaloniaNetApp.Models.Edge.Cost
+- uid: AvaloniaNetApp.Models.Edge.T*
+  commentId: Overload:AvaloniaNetApp.Models.Edge.T
+  href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_T
+  name: T
+  nameWithType: Edge.T
+  fullName: AvaloniaNetApp.Models.Edge.T
 - uid: AvaloniaNetApp.Models.Edge.Label*
   commentId: Overload:AvaloniaNetApp.Models.Edge.Label
   href: AvaloniaNetApp.Models.Edge.html#AvaloniaNetApp_Models_Edge_Label

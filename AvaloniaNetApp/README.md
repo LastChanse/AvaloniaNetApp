@@ -1,39 +1,48 @@
----
-_layout: landing
----
+# Проектировщик сети
 
-# Добро пожаловать в документацию проекта AvaloniaNet
+**Проектировщик сети** — это приложение на базе **Avalonia UI** для визуального проектирования и редактирования сетей (графов). Приложение позволяет создавать узлы и рёбра, задавать параметры (координаты, веса, потоки), а также работать с алгоритмами на графах.
 
-Эта документация сгенерирована при помощи **DocFX**.  
-Ниже вы найдёте ссылки на основные классы проекта.
+Проект реализует базовую функциональность редактора графа с использованием MVVM-архитектуры.
 
----
+## Как запустить проект
 
-## 📖 Справка
+Проект построен на **Avalonia UI** (.NET).
 
-### Модели
+### Запуск Desktop
+1. Убедитесь, что установлен **.NET SDK** (рекомендуется версия 8.0 или выше).
+2. Склонируйте репозиторий.
+3. Откройте решение в **Visual Studio**, **Rider** или **VS Code**.
+4. Выберите проект `AvaloniaNetApp.Desktop` и запустите через
+```bash
+dotnet run --project AvaloniaNetApp.Desktop
+```
 
-- 🔹 [Node](xref:AvaloniaNetApp.Models.Node) — узел графа (с координатами, весом и номером).
-- 🔹 [Edge](xref:AvaloniaNetApp.Models.Edge) — ребро графа, соединяющее два узла.
-- 🔹 [GraphModel](xref:AvaloniaNetApp.Models.GraphModel) — структура графа, содержащая узлы, рёбра и потоки.
+## Как обновить документацию
 
-### Модели представлений
+Документация генерируется с помощью **DocFX**.
 
-- 🔹 [MainViewModel](xref:AvaloniaNetApp.ViewModels.MainViewModel) — основная модель представления, отвечает за работу с графом, загрузку и генерацию данных.
+1. Установите DocFX (если не установлен): `choco install docfx` или через dotnet tool.
+2. Запустите сборку документации: `docfx build`.
+3. Сгенерированные файлы появятся в папке `_site`.
 
+- Основная документация проекта доступна в `_site/api/index.html`.
+- PDF с оглавлением API: `_site/api/toc.pdf` (скачать файл [_site/api/toc.pdf](_site/api/toc.pdf)).
 
-### Представления
+## Структура проекта
+```angular2html
+AvaloniaNetApp/
+├── AvaloniaNetApp.Core/                   # Общий код (модели, VM, логика)
+│   ├── AvaloniaNetApp.Core.csproj
+│   ├── App.axaml
+│   ├── Program.cs
+│   ├── Models
+│   ├── ViewModels
+│   └── Views
+├── AvaloniaNetApp.Desktop/                # Desktop-платформа
+│   └── AvaloniaNetApp.Desktop.csproj
+```
 
-- 🔹 [MainViewModel](xref:AvaloniaNetApp.ViewModels.MainViewModel) — основная модель представления, отвечает за работу с графом, загрузку и генерацию данных.
+## Цель развития
 
-### Конвертеры
-
-- 🔹 [MainView](xref:AvaloniaNetApp.View.MainView) — для визуализации и редактирования сети в Avalonia.
-
----
-
-## ℹ️ Быстрый старт
-
-1. Используйте верхнее меню для навигации по разделам документации.
-2. Откройте раздел **API** для просмотра автогенерируемых классов и методов.
-3. Подробное описание алгоритмов смотрите внутри классов (раздел `<remarks>`).
+При развитии проекта стоит ориентироваться на более продвинутый редактор графов:  
+[https://github.com/jyswjjgdwtdtj/CsGrafeq/tree/main/CsGrafeq/CsGrafeqApplication/CsGrafeqApplication](https://github.com/jyswjjgdwtdtj/CsGrafeq/tree/main/CsGrafeq/CsGrafeqApplication/CsGrafeqApplication)

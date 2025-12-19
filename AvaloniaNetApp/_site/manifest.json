@@ -11,6 +11,16 @@
       }
     },
     {
+      "type": "Conceptual",
+      "source_relative_path": "README.md",
+      "output": {
+        ".html": {
+          "relative_path": "README.html"
+        }
+      },
+      "version": ""
+    },
+    {
       "type": "ManagedReference",
       "source_relative_path": "api/AvaloniaNetApp.App.yml",
       "output": {
@@ -23,6 +33,20 @@
       "IsMRef": true,
       "Title": "AvaloniaNetApp.App",
       "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.Models.ChannelOption.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.Models.ChannelOption.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.Models.ChannelOption",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.Models.ChannelOption.yml\" sourcestartlinenumber=\"1\">Модель пропускной способности.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -79,6 +103,20 @@
       "IsMRef": true,
       "Title": "AvaloniaNetApp.Models",
       "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AvaloniaNetApp.ViewLocator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AvaloniaNetApp.ViewLocator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "AvaloniaNetApp.ViewLocator",
+      "Summary": "<p sourcefile=\"api/AvaloniaNetApp.ViewLocator.yml\" sourcestartlinenumber=\"1\">Автоматически находит View по имени ViewModel.\nНапример, для MainViewModel → MainView.</p>\n"
     },
     {
       "type": "ManagedReference",

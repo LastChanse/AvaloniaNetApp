@@ -20,8 +20,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: RelayCommand
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 4
   assemblies:
   - AvaloniaNetApp
@@ -53,8 +57,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand._execute
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _execute
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 6
   assemblies:
   - AvaloniaNetApp
@@ -76,8 +84,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand._canExecute
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: _canExecute
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 7
   assemblies:
   - AvaloniaNetApp
@@ -99,8 +111,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand.RelayCommand(System.Action<object?>, System.Func<object?, bool>?)
   type: Constructor
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: .ctor
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 9
   assemblies:
   - AvaloniaNetApp
@@ -129,8 +145,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand.CanExecute(object?)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: CanExecute
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 15
   assemblies:
   - AvaloniaNetApp
@@ -165,8 +185,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand.Execute(object?)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Execute
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 17
   assemblies:
   - AvaloniaNetApp
@@ -198,8 +222,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand.CanExecuteChanged
   type: Event
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: CanExecuteChanged
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 20
   assemblies:
   - AvaloniaNetApp
@@ -225,8 +253,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.RelayCommand.RaiseCanExecuteChanged()
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/RelayCommand.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: RaiseCanExecuteChanged
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\RelayCommand.cs
+    path: ViewModels/RelayCommand.cs
     startLine: 22
   assemblies:
   - AvaloniaNetApp

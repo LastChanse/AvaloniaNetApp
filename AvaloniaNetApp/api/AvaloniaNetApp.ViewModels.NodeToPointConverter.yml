@@ -16,8 +16,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.NodeToPointConverter
   type: Class
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/NodeToPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: NodeToPointConverter
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\NodeToPointConverter.cs
+    path: ViewModels/NodeToPointConverter.cs
     startLine: 11
   assemblies:
   - AvaloniaNetApp
@@ -54,8 +58,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.NodeToPointConverter.Instance
   type: Field
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/NodeToPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Instance
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\NodeToPointConverter.cs
+    path: ViewModels/NodeToPointConverter.cs
     startLine: 16
   assemblies:
   - AvaloniaNetApp
@@ -79,8 +87,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.NodeToPointConverter.Convert(object, System.Type, object, System.Globalization.CultureInfo)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/NodeToPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: Convert
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\NodeToPointConverter.cs
+    path: ViewModels/NodeToPointConverter.cs
     startLine: 29
   assemblies:
   - AvaloniaNetApp
@@ -127,8 +139,12 @@ items:
   fullName: AvaloniaNetApp.ViewModels.NodeToPointConverter.ConvertBack(object, System.Type, object, System.Globalization.CultureInfo)
   type: Method
   source:
+    remote:
+      path: AvaloniaNetApp/ViewModels/NodeToPointConverter.cs
+      branch: master
+      repo: https://git.kpfu.ru/GAKutasov/avalonianetapp.git
     id: ConvertBack
-    path: D:\Рабочий стол\Документы\КФУ\ИВМИиТ ФИИТ\5-6 Семестр 2024-2025\Компьютерные сети\AvaloniaNetAppProj\AvaloniaNetApp\ViewModels\NodeToPointConverter.cs
+    path: ViewModels/NodeToPointConverter.cs
     startLine: 44
   assemblies:
   - AvaloniaNetApp
