@@ -74,27 +74,26 @@ public class MainViewModel : ViewModelBase
         Graph.Nodes.Clear();
         Graph.Edges.Clear();
 
-        // Создаем нужное число узлов
+        // Создаем нужное число узлов с Id начиная с 1
         for (int i = 0; i < NodeCount; i++)
         {
             Node node = new Node
             {
-                Id = i,
-                // Можно автогенерировать координаты
-                X = 100 * Math.Cos(2 * Math.PI * i / NodeCount) +200,
-                Y = 100 * Math.Sin(2 * Math.PI * i / NodeCount) +200
+                Id = i + 1,  // ← ИСПРАВЛЕНО: теперь 1,2,3,...
+                X = 200 + 100 * Math.Cos(2 * Math.PI * i / NodeCount),
+                Y = 200 + 100 * Math.Sin(2 * Math.PI * i / NodeCount)
             };
 
             Graph.Nodes.Add(node);
         }
-        
+
         string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
         Directory.CreateDirectory(dataDir);
-        string pathEdges = Path.Combine(dataDir, "paths.csv");
 
-        SaveEdgesToFile(Graph.Edges, pathEdges);
         string pathNodes = Path.Combine(dataDir, "nodes.csv");
         SaveNodesToFile(Graph.Nodes, pathNodes);
+
+        // Сначала сохраняем узлы, потом генерируем рёбра
         GenerateGraph();
     }
 
@@ -181,17 +180,19 @@ public class MainViewModel : ViewModelBase
         AddNodeCommand = ReactiveCommand.Create<double[]>(coords =>
         {
             if (coords.Length != 2) return;
+
+            // Создаём узел с правильным Id
+            int newId = Graph.Nodes.Any() ? Graph.Nodes.Max(n => n.Id) + 1 : 1;
+
             var node = new Node
             {
-                Id = Graph.Nodes.Count > 0 ? Graph.Nodes.Max(n => n.Id) + 1 : 1,
+                Id = newId,
                 X = coords[0],
                 Y = coords[1],
                 Weight = 1
             };
+
             Graph.Nodes.Add(node);
-            string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
-            string pathNodes = Path.Combine(dataDir, "nodes.csv");
-            SaveNodesToFile(Graph.Nodes, pathNodes);
         });
 
         RemoveNodeCommand = ReactiveCommand.Create<Node>(node =>
@@ -321,10 +322,10 @@ public class MainViewModel : ViewModelBase
             else if (type.Contains("paths"))
             {
                 lines.Add(" ;1;2;3;4");
-                lines.Add("1;0;2;2;2");
-                lines.Add("2;1;0;0;0");
-                lines.Add("3;1;0;0;0");
-                lines.Add("4;1;0;0;0");
+                lines.Add("1;1;2;3;4");
+                lines.Add("2;1;2;3;4");
+                lines.Add("3;1;2;3;4");
+                lines.Add("4;1;2;3;4");
             }
             File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
         }
@@ -388,31 +389,45 @@ public class MainViewModel : ViewModelBase
     /// <returns>Матрица нагрузок.</returns>
     private double[,] LoadMatrixFromFile(string path, int nodeCount)
     {
-        var lines = File.ReadAllLines(path);
-        var matrix = new double[nodeCount, nodeCount]; // уже заполнено 0
+        var matrix = new double[nodeCount, nodeCount];
 
-        if (lines.Length <= 1)
-            return matrix; // пустой файл → нулевая матрица
+        if (!File.Exists(path)) return matrix;
 
-        int rowCount = Math.Min(nodeCount, lines.Length - 1); // строки в файле или NodeCount
+        var lines = File.ReadAllLines(path, System.Text.Encoding.UTF8);
+        if (lines.Length <= 1) return matrix;
 
-        for (int i = 0; i < rowCount; i++)
+        var nodes = Graph.Nodes.OrderBy(n => n.Id).ToList();
+        var idToIndex = nodes.Select((n, i) => new { n.Id, i }).ToDictionary(x => x.Id, x => x.i);
+
+        // Читаем заголовок для столбцов
+        var headerParts = lines[0].Split(';', StringSplitOptions.RemoveEmptyEntries);
+        var columnIds = new List<int>();
+        for (int i = 1; i < headerParts.Length; i++)
         {
-            var parts = lines[i + 1].Split(';', StringSplitOptions.RemoveEmptyEntries);
-
-            // Первый столбец = ID, пропускаем его
-            int colCount = Math.Min(nodeCount, parts.Length - 1);
-
-            for (int j = 0; j < colCount; j++)
-            {
-                if (double.TryParse(parts[j + 1], out double val))
-                    matrix[i, j] = val;
-                // иначе оставляем 0
-            }
-            // если колонок меньше nodeCount → оставшиеся уже 0
+            if (int.TryParse(headerParts[i], out int colId))
+                columnIds.Add(colId);
         }
 
-        // если строк меньше NodeCount → оставшиеся строки уже 0
+        for (int lineIdx = 1; lineIdx < lines.Length; lineIdx++)
+        {
+            var parts = lines[lineIdx].Split(';', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 2) continue;
+
+            if (!int.TryParse(parts[0], out int rowId)) continue;
+            if (!idToIndex.TryGetValue(rowId, out int rowIdx)) continue;
+
+            for (int col = 0; col < columnIds.Count && col + 1 < parts.Length; col++)
+            {
+                int colId = columnIds[col];
+                if (!idToIndex.TryGetValue(colId, out int colIdx)) continue;
+
+                if (double.TryParse(parts[col + 1], out double val))
+                {
+                    matrix[rowIdx, colIdx] = val;
+                }
+            }
+        }
+
         return matrix;
     }
 
@@ -424,21 +439,46 @@ public class MainViewModel : ViewModelBase
     /// <returns>Матрица маршрутов (int[,] с индексами следующего узла на пути).</returns>
     private int[,] LoadPathsFromFile(string path, int nodeCount)
     {
-        var lines = File.ReadAllLines(path);
         var paths = new int[nodeCount, nodeCount];
 
-        for (int i = 1; i <= nodeCount; i++) // пропускаем заголовок
+        if (!File.Exists(path)) return paths;
+
+        var lines = File.ReadAllLines(path, System.Text.Encoding.UTF8);
+        if (lines.Length <= 1) return paths;
+
+        var nodes = Graph.Nodes.OrderBy(n => n.Id).ToList();
+
+        for (int i = 0; i < nodeCount && i + 1 < lines.Length; i++)
         {
-            var parts = lines[i].Split(';', StringSplitOptions.RemoveEmptyEntries);
-            for (int j = 1; j <= nodeCount; j++)
+            var parts = lines[i + 1].Split(';');
+            if (parts.Length < nodeCount + 1) continue;
+
+            for (int j = 0; j < nodeCount; j++)
             {
-                paths[i - 1, j - 1] = int.TryParse(parts[j], out var val) ? val : i; // если не число — оставляем себя
+                string val = parts[j + 1].Trim();
+                if (val == "-" || string.IsNullOrEmpty(val))
+                {
+                    paths[i, j] = 0; // нет пути
+                }
+                else if (int.TryParse(val, out int nextId))
+                {
+                    paths[i, j] = nextId; // сохраняем ID напрямую
+                }
+                else
+                {
+                    paths[i, j] = 0;
+                }
             }
         }
+
+        // Диагональ — 0 (нет пути к себе)
+        for (int i = 0; i < nodeCount; i++)
+            paths[i, i] = 0;
 
         return paths;
     }
 
+    public event Action? GraphUpdated;
     /// <summary>
     /// Обновляет граф по данным из CSV-файлов (узлы, рёбра, нагрузки).
     /// Пересчитывает потоки.
@@ -490,7 +530,7 @@ public class MainViewModel : ViewModelBase
         NodeCount = Graph.Nodes.Count;
         // Вычисляем потоки
         ComputeFlows(Graph, loadMatrix, LoadPathsFromFile(pathsFilePath, Graph.Nodes.Count));
-
+        GraphUpdated?.Invoke();
     }
 
     /// <summary>
@@ -507,43 +547,122 @@ public class MainViewModel : ViewModelBase
     ///    - Увеличивает поток на соответствующих рёбрах на величину <c>loadMatrix[i,j]</c>.  
     /// В итоге каждое ребро содержит суммарный поток через него.  
     /// </remarks>
-    private void ComputeFlows(GraphModel graph, double[,] loadMatrix, int[,] pathsMatrix)
-    {
-        int N = graph.Nodes.Count;
-
-        // Обнуляем потоки рёбер
-        foreach (var edge in graph.Edges)
-            edge.Flow = 0;
-        // Проходим по всем парам узлов
-        for (int i = 0; i < N; i++)
+        private void ComputeFlows(GraphModel graph, double[,] loadMatrix, int[,] pathsMatrix)
         {
-            for (int j = 0; j < N; j++)
+            int N = graph.Nodes.Count;
+            if (N == 0) return;
+
+            // Sorted nodes by Id → index 0..N-1 matches matrix rows/columns
+            var nodes = graph.Nodes.OrderBy(n => n.Id).ToList();
+
+            // Reset all edge flows
+            foreach (var edge in graph.Edges)
+                edge.Flow = 0;
+
+            const int MaxSteps = 1000;
+
+            for (int srcIdx = 0; srcIdx < N; srcIdx++)
             {
-                if (i == j) continue;
+                int srcId = nodes[srcIdx].Id;
 
-                int current = i;
-                while (current > j)
+                for (int dstIdx = 0; dstIdx < N; dstIdx++)
                 {
-                    int next = pathsMatrix[current, j] - 1; // если 1-индексная матрица
+                    if (srcIdx == dstIdx) continue;
 
-                    // проверка корректности индекса
-                    if (next < 0 || next >= N)
-                        break; // некорректный путь
+                    double lambda = loadMatrix[srcIdx, dstIdx];
+                    if (lambda <= 1e-9) continue; // No traffic
 
-                    var edge = graph.Edges.FirstOrDefault(e =>
-                        (e.From.Id == graph.Nodes[current].Id && e.To.Id == graph.Nodes[next].Id) ||
-                        (e.From.Id == graph.Nodes[next].Id && e.To.Id == graph.Nodes[current].Id)
-                    );
+                    int currentIdx = srcIdx;
+                    int steps = 0;
+                    bool pathValid = true;
 
-                    if (edge != null)
+                    // First pass: validate the entire path exists and has no loops
+                    while (currentIdx != dstIdx && steps < MaxSteps)
                     {
-                        edge.Flow += loadMatrix[i, j];
+                        int nextId = pathsMatrix[currentIdx, dstIdx];
+
+                        if (nextId <= 0) // No route (dash or invalid)
+                        {
+                            Console.WriteLine($"[Flows] No route from node {srcId} to node {nodes[dstIdx].Id}. Traffic λ = {lambda} ignored.");
+                            pathValid = false;
+                            break;
+                        }
+
+                        int currentId = nodes[currentIdx].Id;
+
+                        // Check if the required edge actually exists
+                        bool edgeExists = graph.Edges.Any(e =>
+                            (e.From.Id == currentId && e.To.Id == nextId) ||
+                            (e.From.Id == nextId && e.To.Id == currentId));
+
+                        if (!edgeExists)
+                        {
+                            Console.WriteLine($"[Flows] Missing edge {currentId} — {nextId} on path {srcId} → {nodes[dstIdx].Id}. Traffic ignored.");
+                            pathValid = false;
+                            break;
+                        }
+
+                        // Move to next hop
+                        int nextIdx = nodes.FindIndex(n => n.Id == nextId);
+                        if (nextIdx == -1)
+                        {
+                            Console.WriteLine($"[Flows] Node with Id={nextId} not found in graph (route {srcId} → {nodes[dstIdx].Id}).");
+                            pathValid = false;
+                            break;
+                        }
+
+                        currentIdx = nextIdx;
+                        steps++;
+
+                        if (steps > N + 5) // Reasonable limit — path longer than N+5 means loop
+                        {
+                            Console.WriteLine($"[Flows] Loop detected in route from {srcId} to {nodes[dstIdx].Id}. Traffic ignored.");
+                            pathValid = false;
+                            break;
+                        }
                     }
-                    current = next;
+
+                    if (steps >= MaxSteps)
+                    {
+                        Console.WriteLine($"[Flows] Max steps exceeded on route {srcId} → {nodes[dstIdx].Id}. Possible infinite loop.");
+                        pathValid = false;
+                    }
+
+                    // Second pass: only if path is fully valid — add flow to edges
+                    if (pathValid && currentIdx == dstIdx)
+                    {
+                        currentIdx = srcIdx;
+                        steps = 0;
+
+                        while (currentIdx != dstIdx && steps < MaxSteps)
+                        {
+                            int nextId = pathsMatrix[currentIdx, dstIdx];
+                            int currentId = nodes[currentIdx].Id;
+
+                            var edge = graph.Edges.FirstOrDefault(e =>
+                                (e.From.Id == currentId && e.To.Id == nextId) ||
+                                (e.From.Id == nextId && e.To.Id == currentId));
+
+                            if (edge != null)
+                            {
+                                edge.Flow += lambda;
+                            }
+
+                            int nextIdx = nodes.FindIndex(n => n.Id == nextId);
+                            if (nextIdx == -1) break;
+
+                            currentIdx = nextIdx;
+                            steps++;
+                        }
+                    }
+                    else if (!pathValid)
+                    {
+                        // Explicit message — traffic is dropped
+                        Console.WriteLine($"[Flows] Packet from {srcId} to {nodes[dstIdx].Id} cannot be delivered (λ = {lambda}). Flow not added to any edge.");
+                    }
                 }
             }
         }
-    }
 
 
     /// <summary>
@@ -558,7 +677,6 @@ public class MainViewModel : ViewModelBase
     /// </remarks>
     private void GenerateGraph()
     {
-        //Console.WriteLine(">>> Команда GenerateGraphCommand вызвана");
         Graph.Edges.Clear();
 
         //if (Graph.Nodes.Count == 0) return;
@@ -617,7 +735,7 @@ public class MainViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Загружает рёбра графа из CSV-файла.
+    /// Загружает рёбра графа из CSV-файла. Из матрицы next-hop (где прямое ребро: nextHop[i,j] == Id_j и i != j)
     /// </summary>
     /// <param name="path">Путь к файлу paths.csv.</param>
     /// <param name="nodes">Список узлов.</param>
@@ -627,56 +745,151 @@ public class MainViewModel : ViewModelBase
     /// - Первая строка — заголовок с номерами узлов.  
     /// - Каждая последующая строка:  
     ///   - Первый элемент — ID исходного узла.  
-    ///   - Остальные элементы — ID целевых узлов или "0", если ребра нет.  
+    ///   - Остальные элементы — ID целевых узлов или "-", если ребра нет.  
     /// </remarks>
-    private List<Edge> LoadEdgesFromFile(string path, ObservableCollection<Node> nodes)
+    private List<Edge> LoadEdgesFromFile(string path, ObservableCollection<Node> inputNodes)
     {
         var edges = new List<Edge>();
-        var lines = File.ReadAllLines(path);
-        
-        if (lines.Length <= 1)
-            return edges;
+        if (!File.Exists(path)) return edges;
 
-        // Заголовок; читается, но не используется
-        // partsHeader = lines[0].Split(';')
+        var nodes = inputNodes.OrderBy(n => n.Id).ToList();
+        int N = nodes.Count;
+        if (N == 0) return edges;
 
-        for (int i = 1; i < lines.Length; i++)
+        var lines = File.ReadAllLines(path, System.Text.Encoding.UTF8);
+        if (lines.Length <= 1) return edges;
+
+        var nextHop = new int[N, N];
+
+        int rowsRead = Math.Min(N, lines.Length - 1);
+        for (int i = 0; i < rowsRead; i++)
         {
-            var parts = lines[i].Split(';', StringSplitOptions.RemoveEmptyEntries);
+            var parts = lines[i + 1].Split(';', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < N + 1) continue;
 
-            // parts[0] = fromId
-            if (!int.TryParse(parts[0], out int fromId))
-                continue;
-
-            var fromNode = nodes.FirstOrDefault(n => n.Id == fromId);
-            if (fromNode == null)
-                continue;
-
-            // Перебираем все столбцы, начиная со второго
-            for (int j = 1; j < parts.Length; j++)
+            for (int j = 0; j < N; j++)
             {
-                if (!int.TryParse(parts[j], out int toId))
-                    continue;
+                string val = parts[j + 1].Trim();
+                if (val == "-" || val == "" || val == "0")
+                    nextHop[i, j] = 0;
+                else if (int.TryParse(val, out int nextId))
+                    nextHop[i, j] = nextId;
+            }
+        }
 
-                // 0 = нет ребра
-                if (toId == 0)
-                    continue;
-
-                var toNode = nodes.FirstOrDefault(n => n.Id == toId);
-                if (toNode == null)
-                    continue;
-
-                edges.Add(new Edge
+        // Извлекаем прямые рёбра (только в одном направлении, чтобы избежать дубликатов)
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = i + 1; j < N; j++)  // j > i — гарантируем один порядок
+            {
+                // Проверяем, есть ли прямое соединение в любую сторону
+                if (nextHop[i, j] == nodes[j].Id || nextHop[j, i] == nodes[i].Id)
                 {
-                    From = fromNode,
-                    To = toNode
-                });
+                    var from = nodes[i];
+                    var to = nodes[j];
+                    // Добавляем всегда от меньшего Id к большему (для единообразия)
+                    if (from.Id > to.Id)
+                    {
+                        var temp = from;
+                        from = to;
+                        to = temp;
+                    }
+
+                    if (!edges.Any(e => (e.From == from && e.To == to) || (e.From == to && e.To == from)))
+                    {
+                        edges.Add(new Edge { From = from, To = to });
+                    }
+                }
             }
         }
 
         return edges;
     }
 
+    private int[,] ComputeNextHopMatrix(List<Node> nodes, IEnumerable<Edge> edges)
+{
+    int N = nodes.Count;
+    var nextHop = new int[N, N];
+
+    // Строим список смежности
+    var adj = new List<int>[N];
+    for (int i = 0; i < N; i++) adj[i] = new List<int>();
+
+    foreach (var e in edges)
+    {
+        int u = nodes.FindIndex(n => n == e.From);
+        int v = nodes.FindIndex(n => n == e.To);
+        if (u >= 0 && v >= 0)
+        {
+            adj[u].Add(v);
+            adj[v].Add(u);
+        }
+    }
+
+    // BFS от каждого источника
+    for (int src = 0; src < N; src++)
+    {
+        var parent = new int[N];
+        Array.Fill(parent, -1);
+        var visited = new bool[N];
+
+        var queue = new Queue<int>();
+        queue.Enqueue(src);
+        visited[src] = true;
+
+        while (queue.Count > 0)
+        {
+            int u = queue.Dequeue();
+            foreach (int v in adj[u])
+            {
+                if (!visited[v])
+                {
+                    visited[v] = true;
+                    parent[v] = u;
+                    queue.Enqueue(v);
+                }
+            }
+        }
+
+        // Заполняем next-hop
+        for (int dst = 0; dst < N; dst++)
+        {
+            if (dst == src)
+            {
+                nextHop[src, dst] = 0; // Диагональ — не заполняем здесь
+                continue;
+            }
+
+            if (parent[dst] == -1)
+            {
+                nextHop[src, dst] = 0; // недостижим
+                continue;
+            }
+
+            // Находим следующий узел от src к dst
+            // Если есть прямое ребро src → dst, то next = dst
+            // Иначе — первый узел на пути
+            bool directEdge = adj[src].Contains(dst);
+            if (directEdge)
+            {
+                nextHop[src, dst] = nodes[dst].Id; // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ
+            }
+            else
+            {
+                // Ищем первый узел после src на пути к dst
+                int current = dst;
+                while (parent[current] != src)
+                {
+                    current = parent[current];
+                }
+                nextHop[src, dst] = nodes[current].Id;
+            }
+        }
+    }
+
+    return nextHop;
+}
+    
     /// <summary>
     /// Сохраняет рёбра графа в CSV-файл.
     /// </summary>
@@ -690,43 +903,98 @@ public class MainViewModel : ViewModelBase
     ///   - Остальные элементы: номер целевого узла, если ребро существует; "0", если рёбра нет.  
     /// Таким образом получается матрица смежности с номерами узлов вместо единиц.
     /// </remarks>
-    private void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
+    /// <summary>
+    /// Сохраняет рёбра графа в CSV-файл.
+    /// </summary>
+    /// <param name="edges">Коллекция рёбер.</param>
+    /// <param name="path">Путь к файлу.</param>
+    /// <remarks>
+    /// Формат CSV:  
+    /// - Первая строка: заголовок с номерами всех узлов.  
+    /// - Каждая последующая строка описывает исходящий узел:  
+    ///   - Первый элемент — его ID.  
+    ///   - Остальные элементы: номер целевого узла, если ребро существует; "-", если рёбра нет.  
+    /// Таким образом получается матрица смежности с номерами узлов вместо единиц.
+    /// </remarks>
+    public void SaveEdgesToFile(IEnumerable<Edge> edges, string path)
     {
-        var nodes = Graph.Nodes.Select(n => n).Distinct().OrderBy(n => n.Id).ToList();
+        var nodes = Graph.Nodes.OrderBy(n => n.Id).ToList();
+        int N = nodes.Count;
+
+        if (N == 0)
+        {
+            File.WriteAllLines(path, new[] { ";" }, System.Text.Encoding.UTF8);
+            return;
+        }
+
         var lines = new List<string>();
-        File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
 
-        // Заголовок
-        lines.Add(";" + string.Join(";", nodes.Select(n => n.Id)));
+        // Заголовок: -;1;2;3;4;5  ← ИСПРАВЛЕНО: первый столбец "-"
+        lines.Add("-;" + string.Join(";", nodes.Select(n => n.Id)));
 
-        for (int i = 0; i < nodes.Count; i++)
+        // Вычисляем матрицу next-hop
+        var nextHop = ComputeNextHopMatrix(nodes, edges);
+
+        for (int i = 0; i < N; i++)
         {
             var row = new List<string> { nodes[i].Id.ToString() };
-            for (int j = 0; j < nodes.Count; j++)
+
+            for (int j = 0; j < N; j++)
             {
-                var exists = edges.Any(e => (e.From == nodes[i] && e.To == nodes[j]) || (e.From == nodes[j] && e.To == nodes[i]));
-                row.Add(exists ? nodes[j].Id.ToString() : "0");
+                int nextId = nextHop[i, j];
+
+                if (i == j) // Диагональ
+                {
+                    row.Add("-");  // ← ИСПРАВЛЕНО: на диагонали всегда "-"
+                }
+                else if (nextId == 0)
+                {
+                    row.Add("-");  // Нет пути
+                }
+                else
+                {
+                    row.Add(nextId.ToString()); // Следующий узел на пути
+                }
             }
+
             lines.Add(string.Join(";", row));
         }
 
-        File.WriteAllLines(path, lines);
+        File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
     }
 
-    private void SaveNodesToFile(IEnumerable<Node> nodes, string path)
+    public void SaveNodesToFile(IEnumerable<Node> nodesList, string path)
     {
-        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
-        Directory.CreateDirectory(dataDir);
+        var nodes = nodesList.OrderBy(n => n.Id).ToList();
 
         var lines = new List<string> { "Номер;X;Y;Вес" };
-        lines.AddRange(Graph.Nodes.Select(n => $"{n.Id};{n.X};{n.Y};{n.Weight}"));
+        lines.AddRange(nodes.Select(n => $"{n.Id};{n.X:F2};{n.Y:F2};{n.Weight}"));
+
         File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
     }
 
     public void AddNode(double x, double y)
     {
-        var node = new Node { X = x, Y = y };
+        int newId = Graph.Nodes.Any() ? Graph.Nodes.Max(n => n.Id) + 1 : 1;
+
+        var node = new Node
+        {
+            Id = newId,
+            X = x,
+            Y = y,
+            Weight = 1
+        };
+
         Graph.Nodes.Add(node);
+        
+        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        Directory.CreateDirectory(dataDir);
+
+        string pathNodes = Path.Combine(dataDir, "nodes.csv");
+        string pathEdges = Path.Combine(dataDir, "paths.csv");
+
+        SaveNodesToFile(Graph.Nodes, pathNodes);
+        SaveEdgesToFile(Graph.Edges, pathEdges);  // ← Теперь матрица путей обновляется!
     }
 
     private Node? _selectedNode;

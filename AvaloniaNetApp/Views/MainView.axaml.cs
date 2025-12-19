@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using Path = System.IO.Path;
 
 namespace AvaloniaNetApp.Views;
 
@@ -82,7 +83,8 @@ public partial class MainView : UserControl
         //string dataDir = System.IO.Path.Combine(AppContext.BaseDirectory, "Data");
         //string pathEdges = System.IO.Path.Combine(dataDir, "paths.csv");
         //string pathNodes = System.IO.Path.Combine(dataDir, "nodes.csv");
-
+        
+        ViewModel.GraphUpdated += DrawGraph;  // ← НОВАЯ СТРОКА
         // Подписка на изменения коллекции узлов
         ViewModel.Graph.Nodes.CollectionChanged += (_, __) =>
         {
@@ -117,10 +119,12 @@ public partial class MainView : UserControl
                 Stroke = Brushes.Black,
                 StrokeThickness = 2
             };
+
+            // Сначала добавляем в Canvas
             GraphCanvas.Children.Add(line);
-            
-            // --- ПОКАЗАТЕЛЬ ПОТОКА ---
-            ToolTip.SetTip(line, $"Поток = {edge.Flow:0.##}");
+
+            // Потом устанавливаем ToolTip
+            ToolTip.SetTip(line, $"Поток: {edge.Flow:F2}\nFrom {edge.From.Id:F2}\nTo {edge.To.Id:F2}");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
             ToolTip.SetVerticalOffset(line, -30);
         }
@@ -185,91 +189,120 @@ public partial class MainView : UserControl
     /// Поддерживает контекстное меню (правый клик), добавление/удаление узлов и связывание рёбер.
     /// </summary>
     private void GraphCanvas_PointerPressed(object? sender, PointerPressedEventArgs e)
+{
+    var point = e.GetPosition(GraphCanvas);
+
+    if (e.GetCurrentPoint(GraphCanvas).Properties.IsRightButtonPressed)
     {
-        var point = e.GetPosition(GraphCanvas);
+        var node = ViewModel.Graph.Nodes.FirstOrDefault(n =>
+            Math.Abs(n.X * _scale + _translateTransform.X - point.X) < 10 &&
+            Math.Abs(n.Y * _scale + _translateTransform.Y - point.Y) < 10);
 
-        if (e.GetCurrentPoint(GraphCanvas).Properties.IsRightButtonPressed)
+        var menu = new ContextMenu();
+        menu.Items.Clear();
+
+        if (node != null)
         {
-            var node = ViewModel.Graph.Nodes.FirstOrDefault(n =>
-                Math.Abs(n.X * _scale + _translateTransform.X - point.X) < 10 &&
-                Math.Abs(n.Y * _scale + _translateTransform.Y - point.Y) < 10);
-
-            var menu = new ContextMenu();
-            menu.Items.Clear();
-
-            if (node != null)
+            var deleteItem = new MenuItem { Header = "Удалить узел" };
+            deleteItem.Click += (_, _) =>
             {
-                var deleteItem = new MenuItem { Header = "Удалить узел" };
-                deleteItem.Click += (_, _) =>
+                for (int i = ViewModel.Graph.Edges.Count - 1; i >= 0; i--)
                 {
-                    for (int i = ViewModel.Graph.Edges.Count - 1; i >= 0; i--)
-                    {
-                        var edge = ViewModel.Graph.Edges[i];
-                        if (edge.From == node || edge.To == node)
-                            ViewModel.Graph.Edges.RemoveAt(i);
-                    }
+                    var edge = ViewModel.Graph.Edges[i];
+                    if (edge.From == node || edge.To == node)
+                        ViewModel.Graph.Edges.RemoveAt(i);
+                }
 
+                // Удаляем сам узел
+                ViewModel.Graph.Nodes.Remove(node);
 
-                    // Удаляем сам узел
-                    ViewModel.Graph.Nodes.Remove(node);
+                // Обновляем paths.csv после удаления
+                string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+                Directory.CreateDirectory(dataDir);
+                string pathNodes = Path.Combine(dataDir, "nodes.csv");
+                string pathEdges = Path.Combine(dataDir, "paths.csv");
 
-                    // Перерисовываем граф
-                    DrawGraph();
-                };
-                menu.Items.Add(deleteItem);
+                // Сохраняем узлы
+                ViewModel.SaveNodesToFile(ViewModel.Graph.Nodes, pathNodes);
 
-                var linkItem = new MenuItem { Header = "Связать" };
-                linkItem.Click += (_, _) =>
+                // обновляем матрицу путей
+                ViewModel.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
+
+                DrawGraph();
+            };
+            menu.Items.Add(deleteItem);
+
+            var linkItem = new MenuItem { Header = "Связать" };
+            linkItem.Click += (_, _) =>
+            {
+                _linkingNode = node;
+            };
+            menu.Items.Add(linkItem);
+        }
+        else
+        {
+            var addItem = new MenuItem { Header = "Создать узел" };
+            addItem.Click += (_, _) =>
+            {
+                ViewModel.AddNode(
+                    (point.X - _translateTransform.X) / _scale,
+                    (point.Y - _translateTransform.Y) / _scale
+                );
+                DrawGraph();
+            };
+            menu.Items.Add(addItem);
+
+            // Если правый клик по пустому месту, отменяем связывание
+            _linkingNode = null;
+        }
+
+        menu.Open(GraphCanvas);
+        return;
+    }
+
+    if (e.GetCurrentPoint(GraphCanvas).Properties.IsLeftButtonPressed)
+    {
+        var node = ViewModel.Graph.Nodes.FirstOrDefault(n =>
+            Math.Abs(n.X * _scale + _translateTransform.X - point.X) < 10 &&
+            Math.Abs(n.Y * _scale + _translateTransform.Y - point.Y) < 10);
+
+        if (node != null)
+        {
+            if (_linkingNode != null && _linkingNode != node)
+            {
+                // Избегаем дубликатов рёбер
+                var from = _linkingNode.Id < node.Id ? _linkingNode : node;
+                var to = _linkingNode.Id < node.Id ? node : _linkingNode;
+
+                bool edgeExists = ViewModel.Graph.Edges.Any(e =>
+                    (e.From.Id == from.Id && e.To.Id == to.Id) ||
+                    (e.From.Id == to.Id && e.To.Id == from.Id));
+
+                if (!edgeExists)
                 {
-                    _linkingNode = node;
-                };
-                menu.Items.Add(linkItem);
+                    ViewModel.Graph.Edges.Add(new Edge { From = from, To = to });
+                }
+
+                _linkingNode = null;
+
+                // ← ВАЖНО: Обновляем paths.csv после добавления ребра
+                string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+                Directory.CreateDirectory(dataDir);
+                string pathEdges = Path.Combine(dataDir, "paths.csv");
+                ViewModel.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
+
+                DrawGraph();
             }
             else
             {
-                var addItem = new MenuItem { Header = "Создать узел" };
-                addItem.Click += (_, _) =>
-                {
-                    ViewModel.AddNode(
-                        (point.X - _translateTransform.X) / _scale,
-                        (point.Y - _translateTransform.Y) / _scale
-                    );
-                    DrawGraph();
-                };
-                menu.Items.Add(addItem);
-
-                // Если правый клик по пустому месту, отменяем связывание
-                _linkingNode = null;
-            }
-
-            menu.Open(GraphCanvas);
-            return;
-        }
-
-        if (e.GetCurrentPoint(GraphCanvas).Properties.IsLeftButtonPressed)
-        {
-            var node = ViewModel.Graph.Nodes.FirstOrDefault(n =>
-                Math.Abs(n.X * _scale + _translateTransform.X - point.X) < 10 &&
-                Math.Abs(n.Y * _scale + _translateTransform.Y - point.Y) < 10);
-
-            if (node != null)
-            {
-                if (_linkingNode != null && _linkingNode != node)
-                {
-                    // Создаём связь от выбранного узла к текущему
-                    ViewModel.Graph.Edges.Add(new Edge(_linkingNode, node));
-                    DrawGraph();
-                }
-                else
-                {
-                    // Перетаскивание узла
-                    _draggedNode = node;
-                    _dragOffset = point;
-                    e.Pointer.Capture(GraphCanvas);
-                }
+                // Перетаскивание узла
+                _draggedNode = node;
+                _dragOffset = point;
+                e.Pointer.Capture(GraphCanvas);
             }
         }
     }
+}
 
     /// <summary>
     /// Обработчик перемещения мыши.

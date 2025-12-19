@@ -119,12 +119,12 @@ namespace AvaloniaNetApp.Models
         /// <summary>
         /// Коллекция узлов графа.
         /// </summary>
-        public ObservableCollection<Node> Nodes { get; } = new();
+        public ObservableCollection<Node> Nodes { get; set; } = new();
 
         /// <summary>
         /// Коллекция рёбер графа.
         /// </summary>
-        public ObservableCollection<Edge> Edges { get; } = new();
+        public ObservableCollection<Edge> Edges { get; set; } = new();
 
         /// <summary>
         /// Словарь потоков на рёбрах.
