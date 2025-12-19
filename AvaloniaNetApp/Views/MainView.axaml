@@ -43,7 +43,7 @@
 			<TextBlock Text="ПС каналов связи:" VerticalAlignment="Center"/>
 			<ComboBox ItemsSource="{Binding ChannelOptions}"
 					  SelectedItem="{Binding SelectedChannel}"
-					  Width="120"/>
+					  Width="110"/>
 		</StackPanel>
 
 		<Button Content="Перестроить сеть"
@@ -53,7 +53,22 @@
 				 />
 		<Button Content="Обновить сеть"
 				Command="{Binding UpdateGraphCommand}" />
+			<StackPanel Spacing="8">
+				<TextBlock Text="Статистика сети" FontWeight="Bold" FontSize="14"/>
 
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="Средняя задержка:" Width="140"/>
+					<TextBlock Text="{Binding AverageDelay, StringFormat={}{0:F2} сек}" 
+					           FontWeight="SemiBold"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="Стоимость сети:" Width="140"/>
+					<TextBlock Text="{Binding TotalCost, StringFormat={}{0:F0}}" 
+					           FontWeight="SemiBold"/>
+				</StackPanel>
+
+			</StackPanel>
 		<Menu DockPanel.Dock="Top">
 			<MenuItem Header="Редактирование таблиц" Background="LightGray">
 				<MenuItem Header="Таблица узлов" Command="{Binding EditNodesMatrixCommand}" />

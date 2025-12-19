@@ -26,6 +26,19 @@ namespace AvaloniaNetApp.ViewModels;
 /// </summary>
 public class MainViewModel : ViewModelBase
 {
+    private double _averageDelay;
+    public double AverageDelay
+    {
+        get => _averageDelay;
+        private set => this.RaiseAndSetIfChanged(ref _averageDelay, value);
+    }
+
+    private double _totalCost;
+    public double TotalCost
+    {
+        get => _totalCost;
+        private set => this.RaiseAndSetIfChanged(ref _totalCost, value);
+    }
     public IEnumerable<ISeries> Series { get; set; }
 
     /// <summary>
@@ -312,49 +325,78 @@ public class MainViewModel : ViewModelBase
     /// <param name="type">Тип (load/nodes/paths).</param>
     /// <param name="path">Путь к создаваемому файлу.</param>
     private void CreateTemplate(string type, string path)
-    {
-        var lines = new List<string>();
+{
+    var lines = new List<string>();
 
-        if (Graph.Nodes.Count == 0)
+    if (Graph.Nodes.Count == 0)
+    {
+        // Если узлов нет — старый шаблон для примера
+        if (type.Contains("load"))
         {
-            if (type.Contains("load"))
-            {
-                lines.Add(" ;1;2;3;4");
-                lines.Add("1;0;1;2;3");
-                lines.Add("2;1;0;4;5");
-                lines.Add("3;2;4;0;6");
-                lines.Add("4;3;5;6;0");
-            }
-            else if (type.Contains("nodes"))
-            {
-                lines.Add("Номер;X;Y;Вес");
-                lines.Add("1;100;100;1");
-                lines.Add("2;200;200;1");
-                lines.Add("3;100;200;1");
-                lines.Add("4;400;100;1");
-            }
-            else if (type.Contains("paths"))
-            {
-                lines.Add(" ;1;2;3;4");
-                lines.Add("1;1;2;3;4");
-                lines.Add("2;1;2;3;4");
-                lines.Add("3;1;2;3;4");
-                lines.Add("4;1;2;3;4");
-            }
-            File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
+            lines.Add(" ;1;2;3;4");
+            lines.Add("1;0;0;0;0");
+            lines.Add("2;0;0;0;0");
+            lines.Add("3;0;0;0;0");
+            lines.Add("4;0;0;0;0");
         }
-        else
-            {
-                if (type.Contains("nodes"))
-                {
-                    SaveNodesToFile(Graph.Nodes, path);
-                }
-                else if (type.Contains("paths"))
-                {
-                    SaveEdgesToFile(Graph.Edges, path);
-                }
-            }
+        else if (type.Contains("nodes"))
+        {
+            lines.Add("Номер;X;Y;Вес");
+            lines.Add("1;100;100;1");
+            lines.Add("2;300;100;1");
+            lines.Add("3;200;250;1");
+            lines.Add("4;400;250;1");
+        }
+        else if (type.Contains("paths"))
+        {
+            lines.Add(" ;1;2;3;4");
+            lines.Add("1;-;-;-;-");
+            lines.Add("2;-;-;-;-");
+            lines.Add("3;-;-;-;-");
+            lines.Add("4;-;-;-;-");
+        }
     }
+    else
+    {
+        // Если узлы уже есть — генерируем актуальные шаблоны
+        var sortedNodes = Graph.Nodes.OrderBy(n => n.Id).ToList();
+
+        if (type.Contains("nodes"))
+        {
+            SaveNodesToFile(Graph.Nodes, path);
+            return;
+        }
+
+        if (type.Contains("load"))
+        {
+            lines.Add(" ;" + string.Join(";", sortedNodes.Select(n => n.Id)));
+            foreach (var from in sortedNodes)
+            {
+                var row = new List<string> { from.Id.ToString() };
+                foreach (var to in sortedNodes)
+                {
+                    row.Add(from.Id == to.Id ? "0" : "0"); // всё 0
+                }
+                lines.Add(string.Join(";", row));
+            }
+        }
+        else if (type.Contains("paths"))
+        {
+            lines.Add(" ;" + string.Join(";", sortedNodes.Select(n => n.Id)));
+            foreach (var from in sortedNodes)
+            {
+                var row = new List<string> { from.Id.ToString() };
+                foreach (var to in sortedNodes)
+                {
+                    row.Add(from.Id == to.Id ? "-" : "-");
+                }
+                lines.Add(string.Join(";", row));
+            }
+        }
+    }
+
+    File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
+}
 
     /// <summary>
     /// Загружает список узлов из CSV-файла.
@@ -546,6 +588,7 @@ public class MainViewModel : ViewModelBase
         // Вычисляем потоки
         ComputeFlows(Graph, loadMatrix, LoadPathsFromFile(pathsFilePath, Graph.Nodes.Count));
         GraphUpdated?.Invoke();
+        UpdateNetworkMetrics(Graph);
     }
 
     /// <summary>
@@ -673,6 +716,8 @@ public class MainViewModel : ViewModelBase
                     }
                 }
             }
+            ComputeDelays(graph);
+            UpdateNetworkMetrics(graph);
         }
 
 
@@ -744,6 +789,7 @@ public class MainViewModel : ViewModelBase
         SaveEdgesToFile(Graph.Edges, Path.Combine(AppContext.BaseDirectory, "Data", "paths.csv"));
         UpdateGraph();
         SaveEdgesParametersToFile();
+        UpdateNetworkMetrics(Graph);
     }
 
     /// <summary>
@@ -1182,5 +1228,59 @@ private void CreateEdgesTemplate(string filePath)
     // После создания — сразу загружаем (на случай, если узлы уже есть)
     LoadEdgesParametersFromFile();
 }
+/// <summary>
+/// Вычисляет задержку передачи (T) на каждом ребре по формуле M/M/1
+/// T = PacketSize / (Capacity - Flow)   (в секундах)
+/// Если Flow >= Capacity — задержка считается бесконечной (или очень большой)
+/// </summary>
+private void ComputeDelays(GraphModel graph)
+{
+    if (graph.Edges.Count == 0) return;
 
+    double p = PacketSize; // размер пакета в битах
+
+    foreach (var edge in graph.Edges)
+    {
+        double capacity = edge.Capacity; // бит/с
+        double flow = edge.Flow;         // бит/с
+
+        if (capacity <= 0)
+        {
+            edge.T = double.PositiveInfinity;
+            continue;
+        }
+
+        double remainingCapacity = capacity - flow;
+
+        if (remainingCapacity <= 1e-6) // перегружено или почти
+        {
+            edge.T = double.PositiveInfinity; // или очень большое число, например 99999
+        }
+        else
+        {
+            edge.T = p / remainingCapacity; // в секундах
+        }
+    }
+}
+private void UpdateNetworkMetrics(GraphModel graph)
+{
+    // Суммарная стоимость сети
+    TotalCost = graph.Edges.Sum(e => e.CapacityCost);
+
+    // Средняя задержка (игнорируем бесконечные задержки)
+    var finiteDelays = graph.Edges
+        .Select(e => e.T)
+        .Where(t => t > 0 && double.IsFinite(t))
+        .ToList();
+
+    if (finiteDelays.Any())
+    {
+        AverageDelay = finiteDelays.Average();
+    }
+    else
+    {
+        AverageDelay = 0;
+    }
+
+   }
 }

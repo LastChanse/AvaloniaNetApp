@@ -166,7 +166,7 @@ public partial class MainView : UserControl
             // Потом устанавливаем ToolTip
             ToolTip.SetTip(line, $"У{edge.From.Id} → У{edge.To.Id}\nДлина: {edge.Length:F0}\nПропускная способность: {edge.Capacity:F0}\nСтоимость: {edge.Cost:F0}\nПоток: {edge.Flow:F0}\nЗадержка T: {edge.T:F2}");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
-            ToolTip.SetVerticalOffset(line, -30);
+            ToolTip.SetVerticalOffset(line, -100);
         }
         
         // Узлы
@@ -210,7 +210,7 @@ public partial class MainView : UserControl
             // --- Добавляем номер узла ---
             var nodeText = new TextBlock
             {
-                Text = node.Id.ToString(),
+                Text = "У"+node.Id.ToString(),
                 FontSize = 12,
                 Foreground = Brushes.Black,
                 FontWeight = Avalonia.Media.FontWeight.Bold,
@@ -218,7 +218,7 @@ public partial class MainView : UserControl
             };
 
             // Центрируем текст относительно узла
-            Canvas.SetLeft(nodeText, node.X - 6); // немного смещаем, чтобы центр был в узле
+            Canvas.SetLeft(nodeText, node.X - 8); // немного смещаем, чтобы центр был в узле
             Canvas.SetTop(nodeText, node.Y - 8);
             GraphCanvas.Children.Add(nodeText);
         }
