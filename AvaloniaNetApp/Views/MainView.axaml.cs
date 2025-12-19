@@ -124,7 +124,7 @@ public partial class MainView : UserControl
             GraphCanvas.Children.Add(line);
 
             // Потом устанавливаем ToolTip
-            ToolTip.SetTip(line, $"Поток: {edge.Flow:F2}\nFrom {edge.From.Id:F2}\nTo {edge.To.Id:F2}");
+            ToolTip.SetTip(line, $"Поток: {edge.Flow:F2}");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
             ToolTip.SetVerticalOffset(line, -30);
         }

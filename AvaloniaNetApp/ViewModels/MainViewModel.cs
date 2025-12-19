@@ -561,27 +561,27 @@ public class MainViewModel : ViewModelBase
 
             const int MaxSteps = 1000;
 
-            for (int srcIdx = 0; srcIdx < N; srcIdx++)
-            {
-                int srcId = nodes[srcIdx].Id;
-
-                for (int dstIdx = 0; dstIdx < N; dstIdx++)
+                for (int srcIdx = 0; srcIdx < N; srcIdx++)
                 {
-                    if (srcIdx == dstIdx) continue;
+                int srcId = nodes[srcIdx].Id;
+                    for (int dstIdx = srcIdx + 1; dstIdx < N; dstIdx++)  // <-- только dst > src
+                    {
+                        double lambdaForward = loadMatrix[srcIdx, dstIdx];
+                        double lambdaBackward = loadMatrix[dstIdx, srcIdx];
 
-                    double lambda = loadMatrix[srcIdx, dstIdx];
-                    if (lambda <= 1e-9) continue; // No traffic
+                        double lambda = lambdaForward; // или (lambdaForward + lambdaBackward)/2, в зависимости от смысла
+
+                        if (lambda <= 1e-9) continue;
 
                     int currentIdx = srcIdx;
                     int steps = 0;
                     bool pathValid = true;
 
-                    // First pass: validate the entire path exists and has no loops
                     while (currentIdx != dstIdx && steps < MaxSteps)
                     {
                         int nextId = pathsMatrix[currentIdx, dstIdx];
 
-                        if (nextId <= 0) // No route (dash or invalid)
+                        if (nextId <= 0)
                         {
                             Console.WriteLine($"[Flows] No route from node {srcId} to node {nodes[dstIdx].Id}. Traffic λ = {lambda} ignored.");
                             pathValid = false;
@@ -590,7 +590,6 @@ public class MainViewModel : ViewModelBase
 
                         int currentId = nodes[currentIdx].Id;
 
-                        // Check if the required edge actually exists
                         bool edgeExists = graph.Edges.Any(e =>
                             (e.From.Id == currentId && e.To.Id == nextId) ||
                             (e.From.Id == nextId && e.To.Id == currentId));
@@ -602,7 +601,6 @@ public class MainViewModel : ViewModelBase
                             break;
                         }
 
-                        // Move to next hop
                         int nextIdx = nodes.FindIndex(n => n.Id == nextId);
                         if (nextIdx == -1)
                         {
@@ -614,7 +612,7 @@ public class MainViewModel : ViewModelBase
                         currentIdx = nextIdx;
                         steps++;
 
-                        if (steps > N + 5) // Reasonable limit — path longer than N+5 means loop
+                        if (steps > N + 5)
                         {
                             Console.WriteLine($"[Flows] Loop detected in route from {srcId} to {nodes[dstIdx].Id}. Traffic ignored.");
                             pathValid = false;
@@ -628,7 +626,6 @@ public class MainViewModel : ViewModelBase
                         pathValid = false;
                     }
 
-                    // Second pass: only if path is fully valid — add flow to edges
                     if (pathValid && currentIdx == dstIdx)
                     {
                         currentIdx = srcIdx;
@@ -657,7 +654,6 @@ public class MainViewModel : ViewModelBase
                     }
                     else if (!pathValid)
                     {
-                        // Explicit message — traffic is dropped
                         Console.WriteLine($"[Flows] Packet from {srcId} to {nodes[dstIdx].Id} cannot be delivered (λ = {lambda}). Flow not added to any edge.");
                     }
                 }
