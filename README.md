@@ -1,1 +1,1 @@
-Смотри [README](\AvaloniaNetApp\README.md) внутри проекта.
+Смотри [README](AvaloniaNetApp/README.md) внутри проекта.
