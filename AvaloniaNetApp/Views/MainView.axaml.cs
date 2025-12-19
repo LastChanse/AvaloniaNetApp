@@ -10,6 +10,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Media;
+using Avalonia.Styling;
 using Path = System.IO.Path;
 
 namespace AvaloniaNetApp.Views;
@@ -89,7 +93,6 @@ public partial class MainView : UserControl
         ViewModel.Graph.Nodes.CollectionChanged += (_, __) =>
         {
             DrawGraph();
-            //DataContext.SaveNodesToFile(ViewModel.Graph.Nodes, pathNodes);
         };
 
         // Подписка на изменения коллекции рёбер
@@ -97,7 +100,6 @@ public partial class MainView : UserControl
         {
             
             DrawGraph();
-            //DataContext.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
         };
         DrawGraph();
     }
@@ -115,16 +117,54 @@ public partial class MainView : UserControl
             var line = new Line
             {
                 StartPoint = new Point(edge.From.X, edge.From.Y),
-                EndPoint = new Point(edge.To.X, edge.To.Y),
-                Stroke = Brushes.Black,
-                StrokeThickness = 2
+                EndPoint   = new Point(edge.To.X, edge.To.Y),
+                StrokeThickness = 5  // чуть толще для лучшей видимости цвета
             };
+
+            // === РАСЧЁТ ЗАГРУЗКИ РЕБРА ===
+            double utilization = edge.Capacity > 0 
+                ? edge.Flow / edge.Capacity 
+                : 0;
+
+            // Ограничиваем диапазон от 0 до 1.5 (чтобы перегрузка была явно красной)
+            utilization = Math.Clamp(utilization, 0, 1.5);
+
+            // === ОПРЕДЕЛЕНИЕ ЦВЕТА ПО ЗАГРУЗКЕ ===
+            Brush brush;
+
+            if (utilization <= 0.2)
+            {
+                // 0–20% — синий (свободно)
+                brush = new SolidColorBrush(Colors.DeepSkyBlue);
+            }
+            else if (utilization <= 0.5)
+            {
+                // 20–50% — зелёный
+                brush = new SolidColorBrush(Colors.LimeGreen);
+            }
+            else if (utilization <= 0.7)
+            {
+                // 50–70% — жёлтый
+                brush = new SolidColorBrush(Colors.Yellow);
+            }
+            else if (utilization <= 0.9)
+            {
+                // 70–90% — оранжевый
+                brush = new SolidColorBrush(Colors.Orange);
+            }
+            else
+            {
+                // >90% — красный (включая перегрузку)
+                brush = new SolidColorBrush(Colors.Red);
+            }
+
+            line.Stroke = brush;
 
             // Сначала добавляем в Canvas
             GraphCanvas.Children.Add(line);
 
             // Потом устанавливаем ToolTip
-            ToolTip.SetTip(line, $"Поток: {edge.Flow:F2}");
+            ToolTip.SetTip(line, $"У{edge.From.Id} → У{edge.To.Id}\nДлина: {edge.Length:F0}\nПропускная способность: {edge.Capacity:F0}\nСтоимость: {edge.Cost:F0}\nПоток: {edge.Flow:F0}\nЗадержка T: {edge.T:F2}");
             ToolTip.SetPlacement(line, PlacementMode.Pointer);
             ToolTip.SetVerticalOffset(line, -30);
         }
@@ -227,6 +267,7 @@ public partial class MainView : UserControl
 
                 // обновляем матрицу путей
                 ViewModel.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
+                ViewModel.SaveEdgesParametersToFile();
 
                 DrawGraph();
             };
@@ -270,28 +311,49 @@ public partial class MainView : UserControl
         {
             if (_linkingNode != null && _linkingNode != node)
             {
-                // Избегаем дубликатов рёбер
-                var from = _linkingNode.Id < node.Id ? _linkingNode : node;
-                var to = _linkingNode.Id < node.Id ? node : _linkingNode;
+                var fromNode = _linkingNode.Id < node.Id ? _linkingNode : node;
+                var toNode = _linkingNode.Id < node.Id ? node : _linkingNode;
 
+                // Проверяем, существует ли уже такое ребро
                 bool edgeExists = ViewModel.Graph.Edges.Any(e =>
-                    (e.From.Id == from.Id && e.To.Id == to.Id) ||
-                    (e.From.Id == to.Id && e.To.Id == from.Id));
+                    (e.From == fromNode && e.To == toNode) ||
+                    (e.From == toNode && e.To == fromNode));
 
                 if (!edgeExists)
                 {
-                    ViewModel.Graph.Edges.Add(new Edge { From = from, To = to });
+                    var newEdge = new Edge
+                    {
+                        From = fromNode,
+                        To = toNode
+                    };
+                    var selectedChannel = ViewModel.SelectedChannel;
+                    if (selectedChannel != null)
+                    {
+                        // Пропускная способность в Байт/с
+                        newEdge.Capacity = selectedChannel.CapacityBps;
+                        newEdge.CapacityCost = selectedChannel.Cost;
+                    }
+                    else
+                    {
+                        newEdge.Capacity = 16; // 16 Байт/с
+                        newEdge.CapacityCost = 0;
+                        newEdge.T = 0;
+                    }
+
+                    ViewModel.Graph.Edges.Add(newEdge);
+                    ViewModel.SaveEdgesParametersToFile();
                 }
 
                 _linkingNode = null;
 
-                // ← ВАЖНО: Обновляем paths.csv после добавления ребра
+                // Сохраняем изменения в файл
                 string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
                 Directory.CreateDirectory(dataDir);
                 string pathEdges = Path.Combine(dataDir, "paths.csv");
                 ViewModel.SaveEdgesToFile(ViewModel.Graph.Edges, pathEdges);
 
                 DrawGraph();
+                ViewModel.UpdateGraph();
             }
             else
             {

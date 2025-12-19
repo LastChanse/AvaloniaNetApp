@@ -43,8 +43,7 @@
 			<TextBlock Text="ПС каналов связи:" VerticalAlignment="Center"/>
 			<ComboBox ItemsSource="{Binding ChannelOptions}"
 					  SelectedItem="{Binding SelectedChannel}"
-					  Width="80"/>
-			<TextBlock Text="байт" VerticalAlignment="Center"/>
+					  Width="120"/>
 		</StackPanel>
 
 		<Button Content="Перестроить сеть"
@@ -58,8 +57,10 @@
 		<Menu DockPanel.Dock="Top">
 			<MenuItem Header="Редактирование таблиц" Background="LightGray">
 				<MenuItem Header="Таблица узлов" Command="{Binding EditNodesMatrixCommand}" />
-				<MenuItem Header="Матрица загрузки" Command="{Binding EditLoadMatrixCommand}" />
+				<MenuItem Header="Матрица рёбер" Command="{Binding EditEdgesCommand}" />
 				<MenuItem Header="Матрица путей" Command="{Binding EditPathsMatrixCommand}" />
+				<MenuItem Header="Матрица загрузки" Command="{Binding EditLoadMatrixCommand}" />
+				<MenuItem Header="Матрица каналов" Command="{Binding EditChannelsCommand}" />
 			</MenuItem>
 		</Menu>
 

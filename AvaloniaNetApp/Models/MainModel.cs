@@ -12,6 +12,16 @@ using System.Threading.Tasks;
 namespace AvaloniaNetApp.Models
 {
     /// <summary>
+    /// Модель пропускной способности.
+    /// </summary>
+    public class ChannelOption
+    {
+        public int CapacityBps { get; set; }
+        public double Cost { get; set; }           // Стоимость (условные единицы)
+
+        public override string ToString() => $"{CapacityBps} Байт/с (стоимость: {Cost})";
+    }
+    /// <summary>
     /// Модель узла графа.
     /// </summary>
     public class Node : ReactiveObject
@@ -81,8 +91,6 @@ namespace AvaloniaNetApp.Models
         /// </summary>
         public Node To { get; set; } = null!;
 
-        private double _flow;
-
         private Node linkingNode;
         private Node node;
         public Edge() { }
@@ -91,7 +99,8 @@ namespace AvaloniaNetApp.Models
             From = from;
             To = to;
         }
-
+        
+        private double _flow = 0;
         /// <summary>
         /// Текущий поток по ребру.
         /// </summary>
@@ -103,7 +112,59 @@ namespace AvaloniaNetApp.Models
                 this.RaiseAndSetIfChanged(ref _flow, value);
             }
         }
+        
+        /// <summary>
+        /// Автоматически вычисляемая длина ребра на основе координат узлов.
+        /// Обновляется мгновенно при перемещении узлов.
+        /// </summary>
+        public double Length
+        {
+            get
+            {
+                double dx = To.X - From.X;
+                double dy = To.Y - From.Y;
+                double len = Math.Sqrt(dx * dx + dy * dy);
+                return len < 1 ? 1 : len; // минимальная длина 1, чтобы избежать деления на 0
+            }
+        }
 
+        /// <summary>
+        /// Пропускная способность ребра.
+        /// </summary>
+        private double _capacity = 1;
+        public double Capacity
+        {
+            get => _capacity;
+            set => this.RaiseAndSetIfChanged(ref _capacity, value);
+        }
+        
+        /// <summary>
+        /// Пропускная способность цена.
+        /// </summary>
+        private double _capacity_cost = 0;
+        public double CapacityCost
+        {
+            get => _capacity_cost;
+            set => this.RaiseAndSetIfChanged(ref _capacity_cost, value);
+        }
+
+        /// <summary>
+        /// Цена ребра.
+        /// </summary>
+        public double Cost
+        {
+            get => CapacityCost*Length;
+        }
+        
+        /// <summary>
+        /// Задержка ребра.
+        /// </summary>
+        private double _T = 0;
+        public double T
+        {
+            get => _T;
+            set => this.RaiseAndSetIfChanged(ref _T, value);
+        }
 
         /// <summary>
         /// Подпись для UI.

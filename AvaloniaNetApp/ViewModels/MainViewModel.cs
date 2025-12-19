@@ -36,12 +36,7 @@ public class MainViewModel : ViewModelBase
     /// <summary>
     /// Размер пакета для передачи.
     /// </summary>
-    private int _packetSize;
-
-    /// <summary>
-    /// Выбранный канал связи.
-    /// </summary>
-    private int _selectedChannel;
+    private int _packetSize = 1;
 
     /// <summary>
     /// Модель графа, содержащая узлы, рёбра и потоки.
@@ -62,7 +57,17 @@ public class MainViewModel : ViewModelBase
     /// Команда открытия и редактирования матрицы путей (paths.csv).
     /// </summary>
     public ICommand EditPathsMatrixCommand { get; }
+    
+    /// <summary>
+    /// Команда открытия и редактирования таблицы каналов (channels.csv).
+    /// </summary>
+    public ICommand EditChannelsCommand { get; }
 
+
+    /// <summary>
+    /// Команда открытия и редактирования таблицы рёбер (edges.csv).
+    /// </summary>
+    public ICommand EditEdgesCommand { get; }
 
     public ICommand AddNodeCommand { get; }
     public ICommand RemoveNodeCommand { get; }
@@ -92,6 +97,7 @@ public class MainViewModel : ViewModelBase
 
         string pathNodes = Path.Combine(dataDir, "nodes.csv");
         SaveNodesToFile(Graph.Nodes, pathNodes);
+        SaveEdgesParametersToFile();
 
         // Сначала сохраняем узлы, потом генерируем рёбра
         GenerateGraph();
@@ -112,26 +118,29 @@ public class MainViewModel : ViewModelBase
     public int PacketSize
     {
         get => _packetSize;
-        set => this.RaiseAndSetIfChanged(ref _packetSize, value);
+        set => this.RaiseAndSetIfChanged(ref _packetSize, value < 1 ? 1 : value);
     }
 
     /// <summary>
-    /// Доступные варианты каналов связи.
+    /// Доступные варианты каналов связи (загружаются из channels.csv)
     /// </summary>
-    public ObservableCollection<int> ChannelOptions { get; } =
-        new() { 16, 32, 64, 128, 256 };
+    public ObservableCollection<ChannelOption> ChannelOptions { get; } = new();
 
     /// <summary>
     /// Выбранный канал связи.
     /// </summary>
-    public int SelectedChannel
+    private ChannelOption? _selectedChannel;
+    /// <summary>
+    /// Выбранный канал связи (объект, а не просто число)
+    /// </summary>
+    public ChannelOption? SelectedChannel
     {
         get => _selectedChannel;
         set => this.RaiseAndSetIfChanged(ref _selectedChannel, value);
     }
 
     /// <summary>
-    /// Топология графа. (по умолчанию Полносвязная)
+    /// Топология графа. (по _selectedChannelумолчанию Полносвязная)
     /// </summary>
     private string selectedTopology = "Полносвязная";
 
@@ -170,13 +179,14 @@ public class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        SelectedChannel = ChannelOptions[0];
         GenerateGraphCommand = ReactiveCommand.Create(GenerateGraph);
         CreateGraphCommand = ReactiveCommand.Create(CreateGraph);
         UpdateGraphCommand = new GalaSoft.MvvmLight.Command.RelayCommand(UpdateGraphAction);
         EditLoadMatrixCommand = ReactiveCommand.Create(() => OpenExcel("load.csv"));
         EditNodesMatrixCommand = ReactiveCommand.Create(() => OpenExcel("nodes.csv"));
         EditPathsMatrixCommand = ReactiveCommand.Create(() => OpenExcel("paths.csv"));
+        EditChannelsCommand = ReactiveCommand.Create(() => OpenExcel("channels.csv"));
+        EditEdgesCommand = ReactiveCommand.Create(() => OpenExcel("edges.csv"));
         AddNodeCommand = ReactiveCommand.Create<double[]>(coords =>
         {
             if (coords.Length != 2) return;
@@ -209,6 +219,7 @@ public class MainViewModel : ViewModelBase
             SaveEdgesToFile(Graph.Edges, pathEdges);
             string pathNodes = Path.Combine(dataDir, "nodes.csv");
             SaveNodesToFile(Graph.Nodes, pathNodes);
+            SaveEdgesParametersToFile();
         });
         SelectNodeCommand = ReactiveCommand.Create<Node>(node =>
         {
@@ -235,6 +246,7 @@ public class MainViewModel : ViewModelBase
                 {
                     SaveNodesToFile(Graph.Nodes, pathNodes);
                     SaveEdgesToFile(Graph.Edges, pathEdges);
+                    SaveEdgesParametersToFile();
                 });
         }
 
@@ -248,12 +260,14 @@ public class MainViewModel : ViewModelBase
                     node.WhenAnyValue(n => n.X, n => n.Y)
                         .Subscribe(_ => {
                             SaveNodesToFile(Graph.Nodes, pathNodes);
+                            SaveEdgesParametersToFile();
                         });
                 }
             }
         };
         
         UpdateGraph();
+        LoadChannelOptions();
     }
 
     private void UpdateGraphAction()
@@ -490,7 +504,7 @@ public class MainViewModel : ViewModelBase
     /// - После загрузки вызывает <see cref="ComputeFlows"/> для перерасчёта потоков.  
     /// Если хотя бы один файл отсутствует — выводится сообщение в консоль, загрузка прерывается.
     /// </remarks>
-    private void UpdateGraph()
+    public void UpdateGraph()
     {
         Graph.Nodes.Clear();
         Graph.Edges.Clear();
@@ -517,6 +531,7 @@ public class MainViewModel : ViewModelBase
 
         // Загружаем рёбра
         Graph.AddEdges(LoadEdgesFromFile(pathsFilePath, Graph.Nodes));
+        LoadEdgesParametersFromFile();
 
         if (!File.Exists(loadFilePath))
         {
@@ -728,6 +743,7 @@ public class MainViewModel : ViewModelBase
         // Сохраняем сгенерированные рёбра в CSV
         SaveEdgesToFile(Graph.Edges, Path.Combine(AppContext.BaseDirectory, "Data", "paths.csv"));
         UpdateGraph();
+        SaveEdgesParametersToFile();
     }
 
     /// <summary>
@@ -990,7 +1006,8 @@ public class MainViewModel : ViewModelBase
         string pathEdges = Path.Combine(dataDir, "paths.csv");
 
         SaveNodesToFile(Graph.Nodes, pathNodes);
-        SaveEdgesToFile(Graph.Edges, pathEdges);  // ← Теперь матрица путей обновляется!
+        SaveEdgesToFile(Graph.Edges, pathEdges);
+        SaveEdgesParametersToFile();
     }
 
     private Node? _selectedNode;
@@ -999,5 +1016,171 @@ public class MainViewModel : ViewModelBase
         get => _selectedNode;
         set => this.RaiseAndSetIfChanged(ref _selectedNode, value);
     }
+    
+    /// <summary>
+    /// Загружает варианты каналов из channels.csv, при отсутствии — создаёт шаблон
+    /// </summary>
+    private void LoadChannelOptions()
+    {
+        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        Directory.CreateDirectory(dataDir);
+        string filePath = Path.Combine(dataDir, "channels.csv");
+
+        ChannelOptions.Clear();
+
+        if (!File.Exists(filePath))
+        {
+            CreateChannelTemplate(filePath);
+        }
+
+        try
+        {
+            var lines = File.ReadAllLines(filePath, System.Text.Encoding.UTF8);
+
+            foreach (var line in lines)
+            {
+                var parts = line.Split(';', StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length != 2) continue;
+
+                if (int.TryParse(parts[0].Trim(), out int capacity) &&
+                    double.TryParse(parts[1].Trim(), out double cost))
+                {
+                    ChannelOptions.Add(new ChannelOption
+                    {
+                        CapacityBps = capacity,
+                        Cost = cost
+                    });
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка чтения channels.csv: {ex.Message}");
+        }
+
+        // Если после загрузки список пуст — создаём шаблон заново
+        if (!ChannelOptions.Any())
+        {
+            CreateChannelTemplate(filePath);
+        }
+
+        // Выбираем первый по умолчанию
+        if (SelectedChannel == null && ChannelOptions.Any())
+        {
+            SelectedChannel = ChannelOptions[0];
+        }
+    }
+
+    /// <summary>
+    /// Создаёт шаблонный файл channels.csv
+    /// </summary>
+    private void CreateChannelTemplate(string filePath)
+    {
+        var defaultChannels = new[]
+        {
+            "16;20",
+            "32;40",
+            "64;70",
+            "128;100",
+            "256;200"
+        };
+
+        File.WriteAllLines(filePath, defaultChannels, System.Text.Encoding.UTF8);
+        LoadChannelOptions(); // сразу загружаем
+    }
+    
+    /// <summary>
+/// Сохраняет параметры рёбер (тип канала) в edges.csv
+/// </summary>
+public void SaveEdgesParametersToFile()
+    {
+        string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        Directory.CreateDirectory(dataDir);
+        string filePath = Path.Combine(dataDir, "edges.csv");
+
+        var lines = new List<string>();
+        lines.Add("From;To;CapacityBps;CapacityCost"); // заголовок
+
+        foreach (var edge in Graph.Edges)
+        {
+            lines.Add($"{edge.From.Id};{edge.To.Id};{edge.Capacity};{edge.CapacityCost}");
+        }
+
+        File.WriteAllLines(filePath, lines, System.Text.Encoding.UTF8);
+    }
+
+/// <summary>
+/// Загружает параметры рёбер из edges.csv и применяет их
+/// </summary>
+/// <summary>
+/// Загружает параметры рёбер из edges.csv и применяет их
+/// Если файла нет — создаёт шаблон
+/// </summary>
+private void LoadEdgesParametersFromFile()
+{
+    string dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+    string filePath = Path.Combine(dataDir, "edges.csv");
+
+    if (!File.Exists(filePath))
+    {
+        CreateEdgesTemplate(filePath);
+        return;
+    }
+
+    var lines = File.ReadAllLines(filePath, System.Text.Encoding.UTF8);
+    if (lines.Length <= 1) // только заголовок или пусто
+    {
+        CreateEdgesTemplate(filePath);
+        return;
+    }
+
+    var nodeById = Graph.Nodes.ToDictionary(n => n.Id, n => n);
+
+    for (int i = 1; i < lines.Length; i++)
+    {
+        var parts = lines[i].Split(';', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length != 4) continue;
+
+        if (!int.TryParse(parts[0], out int fromId) ||
+            !int.TryParse(parts[1], out int toId) ||
+            !double.TryParse(parts[2], out double capacity) ||
+            !double.TryParse(parts[3], out double costPerUnit))
+            continue;
+
+        if (!nodeById.TryGetValue(fromId, out var fromNode) ||
+            !nodeById.TryGetValue(toId, out var toNode))
+            continue;
+
+        var edge = Graph.Edges.FirstOrDefault(e =>
+            (e.From == fromNode && e.To == toNode) ||
+            (e.From == toNode && e.To == fromNode));
+
+        if (edge != null)
+        {
+            edge.Capacity = capacity;
+            edge.CapacityCost = costPerUnit;
+        }
+    }
+}
+
+/// <summary>
+/// Создаёт шаблонный файл edges.csv с твоими значениями
+/// </summary>
+private void CreateEdgesTemplate(string filePath)
+{
+    var templateLines = new[]
+    {
+        "From;To;CapacityBps;CapacityCost",
+        "1;2;64;4",
+        "2;3;128;5",
+        "2;4;32;3",
+        "3;4;16;2"
+    };
+
+    File.WriteAllLines(filePath, templateLines, System.Text.Encoding.UTF8);
+    
+    // После создания — сразу загружаем (на случай, если узлы уже есть)
+    LoadEdgesParametersFromFile();
+}
 
 }
